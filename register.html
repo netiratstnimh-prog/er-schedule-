@@ -1,97 +1,653 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MedCrew | สมาชิก</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b2239">
+<title>MedCrew | สมัครสมาชิกและเข้าสู่ระบบ</title>
 <style>
-:root{font-family:system-ui,-apple-system,sans-serif;color:#16343a;background:#f2f8f8}*{box-sizing:border-box}body{margin:0}header{background:#087e83;color:white;padding:28px 20px;text-align:center}header h1{margin:0;font-size:30px}header p{margin:6px 0 0}main{max-width:470px;margin:24px auto;padding:0 16px}.panel{background:white;border-radius:18px;padding:22px;box-shadow:0 5px 25px #1233}label{display:block;margin:14px 0 5px;font-weight:600}input,select,button{font:inherit;width:100%;padding:13px;border-radius:10px}input,select{border:1px solid #b9cdd0;background:white}button{margin-top:16px;background:#087e83;color:white;border:0;font-weight:650;cursor:pointer}button:disabled{opacity:.55}.secondary{background:#e5f2f2;color:#087e83}.status{margin:14px 0;padding:12px;background:#f0f6f7;border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere}.status:empty{display:none}a{color:#087e83}small{color:#566b70} [hidden]{display:none!important}
+:root{
+  --navy:#0b2239;
+  --teal:#087e83;
+  --mint:#e5f6f4;
+  --bg:#f4f8fb;
+  --text:#183247;
+  --muted:#718395;
+  --border:#dce7ed;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,
+  "Segoe UI",Arial,sans-serif;
+  color:var(--text);
+  background:var(--bg);
+}
+a{color:var(--teal);text-decoration:none}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.nav{
+  background:white;
+  border-bottom:1px solid var(--border);
+}
+.nav-inner{
+  max-width:1100px;
+  margin:auto;
+  padding:17px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--navy);
+  font-size:23px;
+  font-weight:850;
+}
+.brand-icon{
+  width:42px;height:42px;
+  border-radius:12px;
+  background:var(--teal);
+  color:white;
+  display:grid;
+  place-items:center;
+  font-size:25px;
+}
+.brand em{color:var(--teal);font-style:normal}
+.back{
+  font-size:13px;
+  font-weight:700;
+}
+.hero{
+  background:linear-gradient(125deg,#0b2239,#16465c);
+  color:white;
+  text-align:center;
+  padding:47px 20px 76px;
+}
+.eyebrow{
+  color:#8ce5d9;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1.5px;
+}
+.hero h1{
+  font-size:clamp(29px,5vw,39px);
+  margin:15px 0;
+  letter-spacing:-.6px;
+}
+.hero p{
+  max-width:500px;
+  margin:auto;
+  color:#c9dce5;
+  font-size:14px;
+  line-height:1.9;
+}
+.main{
+  max-width:650px;
+  margin:-42px auto 65px;
+  padding:0 16px;
+  position:relative;
+}
+.panel{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:30px;
+  box-shadow:0 15px 45px #0b223914;
+}
+.tabs{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  background:#f0f5f7;
+  padding:5px;
+  border-radius:12px;
+  gap:5px;
+}
+.tab{
+  border:0;
+  padding:13px;
+  border-radius:9px;
+  background:transparent;
+  color:#667d8d;
+  font-weight:700;
+}
+.tab.active{
+  background:white;
+  color:var(--teal);
+  box-shadow:0 2px 8px #0000000c;
+}
+.section-title{
+  margin:30px 0 7px;
+  font-size:21px;
+  color:var(--navy);
+}
+.subtitle{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+  margin-bottom:23px;
+}
+.label{
+  display:block;
+  margin:17px 0 8px;
+  font-weight:700;
+  font-size:13px;
+}
+.required{color:#d44d58}
+.input{
+  display:block;
+  width:100%;
+  padding:14px;
+  border:1px solid var(--border);
+  border-radius:11px;
+  background:white;
+  color:var(--text);
+  outline:none;
+  font-size:15px;
+}
+.input:focus{
+  border-color:var(--teal);
+  box-shadow:0 0 0 3px #087e8315;
+}
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+.role-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin:15px 0;
+}
+.role{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:15px;
+  background:white;
+  text-align:left;
+  color:var(--text);
+}
+.role.active{
+  border:2px solid var(--teal);
+  background:var(--mint);
+}
+.role strong{
+  display:block;
+  font-size:15px;
+  margin-bottom:5px;
+}
+.role span{
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.6;
+}
+.role.active span{color:#356e70}
+.divider{
+  border:0;
+  border-top:1px solid var(--border);
+  margin:27px 0;
+}
+.note{
+  padding:15px;
+  border-radius:11px;
+  background:#eff8f8;
+  color:#326d70;
+  font-size:12px;
+  line-height:1.8;
+  margin:16px 0;
+}
+.upload{
+  border:2px dashed #bdd5d9;
+  border-radius:13px;
+  padding:20px;
+  background:#f8fcfc;
+}
+.upload input{
+  display:block;
+  width:100%;
+  margin-top:12px;
+  font-size:13px;
+}
+.hint{
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.7;
+  margin:7px 0;
+}
+.submit{
+  width:100%;
+  background:var(--teal);
+  color:white;
+  border:0;
+  border-radius:12px;
+  padding:16px;
+  font-weight:800;
+  margin-top:22px;
+}
+.submit:disabled{opacity:.55;cursor:not-allowed}
+.secondary{
+  background:#e8f3f4;
+  color:var(--teal);
+}
+.status{
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  padding:14px;
+  margin-top:16px;
+  border-radius:11px;
+  background:#eef5f7;
+  color:#31566a;
+  font-size:13px;
+  line-height:1.7;
+}
+.status:empty{display:none}
+.footer{
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.9;
+  margin:25px 0;
+}
+@media(max-width:540px){
+  .panel{padding:22px 18px}
+  .grid{grid-template-columns:1fr}
+  .role-grid{gap:8px}
+  .role{padding:13px 10px}
+  .hero{padding:42px 16px 70px}
+  .brand{font-size:20px}
+}
 </style>
 </head>
 <body>
-<header><h1>♡ MedCrew</h1><p>Healthcare Jobs Thailand</p></header>
-<main><div class="panel">
-<h2 id="heading">สมัครสมาชิก</h2>
-<form id="authForm">
-<div id="signupFields"><label for="displayName">ชื่อที่แสดง</label><input id="displayName" maxlength="100" autocomplete="name"><label for="memberType">ประเภทสมาชิก</label><select id="memberType"><option value="jobseeker">ผู้หางาน RN / PN / NA</option><option value="employer">ผู้ประกาศงาน</option></select></div>
-<label for="email">อีเมล</label><input id="email" type="email" autocomplete="email" required>
-<label for="password">รหัสผ่าน</label><input id="password" type="password" minlength="8" autocomplete="new-password" required>
-<button id="submitButton" type="submit">สมัครสมาชิก</button></form>
-<button id="toggleButton" class="secondary" type="button">มีบัญชีแล้ว? เข้าสู่ระบบ</button>
-<div id="account" hidden><p id="accountInfo"></p><button id="logoutButton" type="button">ออกจากระบบ</button></div>
-<div id="status" class="status" role="status" aria-live="polite"></div>
-<p><a href="./index.html">← กลับหน้าค้นหางาน</a></p>
-<small>โปรไฟล์ผู้ประกาศงานยังไม่ได้รับการยืนยันตัวตนจาก MedCrew</small>
-</div></main>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="./index.html" class="brand">
+      <span class="brand-icon">✚</span>
+      <span>Med<em>Crew</em></span>
+    </a>
+    <a class="back" href="./index.html">← กลับหน้าหลัก</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="eyebrow">MEDCREW MEMBERSHIP</div>
+  <h1>เริ่มต้นเส้นทางอาชีพของคุณ</h1>
+  <p>
+    สมัครสมาชิกเพื่อเข้าร่วมเครือข่ายบุคลากร
+    ทางการแพทย์และโอกาสการทำงานกับ MedCrew
+  </p>
+</header>
+
+<main class="main">
+  <div class="panel">
+
+    <div class="tabs">
+      <button type="button" id="signupTab"
+        class="tab active">สมัครสมาชิก</button>
+      <button type="button" id="loginTab"
+        class="tab">เข้าสู่ระบบ</button>
+    </div>
+
+    <div id="account" hidden>
+      <h2 class="section-title">บัญชีของคุณ</h2>
+      <p id="accountInfo"></p>
+      <button id="logoutButton"
+        class="submit secondary" type="button">
+        ออกจากระบบ
+      </button>
+    </div>
+
+    <form id="authForm">
+
+      <div id="signupFields">
+        <h2 class="section-title">สร้างบัญชี MedCrew</h2>
+        <p class="subtitle">
+          กรอกข้อมูลให้ถูกต้องเพื่อใช้ในการสมัครสมาชิก
+          และตรวจสอบคุณสมบัติวิชาชีพ
+        </p>
+
+        <label class="label" for="displayName">
+          ชื่อ–นามสกุลจริง <span class="required">*</span>
+        </label>
+        <input class="input" id="displayName"
+          autocomplete="name" maxlength="100">
+
+        <label class="label" for="username">
+          ชื่อผู้ใช้ (Username)
+          <span class="required">*</span>
+        </label>
+        <input class="input" id="username"
+          maxlength="24"
+          autocomplete="username"
+          autocapitalize="none"
+          placeholder="เช่น medcrew_nurse">
+        <p class="hint">
+          ใช้อักษรภาษาอังกฤษตัวเล็ก ตัวเลข และ _
+          ความยาว 4–24 ตัวอักษร
+        </p>
+
+        <hr class="divider">
+
+        <h3 class="section-title">ประเภทสมาชิก</h3>
+        <p class="subtitle">
+          เลือกประเภทสมาชิกให้ตรงกับคุณสมบัติของคุณ
+        </p>
+
+        <div class="role-grid" id="roleGrid">
+          <button type="button" class="role active"
+            data-role="general">
+            <strong>บุคคลทั่วไป</strong>
+            <span>General Member</span>
+          </button>
+          <button type="button" class="role"
+            data-role="RN">
+            <strong>RN</strong>
+            <span>พยาบาลวิชาชีพ</span>
+          </button>
+          <button type="button" class="role"
+            data-role="PN">
+            <strong>PN</strong>
+            <span>ผู้ช่วยพยาบาล</span>
+          </button>
+          <button type="button" class="role"
+            data-role="NA">
+            <strong>NA</strong>
+            <span>ผู้ช่วยเหลือคนไข้</span>
+          </button>
+          <button type="button" class="role"
+            data-role="CG">
+            <strong>CG</strong>
+            <span>ผู้ดูแลผู้สูงอายุ</span>
+          </button>
+          <button type="button" class="role"
+            data-role="employer">
+            <strong>องค์กร / นายจ้าง</strong>
+            <span>Employer Account</span>
+          </button>
+        </div>
+
+        <div id="professionalFields" hidden>
+          <div class="note">
+            บุคลากรทางการแพทย์ต้องส่งเอกสารรับรอง
+            และรอเจ้าหน้าที่ MedCrew ตรวจสอบ
+            ก่อนรับสถานะยืนยันวิชาชีพ
+          </div>
+
+          <div id="rnFields" hidden>
+            <label class="label" for="licenseNumber">
+              เลขที่ใบอนุญาตประกอบวิชาชีพ
+              <span class="required">*</span>
+            </label>
+            <input class="input" id="licenseNumber"
+              maxlength="60"
+              placeholder="กรอกเลขที่ใบอนุญาต RN">
+          </div>
+
+          <label class="label" for="certificate">
+            เอกสารรับรองวิชาชีพ / การอบรม
+            <span class="required">*</span>
+          </label>
+          <div class="upload">
+            <strong>📄 แนบเอกสารรับรอง</strong>
+            <p class="hint">
+              รองรับ PDF, JPG, PNG ขนาดไม่เกิน 10 MB
+            </p>
+            <input id="certificate" type="file"
+              accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">
+          </div>
+        </div>
+
+        <div id="employerNotice" class="note" hidden>
+          บัญชีนายจ้างต้องผ่านระบบ Employer Verification
+          ของ MedCrew ก่อนรับสถานะยืนยันองค์กร
+        </div>
+
+        <hr class="divider">
+      </div>
+
+      <h3 class="section-title" id="authHeading">
+        ข้อมูลเข้าสู่ระบบ
+      </h3>
+
+      <label class="label" for="email">
+        อีเมล <span class="required">*</span>
+      </label>
+      <input class="input" id="email"
+        type="email" autocomplete="email" required>
+
+      <label class="label" for="password">
+        รหัสผ่าน <span class="required">*</span>
+      </label>
+      <input class="input" id="password"
+        type="password" minlength="8"
+        autocomplete="new-password" required>
+      <p class="hint" id="passwordHint">
+        รหัสผ่านอย่างน้อย 8 ตัวอักษร
+      </p>
+
+      <div id="signupNotice" class="note">
+        การสมัครสมาชิกใหม่จะเปิดใช้งาน
+        หลังตั้งค่าฐานข้อมูล Username และระบบจัดเก็บ
+        เอกสารรับรองอย่างปลอดภัยเรียบร้อยแล้ว
+      </div>
+
+      <button id="submitButton" class="submit"
+        type="submit" disabled>
+        สมัครสมาชิก
+      </button>
+
+    </form>
+
+    <div id="status" class="status"
+      role="status" aria-live="polite"></div>
+
+  </div>
+
+  <div class="footer">
+    MedCrew — Healthcare Careers Thailand<br>
+    © 2026 MedCrew. All rights reserved.
+  </div>
+</main>
+
 <script type="module">
-// เปลี่ยนเพียงสองค่าด้านล่าง โดยใช้ Publishable Key เท่านั้น
+const SUPABASE_URL =
+  "https://chmkujuiqodkiptcjseq.supabase.co";
 
-const SUPABASE_URL = 'https://chmkujuiqodkiptcjseq.supabase.co';
+const SUPABASE_KEY =
+  "sb_publishable_5CpOijQGj5k9JLbSAxLaiQ_-cDKlmgu";
 
-const SUPABASE_KEY = 'sb_publishable_5CpOijQGj5k9JLbSAxLaiQ_-cDKlmgu';
 const $ = id => document.getElementById(id);
-const status = message => { $('status').textContent = message; };
-let client, loginMode = false;
-const form = $('authForm');
-$('toggleButton').addEventListener('click', () => {
-  loginMode = !loginMode;
-  $('signupFields').hidden = loginMode;
-  $('heading').textContent = loginMode ? 'เข้าสู่ระบบ' : 'สมัครสมาชิก';
-  $('submitButton').textContent = loginMode ? 'เข้าสู่ระบบ' : 'สมัครสมาชิก';
-  $('toggleButton').textContent = loginMode ? 'ยังไม่มีบัญชี? สมัครสมาชิก' : 'มีบัญชีแล้ว? เข้าสู่ระบบ';
-  $('password').autocomplete = loginMode ? 'current-password' : 'new-password';
-  status('');
+const setStatus = message => {
+  $("status").textContent = message;
+};
+
+let client;
+let loginMode = false;
+let selectedRole = "general";
+
+/*
+  ปิดการสมัครสมาชิกใหม่ชั่วคราว
+  จนกว่าจะติดตั้งฐานข้อมูลและ Storage
+  เพื่อไม่ให้ระบบรับบัญชีที่ไม่มีเอกสารจริง
+*/
+const REGISTRATION_READY = false;
+
+const professionalRoles = ["RN","PN","NA","CG"];
+
+document.querySelectorAll(".role").forEach(button=>{
+  button.addEventListener("click",()=>{
+    selectedRole = button.dataset.role;
+
+    document.querySelectorAll(".role").forEach(item=>{
+      item.classList.toggle(
+        "active",
+        item.dataset.role === selectedRole
+      );
+    });
+
+    const isProfessional =
+      professionalRoles.includes(selectedRole);
+
+    $("professionalFields").hidden = !isProfessional;
+    $("rnFields").hidden = selectedRole !== "RN";
+    $("employerNotice").hidden =
+      selectedRole !== "employer";
+
+    $("licenseNumber").required =
+      selectedRole === "RN";
+
+    $("certificate").required = isProfessional;
+  });
 });
-async function refresh() {
-  const {data:{user},error} = await client.auth.getUser();
-  if(error && error.name !== 'AuthSessionMissingError') throw error;
-  form.hidden = Boolean(user);
-  $('toggleButton').hidden = Boolean(user);
-  $('account').hidden = !user;
-  if(user){ $('accountInfo').textContent = 'เข้าสู่ระบบ: ' + user.email; }
+
+function setMode(login){
+  loginMode = login;
+
+  $("signupFields").hidden = login;
+  $("signupNotice").hidden = login;
+
+  $("signupTab").classList.toggle("active",!login);
+  $("loginTab").classList.toggle("active",login);
+
+  $("authHeading").textContent =
+    login ? "ยินดีต้อนรับกลับ" : "ข้อมูลเข้าสู่ระบบ";
+
+  $("submitButton").textContent =
+    login ? "เข้าสู่ระบบ" : "สมัครสมาชิก";
+
+  $("submitButton").disabled =
+    !client || (!login && !REGISTRATION_READY);
+
+  $("password").autocomplete =
+    login ? "current-password" : "new-password";
+
+  $("passwordHint").hidden = login;
+  setStatus("");
 }
-form.addEventListener('submit', async event => {
-  event.preventDefault();
-  if(!client) return status('ยังไม่เชื่อมต่อ Supabase กรุณาตรวจสอบ URL และ Publishable Key');
-  const button = $('submitButton'); button.disabled = true;
-  status('กำลังดำเนินการ...');
-  try {
-    const email = $('email').value.trim();
-    const password = $('password').value;
-    if(loginMode){
-      const {error} = await client.auth.signInWithPassword({email,password});
-      if(error) throw error;
-      await refresh(); status('เข้าสู่ระบบสำเร็จ');
-    } else {
-      const name = $('displayName').value.trim();
-      const role = $('memberType').value;
-      if(!name) throw new Error('กรุณากรอกชื่อที่แสดง');
-      const {data,error} = await client.auth.signUp({
-        email,password,
-        options:{emailRedirectTo:location.origin+location.pathname,
-          data:{display_name:name,member_type:role}}
-      });
-      if(error) throw error;
-      if(data.session){
-        await refresh(); status('สมัครสมาชิกสำเร็จ โปรดตรวจสอบโปรไฟล์ในฐานข้อมูล');
-      } else {
-        status('ส่งคำขอสมัครแล้ว หากได้รับอีเมลยืนยัน โปรดกดลิงก์ยืนยันก่อนเข้าสู่ระบบ');
-      }
-    }
-  } catch(error){status('เกิดข้อผิดพลาด: '+(error?.message || String(error)));}
-  finally{button.disabled=false;}
+
+$("signupTab").addEventListener("click",()=>{
+  setMode(false);
 });
-$('logoutButton').addEventListener('click', async () => {
-  try{const {error}=await client.auth.signOut();if(error)throw error;await refresh();status('ออกจากระบบแล้ว');}
-  catch(error){status('เกิดข้อผิดพลาด: '+error.message);}
+
+$("loginTab").addEventListener("click",()=>{
+  setMode(true);
 });
-try{
-  if(!SUPABASE_URL.startsWith('https://') || SUPABASE_KEY.startsWith('YOUR_')){
-    throw new Error('กรุณาใส่ Supabase URL และ Publishable Key ก่อน');
+
+async function refresh(){
+  if(!client)return;
+
+  const {data:{user},error} =
+    await client.auth.getUser();
+
+  if(error && error.name !== "AuthSessionMissingError"){
+    throw error;
   }
-  const {createClient} = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
-  client = createClient(SUPABASE_URL,SUPABASE_KEY);
-  client.auth.onAuthStateChange(() => { setTimeout(() => refresh().catch(e => status(e.message)),0); });
+
+  const signedIn = Boolean(user);
+
+  $("authForm").hidden = signedIn;
+  $("account").hidden = !signedIn;
+
+  if(signedIn){
+    $("accountInfo").textContent =
+      "เข้าสู่ระบบด้วย: " + user.email;
+  }
+}
+
+$("authForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+
+  if(!client){
+    return setStatus("ไม่สามารถเชื่อมต่อ Supabase");
+  }
+
+  if(!loginMode){
+    return setStatus(
+      "ระบบสมัครสมาชิกใหม่อยู่ระหว่างตั้งค่า " +
+      "โปรดลองอีกครั้งหลังเปิดใช้งาน"
+    );
+  }
+
+  const button = $("submitButton");
+  button.disabled = true;
+  setStatus("กำลังเข้าสู่ระบบ...");
+
+  try{
+    const email = $("email").value.trim();
+    const password = $("password").value;
+
+    const {error} =
+      await client.auth.signInWithPassword({
+        email,
+        password
+      });
+
+    if(error)throw error;
+
+    await refresh();
+    setStatus("เข้าสู่ระบบสำเร็จ");
+
+  }catch(error){
+    setStatus(
+      "เกิดข้อผิดพลาด: " +
+      (error?.message || String(error))
+    );
+  }finally{
+    button.disabled = false;
+  }
+});
+
+$("logoutButton").addEventListener("click",async()=>{
+  if(!client)return;
+
+  try{
+    const {error} = await client.auth.signOut();
+    if(error)throw error;
+
+    await refresh();
+    setMode(false);
+    setStatus("ออกจากระบบแล้ว");
+
+  }catch(error){
+    setStatus("เกิดข้อผิดพลาด: "+error.message);
+  }
+});
+
+try{
+  const {createClient} = await import(
+    "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"
+  );
+
+  client = createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+  client.auth.onAuthStateChange(()=>{
+    setTimeout(()=>{
+      refresh().catch(error=>{
+        setStatus(error.message);
+      });
+    },0);
+  });
+
   await refresh();
-} catch(error){status('ตั้งค่าหรือโหลด Supabase ไม่สำเร็จ: '+(error?.message||String(error)));}
+  setMode(false);
+
+}catch(error){
+  setStatus(
+    "เชื่อมต่อ Supabase ไม่สำเร็จ: " +
+    (error?.message || String(error))
+  );
+}
 </script>
-</body></html>
+</body>
+</html>
