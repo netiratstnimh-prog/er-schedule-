@@ -1,0 +1,726 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+ content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b2239">
+<title>MedCrew TH | ลงประกาศงาน</title>
+
+<style>
+:root{
+  --navy:#0b2239;
+  --teal:#087e83;
+  --bg:#f4f8fb;
+  --text:#183247;
+  --muted:#718395;
+  --border:#dce7ed;
+  --mint:#e5f6f4;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,
+  "Segoe UI",Arial,sans-serif;
+  line-height:1.6;
+}
+
+button,input,select,textarea{
+  font:inherit;
+}
+
+input,select,textarea{
+  font-size:16px;
+}
+
+button{cursor:pointer}
+
+.nav{
+  background:white;
+  border-bottom:1px solid var(--border);
+}
+
+.nav-inner{
+  max-width:1000px;
+  margin:auto;
+  padding:16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.brand{
+  font-size:23px;
+  font-weight:800;
+  color:var(--navy);
+  text-decoration:none;
+}
+
+.brand span{color:var(--teal)}
+
+.back{
+  color:var(--teal);
+  font-size:13px;
+  font-weight:700;
+  text-decoration:none;
+}
+
+.hero{
+  background:linear-gradient(
+    125deg,#0b2239,#16465c
+  );
+  color:white;
+  padding:40px 20px 75px;
+  text-align:center;
+}
+
+.hero h1{
+  font-size:28px;
+  margin:10px 0;
+}
+
+.hero p{
+  color:#c9dce5;
+  font-size:13px;
+}
+
+.main{
+  max-width:760px;
+  margin:-40px auto 60px;
+  padding:0 16px;
+  position:relative;
+}
+
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:25px;
+  margin-bottom:18px;
+  box-shadow:0 10px 30px #0b22390c;
+}
+
+h2{
+  margin:0 0 12px;
+  font-size:21px;
+  color:var(--navy);
+}
+
+.subtitle{
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:20px;
+}
+
+.label{
+  display:block;
+  margin:16px 0 7px;
+  font-size:13px;
+  font-weight:700;
+}
+
+.required{color:#dc2626}
+
+.input{
+  width:100%;
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:13px;
+  background:white;
+  color:var(--text);
+  outline:none;
+}
+
+.input:focus{
+  border-color:var(--teal);
+  box-shadow:0 0 0 3px #087e8315;
+}
+
+textarea.input{
+  min-height:110px;
+  resize:vertical;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+
+.btn{
+  border:0;
+  border-radius:11px;
+  padding:14px;
+  font-weight:800;
+  background:var(--teal);
+  color:white;
+}
+
+.btn:disabled{
+  opacity:.55;
+  cursor:not-allowed;
+}
+
+.btn-secondary{
+  background:var(--mint);
+  color:var(--teal);
+}
+
+.full{
+  width:100%;
+  margin-top:20px;
+}
+
+.status{
+  padding:13px;
+  border-radius:10px;
+  background:#eff6f8;
+  color:#31566a;
+  font-size:13px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.status:empty{display:none}
+
+.success{
+  background:#ecfdf5;
+  color:#047857;
+}
+
+.error{
+  background:#fef2f2;
+  color:#b91c1c;
+}
+
+.badge{
+  display:inline-block;
+  padding:5px 11px;
+  border-radius:99px;
+  font-size:11px;
+  font-weight:800;
+  background:#fef3c7;
+  color:#92400e;
+}
+
+.verified{
+  background:#ecfdf5;
+  color:#047857;
+}
+
+.job-item{
+  padding:16px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.job-item:last-child{
+  border-bottom:0;
+}
+
+.job-item h3{
+  margin:8px 0 5px;
+  font-size:16px;
+  color:var(--navy);
+}
+
+.job-item p{
+  margin:5px 0;
+  font-size:12px;
+  color:var(--muted);
+}
+
+.job-rate{
+  color:var(--teal);
+  font-weight:800;
+  font-size:16px;
+}
+
+.footer{
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  padding:15px;
+}
+
+@media(max-width:540px){
+  .card{padding:20px 17px}
+  .grid{grid-template-columns:1fr}
+  .hero{padding:35px 16px 70px}
+  .brand{font-size:20px}
+}
+</style>
+</head>
+
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="./index.html" class="brand">
+      Med<span>Crew</span>
+    </a>
+    <a href="./index.html" class="back">
+      ← กลับหน้าหลัก
+    </a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div>MEDCREW EMPLOYER PORTAL</div>
+  <h1>ลงประกาศรับสมัครงาน</h1>
+  <p>
+    สำหรับองค์กรและนายจ้างที่ผ่านการยืนยัน
+    โดย MedCrew TH
+  </p>
+</header>
+
+<main class="main">
+
+  <section class="card" id="loadingCard">
+    <h2>กำลังตรวจสอบบัญชี...</h2>
+    <p class="subtitle">
+      กรุณารอสักครู่
+    </p>
+  </section>
+
+  <section class="card" id="loginCard" hidden>
+    <h2>กรุณาเข้าสู่ระบบ</h2>
+    <p class="subtitle">
+      คุณต้องเข้าสู่ระบบด้วยบัญชีนายจ้าง
+      ก่อนลงประกาศงาน
+    </p>
+    <a href="./register.html">
+      ไปหน้าเข้าสู่ระบบ →
+    </a>
+  </section>
+
+  <section class="card" id="deniedCard" hidden>
+    <h2>บัญชียังไม่ได้รับอนุญาต</h2>
+    <p class="subtitle">
+      เฉพาะนายจ้างที่มีสถานะ verified
+      เท่านั้นจึงสามารถลงประกาศงานได้
+    </p>
+    <a href="./verify-employer.html">
+      ตรวจสอบสถานะนายจ้าง →
+    </a>
+  </section>
+
+  <div id="employerArea" hidden>
+
+    <section class="card">
+      <h2>บัญชีนายจ้าง</h2>
+      <div class="badge verified">
+        ✓ ยืนยันแล้วโดย MedCrew
+      </div>
+      <p id="employerName"
+        style="margin-top:12px;font-weight:700">
+      </p>
+    </section>
+
+    <section class="card">
+
+      <h2>สร้างประกาศงานใหม่</h2>
+      <p class="subtitle">
+        กรอกข้อมูลให้ครบถ้วน
+        ระบบจะบันทึกเป็นฉบับร่างก่อนเผยแพร่
+      </p>
+
+      <form id="jobForm">
+
+        <label class="label" for="role">
+          ตำแหน่งงาน
+          <span class="required">*</span>
+        </label>
+
+        <select id="role" class="input" required>
+          <option value="">เลือกตำแหน่ง</option>
+          <option value="RN">RN พยาบาลวิชาชีพ</option>
+          <option value="PN">PN ผู้ช่วยพยาบาล</option>
+          <option value="NA">NA ผู้ช่วยเหลือคนไข้</option>
+          <option value="CG">CG ผู้ดูแลผู้สูงอายุ</option>
+        </select>
+
+        <label class="label" for="title">
+          ชื่อตำแหน่งงาน
+          <span class="required">*</span>
+        </label>
+        <input id="title"
+          class="input"
+          maxlength="150"
+          required
+          placeholder="เช่น พยาบาลวิชาชีพ ICU">
+
+        <label class="label" for="organization">
+          ชื่อองค์กร
+        </label>
+        <input id="organization"
+          class="input"
+          readonly>
+
+        <label class="label" for="location">
+          สถานที่ทำงาน
+          <span class="required">*</span>
+        </label>
+        <input id="location"
+          class="input"
+          maxlength="200"
+          required
+          placeholder="เช่น เขตบางรัก กรุงเทพฯ">
+
+        <div class="grid">
+
+          <div>
+            <label class="label" for="jobType">
+              ประเภทงาน
+              <span class="required">*</span>
+            </label>
+
+            <select id="jobType"
+              class="input" required>
+              <option value="">เลือกประเภทงาน</option>
+              <option value="งานประจำ">งานประจำ</option>
+              <option value="พาร์ทไทม์">พาร์ทไทม์</option>
+              <option value="รายเวร">รายเวร</option>
+              <option value="เฝ้าไข้ส่วนตัว">
+                เฝ้าไข้ส่วนตัว
+              </option>
+            </select>
+          </div>
+
+          <div>
+            <label class="label" for="salary">
+              ค่าตอบแทน
+              <span class="required">*</span>
+            </label>
+            <input id="salary"
+              class="input"
+              maxlength="100"
+              required
+              placeholder="เช่น 1,500 บาท/เวร">
+          </div>
+
+        </div>
+
+        <label class="label" for="shift">
+          วันและเวลาทำงาน
+        </label>
+        <input id="shift"
+          class="input"
+          maxlength="300"
+          placeholder="เช่น 08.00 - 16.00 น.">
+
+        <label class="label" for="description">
+          รายละเอียดงาน
+        </label>
+        <textarea id="description"
+          class="input"
+          maxlength="5000"
+          placeholder="หน้าที่ คุณสมบัติ และเงื่อนไข">
+        </textarea>
+
+        <button id="saveButton"
+          type="submit"
+          class="btn full">
+          บันทึกประกาศงาน
+        </button>
+
+      </form>
+
+      <div id="saveStatus"
+        class="status"
+        role="status"
+        aria-live="polite"
+        style="margin-top:15px">
+      </div>
+
+    </section>
+
+    <section class="card">
+      <h2>ประกาศงานของฉัน</h2>
+      <p class="subtitle">
+        รายการประกาศที่บันทึกไว้ใน MedCrew
+      </p>
+      <div id="myJobs">
+        กำลังโหลดประกาศ...
+      </div>
+    </section>
+
+  </div>
+
+  <section class="card" id="errorCard" hidden>
+    <h2>เกิดข้อผิดพลาด</h2>
+    <div id="pageError" class="status error"></div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  MedCrew — Healthcare Careers Thailand
+  <div>© 2026 MedCrew</div>
+</footer>
+
+<script type="module">
+
+const SUPABASE_URL =
+  "https://chmkujuiqodkiptcjseq.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_5CpOijQGj5k9JLbSAxLaiQ_-cDKlmgu";
+
+const $ = id => document.getElementById(id);
+
+let client;
+let currentUser = null;
+let verifiedOrganization = "";
+
+function showOnly(id){
+  [
+    "loadingCard",
+    "loginCard",
+    "deniedCard",
+    "employerArea",
+    "errorCard"
+  ].forEach(name=>{
+    $(name).hidden = name !== id;
+  });
+}
+
+function setSaveStatus(message,type=""){
+  const el = $("saveStatus");
+  el.textContent = message;
+  el.className = "status " + type;
+  el.style.marginTop = "15px";
+}
+
+function showError(message){
+  $("pageError").textContent = message;
+  showOnly("errorCard");
+}
+
+function makeElement(tag,text,className){
+  const el = document.createElement(tag);
+  if(text !== undefined){
+    el.textContent = text;
+  }
+  if(className){
+    el.className = className;
+  }
+  return el;
+}
+
+async function loadMyJobs(){
+
+  const {data,error} = await client
+    .from("jobs")
+    .select(
+      "id,role,title,location,salary_text,status,created_at"
+    )
+    .eq("employer_id",currentUser.id)
+    .order("created_at",{ascending:false});
+
+  if(error)throw error;
+
+  const container = $("myJobs");
+  container.replaceChildren();
+
+  if(!data || data.length === 0){
+    container.appendChild(
+      makeElement(
+        "p",
+        "ยังไม่มีประกาศงาน"
+      )
+    );
+    return;
+  }
+
+  data.forEach(job=>{
+
+    const item = makeElement("div");
+    item.className = "job-item";
+
+    const badge = makeElement(
+      "span",
+      job.status === "draft"
+        ? "ฉบับร่าง"
+        : job.status === "published"
+          ? "เผยแพร่แล้ว"
+          : "ปิดรับสมัคร",
+      "badge"
+    );
+
+    const title = makeElement(
+      "h3",
+      job.role + " • " + job.title
+    );
+
+    const location = makeElement(
+      "p",
+      "สถานที่: " + job.location
+    );
+
+    const salary = makeElement(
+      "div",
+      job.salary_text,
+      "job-rate"
+    );
+
+    item.append(
+      badge,
+      title,
+      location,
+      salary
+    );
+
+    container.appendChild(item);
+  });
+}
+
+async function initialize(){
+
+  try{
+
+    const {createClient} = await import(
+      "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"
+    );
+
+    client = createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    const {data:{user},error:userError} =
+      await client.auth.getUser();
+
+    if(userError || !user){
+      showOnly("loginCard");
+      return;
+    }
+
+    currentUser = user;
+
+    const {data:profile,error:profileError} =
+      await client
+        .from("profiles")
+        .select("member_type")
+        .eq("id",user.id)
+        .maybeSingle();
+
+    if(profileError)throw profileError;
+
+    if(profile?.member_type !== "employer"){
+      showOnly("deniedCard");
+      return;
+    }
+
+    const {data:verification,error:verifyError} =
+      await client
+        .from("employer_verifications")
+        .select("organization_name,status")
+        .eq("user_id",user.id)
+        .maybeSingle();
+
+    if(verifyError)throw verifyError;
+
+    if(!verification ||
+       verification.status !== "verified"){
+      showOnly("deniedCard");
+      return;
+    }
+
+    verifiedOrganization =
+      verification.organization_name;
+
+    $("organization").value =
+      verifiedOrganization;
+
+    $("employerName").textContent =
+      verifiedOrganization;
+
+    showOnly("employerArea");
+
+    await loadMyJobs();
+
+  }catch(error){
+    showError(
+      error?.message || String(error)
+    );
+  }
+}
+
+$("jobForm").addEventListener(
+  "submit",
+  async event=>{
+
+    event.preventDefault();
+
+    if(!client || !currentUser ||
+       !verifiedOrganization){
+      setSaveStatus(
+        "กรุณาเข้าสู่ระบบด้วยบัญชีนายจ้างที่ยืนยันแล้ว",
+        "error"
+      );
+      return;
+    }
+
+    const button = $("saveButton");
+    button.disabled = true;
+
+    setSaveStatus("กำลังบันทึกประกาศ...");
+
+    try{
+
+      const payload = {
+        employer_id:currentUser.id,
+        role:$("role").value,
+        title:$("title").value.trim(),
+        organization_name:verifiedOrganization,
+        location:$("location").value.trim(),
+        job_type:$("jobType").value,
+        salary_text:$("salary").value.trim(),
+        shift_detail:$("shift").value.trim(),
+        description:$("description").value.trim(),
+        status:"draft"
+      };
+
+      const {error} = await client
+        .from("jobs")
+        .insert(payload);
+
+      if(error)throw error;
+
+      setSaveStatus(
+        "✓ บันทึกประกาศงานสำเร็จ (ฉบับร่าง)",
+        "success"
+      );
+
+      $("jobForm").reset();
+
+      $("organization").value =
+        verifiedOrganization;
+
+      await loadMyJobs();
+
+    }catch(error){
+
+      setSaveStatus(
+        "บันทึกไม่สำเร็จ: " +
+        (error?.message || String(error)),
+        "error"
+      );
+
+    }finally{
+      button.disabled = false;
+    }
+  }
+);
+
+initialize();
+
+</script>
+</body>
+</html>
