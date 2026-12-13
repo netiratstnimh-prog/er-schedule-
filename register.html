@@ -788,15 +788,9 @@ button{cursor:pointer}
 </main>
 
 <script type="module">
-
-const SUPABASE_URL =
-  "https://chmkujuiqodkiptcjseq.supabase.co";
-
-const SUPABASE_KEY =
-  "sb_publishable_5CpOijQGj5k9JLbSAxLaiQ_-cDKlmgu";
-
-const RECOVERY_URL =
-  "https://er-schedule.vercel.app/reset-password.html";
+const SUPABASE_URL = "https://chmkujuiqodkiptcjseq.supabase.co";
+const SUPABASE_KEY = "sb_publishable_5CpOijQGj5k9JLbSAxLaiQ_-cDKlmgu";
+const RECOVERY_URL = "https://er-schedule.vercel.app/reset-password.html";
 
 const $ = id => document.getElementById(id);
 
@@ -807,22 +801,18 @@ const setStatus = (message, type = "info") => {
     (type === "error" ? " is-error" : type === "success" ? " is-success" : "");
 };
 
-let client;
+let client = null;
 let loginMode = false;
 let selectedRole = "general";
 
 const REGISTRATION_READY = false;
+const professionalRoles = ["RN", "PN", "NA", "CG"];
 
-const professionalRoles = [
-  "RN","PN","NA","CG"
-];
-
-// UX: Auto-sanitize username to lowercase & allowed characters
+// 1. ผูก Event UI ทั้งหมดทันที ไม่ต้องรอโหลด Supabase
 $("username").addEventListener("input", e => {
   e.target.value = e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, "");
 });
 
-// UX: Toggle password visibility
 $("togglePassword").addEventListener("click", () => {
   const pw = $("password");
   const isHidden = pw.type === "password";
@@ -832,7 +822,6 @@ $("togglePassword").addEventListener("click", () => {
     : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
 });
 
-// UX: Show selected certificate file name & check 10MB limit
 $("certificate").addEventListener("change", e => {
   const file = e.target.files?.[0];
   const badge = $("fileNameDisplay");
@@ -859,33 +848,26 @@ $("certificate").addEventListener("change", e => {
   box.classList.add("has-file");
 });
 
-document.querySelectorAll(".role").forEach(button=>{
-  button.addEventListener("click",()=>{
+document.querySelectorAll(".role").forEach(button => {
+  button.addEventListener("click", () => {
     selectedRole = button.dataset.role;
 
-    document.querySelectorAll(".role").forEach(item=>{
-      item.classList.toggle(
-        "active",
-        item.dataset.role === selectedRole
-      );
+    document.querySelectorAll(".role").forEach(item => {
+      item.classList.toggle("active", item.dataset.role === selectedRole);
     });
 
-    const isProfessional =
-      professionalRoles.includes(selectedRole);
+    const isProfessional = professionalRoles.includes(selectedRole);
 
     $("professionalFields").hidden = !isProfessional;
     $("rnFields").hidden = selectedRole !== "RN";
-    $("employerNotice").hidden =
-      selectedRole !== "employer";
+    $("employerNotice").hidden = selectedRole !== "employer";
 
-    $("licenseNumber").required =
-      selectedRole === "RN";
-
+    $("licenseNumber").required = selectedRole === "RN";
     $("certificate").required = isProfessional;
   });
 });
 
-function setMode(login){
+function setMode(login) {
   loginMode = login;
 
   $("signupFields").hidden = login;
@@ -894,19 +876,175 @@ function setMode(login){
   $("forgotPanel").hidden = true;
   $("authForm").hidden = false;
 
-  $("signupTab").classList.toggle("active",!login);
+  $("signupTab").classList.toggle("active", !login);
   $("signupTab").setAttribute("aria-selected", String(!login));
-  $("loginTab").classList.toggle("active",login);
+  $("loginTab").classList.toggle("active", login);
   $("loginTab").setAttribute("aria-selected", String(login));
 
-  $("authHeading").textContent =
-    login ? "ยินดีต้อนรับกลับ" : "ข้อมูลเข้าสู่ระบบ";
+  $("authHeading").textContent = login ? "ยินดีต้อนรับกลับ" : "ข้อมูลเข้าสู่ระบบ";
+  $("submitButton").textContent = login ? "เข้าสู่ระบบ" : "สมัครสมาชิก";
 
-  $("submitButton").textContent =
-    login ? "เข้าสู่ระบบ" : "สมัครสมาชิก";
+  // โหมดเข้าสู่ระบบให้กดปุ่มได้เสมอ
+  $("submitButton").disabled = !login && !REGISTRATION_READY;
 
-  $("submitButton").disabled =
-    !client || (!login && !REGISTRATION_READY);
+  $("password").autocomplete = login ? "current-password" : "new-password";
+  $("passwordHint").hidden = login;
 
-  $("password").autocomplete =
-    login ?
+  setStatus("");
+}
+
+$("signupTab").addEventListener("click", () => setMode(false));
+$("loginTab").addEventListener("click", () => setMode(true));
+
+$("forgotButton").addEventListener("click", () => {
+  $("authForm").hidden = true;
+  $("forgotPanel").hidden = false;
+  $("recoveryEmail").value = $("email").value.trim();
+  setStatus("");
+});
+
+$("cancelRecoveryButton").addEventListener("click", () => {
+  $("forgotPanel").hidden = true;
+  $("authForm").hidden = false;
+  setStatus("");
+});
+
+// ตั้งค่าเริ่มต้นทันที
+setMode(false);
+
+// 2. จัดการ Submit ฟอร์มเข้าสู่ระบบ
+$("authForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  if (!loginMode) {
+    return setStatus("ระบบสมัครสมาชิกใหม่อยู่ระหว่างตั้งค่า", "info");
+  }
+
+  if (!client) {
+    return setStatus("กำลังเชื่อมต่อระบบฐานข้อมูล กรุณารอสักครู่หรือตรวจสอบอินเทอร์เน็ต", "error");
+  }
+
+  const button = $("submitButton");
+  button.disabled = true;
+  setStatus("กำลังเข้าสู่ระบบ...");
+
+  try {
+    const email = $("email").value.trim();
+    const password = $("password").value;
+
+    const { error } = await client.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) throw error;
+
+    await refresh();
+    setStatus("เข้าสู่ระบบสำเร็จ", "success");
+  } catch (error) {
+    setStatus(
+      "เกิดข้อผิดพลาด: " + (error?.message || String(error)),
+      "error"
+    );
+  } finally {
+    button.disabled = false;
+  }
+});
+
+// 3. จัดการกู้คืนรหัสผ่าน
+$("forgotForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  if (!client) {
+    return setStatus("ไม่สามารถเชื่อมต่อฐานข้อมูลได้ กรุณาลองใหม่อีกครั้ง", "error");
+  }
+
+  const email = $("recoveryEmail").value.trim();
+  if (!email) {
+    return setStatus("กรุณากรอกอีเมล", "error");
+  }
+
+  const button = $("sendRecoveryButton");
+  button.disabled = true;
+  setStatus("กำลังส่งอีเมลกู้คืนรหัสผ่าน...");
+
+  try {
+    const { error } = await client.auth.resetPasswordForEmail(email, {
+      redirectTo: RECOVERY_URL
+    });
+
+    if (error) throw error;
+
+    setStatus(
+      "หากอีเมลนี้มีบัญชี MedCrew ระบบจะส่งลิงก์ตั้งรหัสผ่านใหม่ให้ กรุณาตรวจสอบกล่องจดหมายและ Spam",
+      "success"
+    );
+  } catch (error) {
+    setStatus(
+      "ส่งอีเมลไม่สำเร็จ: " + (error?.message || String(error)),
+      "error"
+    );
+  } finally {
+    button.disabled = false;
+  }
+});
+
+// 4. จัดการออกจากระบบ
+$("logoutButton").addEventListener("click", async () => {
+  if (!client) return;
+
+  try {
+    const { error } = await client.auth.signOut();
+    if (error) throw error;
+
+    await refresh();
+    setMode(false);
+    setStatus("ออกจากระบบแล้ว", "success");
+  } catch (error) {
+    setStatus("เกิดข้อผิดพลาด: " + error.message, "error");
+  }
+});
+
+async function refresh() {
+  if (!client) return;
+
+  const { data: { user }, error } = await client.auth.getUser();
+  if (error && error.name !== "AuthSessionMissingError") {
+    throw error;
+  }
+
+  const signedIn = Boolean(user);
+  $("account").hidden = !signedIn;
+
+  if (signedIn) {
+    $("authForm").hidden = true;
+    $("forgotPanel").hidden = true;
+    $("accountInfo").textContent = "เข้าสู่ระบบด้วย: " + user.email;
+  } else {
+    $("authForm").hidden = false;
+  }
+}
+
+// 5. โหลด Supabase SDK แบบไม่บล็อกการทำงานของหน้าเว็บ
+(async () => {
+  try {
+    const { createClient } = await import(
+      "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"
+    );
+
+    client = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    client.auth.onAuthStateChange(() => {
+      setTimeout(() => {
+        refresh().catch(error => setStatus(error.message, "error"));
+      }, 0);
+    });
+
+    await refresh();
+  } catch (error) {
+    console.warn("Supabase init warning:", error);
+  }
+})();
+</script>
+</body>
+</html>
