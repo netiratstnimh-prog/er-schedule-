@@ -148,7 +148,7 @@ button{cursor:pointer}
   background:white;
   color:var(--text);
   outline:none;
-  font-size:15px;
+  font-size:16px;
 }
 .input:focus{
   border-color:var(--teal);
@@ -231,7 +231,10 @@ button{cursor:pointer}
   font-weight:800;
   margin-top:22px;
 }
-.submit:disabled{opacity:.55;cursor:not-allowed}
+.submit:disabled{
+  opacity:.55;
+  cursor:not-allowed;
+}
 .secondary{
   background:#e8f3f4;
   color:var(--teal);
@@ -255,6 +258,56 @@ button{cursor:pointer}
   line-height:1.9;
   margin:25px 0;
 }
+
+/* ระบบลืมรหัสผ่าน */
+.forgot-wrap{
+  text-align:right;
+  margin-top:10px;
+}
+.forgot-btn{
+  background:none;
+  border:0;
+  color:var(--teal);
+  font-size:13px;
+  font-weight:700;
+  padding:5px 0;
+  text-decoration:underline;
+}
+.forgot-btn:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+}
+.forgot-panel{
+  margin-top:22px;
+  padding:20px;
+  background:#f8fcfc;
+  border:1px solid var(--border);
+  border-radius:14px;
+}
+.forgot-panel h3{
+  margin:0 0 8px;
+  color:var(--navy);
+  font-size:18px;
+}
+.forgot-panel p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
+.forgot-panel .submit{
+  margin-top:15px;
+}
+.forgot-cancel{
+  width:100%;
+  margin-top:12px;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:white;
+  color:var(--teal);
+  font-weight:700;
+}
+
 @media(max-width:540px){
   .panel{padding:22px 18px}
   .grid{grid-template-columns:1fr}
@@ -273,7 +326,9 @@ button{cursor:pointer}
       <span class="brand-icon">✚</span>
       <span>Med<em>Crew</em></span>
     </a>
-    <a class="back" href="./index.html">← กลับหน้าหลัก</a>
+    <a class="back" href="./index.html">
+      ← กลับหน้าหลัก
+    </a>
   </div>
 </nav>
 
@@ -308,14 +363,17 @@ button{cursor:pointer}
     <form id="authForm">
 
       <div id="signupFields">
-        <h2 class="section-title">สร้างบัญชี MedCrew</h2>
+        <h2 class="section-title">
+          สร้างบัญชี MedCrew
+        </h2>
         <p class="subtitle">
           กรอกข้อมูลให้ถูกต้องเพื่อใช้ในการสมัครสมาชิก
           และตรวจสอบคุณสมบัติวิชาชีพ
         </p>
 
         <label class="label" for="displayName">
-          ชื่อ–นามสกุลจริง <span class="required">*</span>
+          ชื่อ–นามสกุลจริง
+          <span class="required">*</span>
         </label>
         <input class="input" id="displayName"
           autocomplete="name" maxlength="100">
@@ -336,7 +394,9 @@ button{cursor:pointer}
 
         <hr class="divider">
 
-        <h3 class="section-title">ประเภทสมาชิก</h3>
+        <h3 class="section-title">
+          ประเภทสมาชิก
+        </h3>
         <p class="subtitle">
           เลือกประเภทสมาชิกให้ตรงกับคุณสมบัติของคุณ
         </p>
@@ -429,9 +489,19 @@ button{cursor:pointer}
       <input class="input" id="password"
         type="password" minlength="8"
         autocomplete="new-password" required>
+
       <p class="hint" id="passwordHint">
         รหัสผ่านอย่างน้อย 8 ตัวอักษร
       </p>
+
+      <!-- ปุ่มลืมรหัสผ่าน -->
+      <div class="forgot-wrap" id="forgotWrap" hidden>
+        <button type="button"
+          id="forgotButton"
+          class="forgot-btn">
+          ลืมรหัสผ่าน?
+        </button>
+      </div>
 
       <div id="signupNotice" class="note">
         การสมัครสมาชิกใหม่จะเปิดใช้งาน
@@ -446,6 +516,43 @@ button{cursor:pointer}
 
     </form>
 
+    <!-- แบบฟอร์มกู้คืนรหัสผ่าน -->
+    <div id="forgotPanel" class="forgot-panel" hidden>
+      <h3>กู้คืนรหัสผ่าน MedCrew</h3>
+      <p>
+        กรอกอีเมลที่ใช้สมัครสมาชิก
+        ระบบจะส่งลิงก์สำหรับตั้งรหัสผ่านใหม่
+        ไปยังอีเมลของคุณ
+      </p>
+
+      <form id="forgotForm">
+        <label class="label" for="recoveryEmail">
+          อีเมลบัญชี MedCrew
+        </label>
+        <input
+          class="input"
+          id="recoveryEmail"
+          type="email"
+          autocomplete="email"
+          required
+          placeholder="example@email.com">
+
+        <button
+          id="sendRecoveryButton"
+          class="submit"
+          type="submit">
+          ส่งลิงก์ตั้งรหัสผ่านใหม่
+        </button>
+
+        <button
+          type="button"
+          id="cancelRecoveryButton"
+          class="forgot-cancel">
+          กลับไปเข้าสู่ระบบ
+        </button>
+      </form>
+    </div>
+
     <div id="status" class="status"
       role="status" aria-live="polite"></div>
 
@@ -458,13 +565,18 @@ button{cursor:pointer}
 </main>
 
 <script type="module">
+
 const SUPABASE_URL =
   "https://chmkujuiqodkiptcjseq.supabase.co";
 
 const SUPABASE_KEY =
   "sb_publishable_5CpOijQGj5k9JLbSAxLaiQ_-cDKlmgu";
 
+const RECOVERY_URL =
+  "https://er-schedule.vercel.app/reset-password.html";
+
 const $ = id => document.getElementById(id);
+
 const setStatus = message => {
   $("status").textContent = message;
 };
@@ -473,14 +585,11 @@ let client;
 let loginMode = false;
 let selectedRole = "general";
 
-/*
-  ปิดการสมัครสมาชิกใหม่ชั่วคราว
-  จนกว่าจะติดตั้งฐานข้อมูลและ Storage
-  เพื่อไม่ให้ระบบรับบัญชีที่ไม่มีเอกสารจริง
-*/
 const REGISTRATION_READY = false;
 
-const professionalRoles = ["RN","PN","NA","CG"];
+const professionalRoles = [
+  "RN","PN","NA","CG"
+];
 
 document.querySelectorAll(".role").forEach(button=>{
   button.addEventListener("click",()=>{
@@ -513,6 +622,9 @@ function setMode(login){
 
   $("signupFields").hidden = login;
   $("signupNotice").hidden = login;
+  $("forgotWrap").hidden = !login;
+  $("forgotPanel").hidden = true;
+  $("authForm").hidden = false;
 
   $("signupTab").classList.toggle("active",!login);
   $("loginTab").classList.toggle("active",login);
@@ -530,6 +642,7 @@ function setMode(login){
     login ? "current-password" : "new-password";
 
   $("passwordHint").hidden = login;
+
   setStatus("");
 }
 
@@ -540,6 +653,21 @@ $("signupTab").addEventListener("click",()=>{
 $("loginTab").addEventListener("click",()=>{
   setMode(true);
 });
+
+$("forgotButton").addEventListener("click",()=>{
+  $("authForm").hidden = true;
+  $("forgotPanel").hidden = false;
+  $("recoveryEmail").value = $("email").value.trim();
+  setStatus("");
+});
+
+$("cancelRecoveryButton").addEventListener(
+  "click",()=>{
+    $("forgotPanel").hidden = true;
+    $("authForm").hidden = false;
+    setStatus("");
+  }
+);
 
 async function refresh(){
   if(!client)return;
@@ -553,73 +681,135 @@ async function refresh(){
 
   const signedIn = Boolean(user);
 
-  $("authForm").hidden = signedIn;
   $("account").hidden = !signedIn;
 
   if(signedIn){
+    $("authForm").hidden = true;
+    $("forgotPanel").hidden = true;
     $("accountInfo").textContent =
       "เข้าสู่ระบบด้วย: " + user.email;
+  }else{
+    $("authForm").hidden = false;
   }
 }
 
-$("authForm").addEventListener("submit",async event=>{
-  event.preventDefault();
+$("authForm").addEventListener(
+  "submit",async event=>{
 
-  if(!client){
-    return setStatus("ไม่สามารถเชื่อมต่อ Supabase");
+    event.preventDefault();
+
+    if(!client){
+      return setStatus(
+        "ไม่สามารถเชื่อมต่อ Supabase"
+      );
+    }
+
+    if(!loginMode){
+      return setStatus(
+        "ระบบสมัครสมาชิกใหม่อยู่ระหว่างตั้งค่า"
+      );
+    }
+
+    const button = $("submitButton");
+    button.disabled = true;
+    setStatus("กำลังเข้าสู่ระบบ...");
+
+    try{
+      const email = $("email").value.trim();
+      const password = $("password").value;
+
+      const {error} =
+        await client.auth.signInWithPassword({
+          email,
+          password
+        });
+
+      if(error)throw error;
+
+      await refresh();
+      setStatus("เข้าสู่ระบบสำเร็จ");
+
+    }catch(error){
+      setStatus(
+        "เกิดข้อผิดพลาด: " +
+        (error?.message || String(error))
+      );
+    }finally{
+      button.disabled = false;
+    }
   }
+);
 
-  if(!loginMode){
-    return setStatus(
-      "ระบบสมัครสมาชิกใหม่อยู่ระหว่างตั้งค่า " +
-      "โปรดลองอีกครั้งหลังเปิดใช้งาน"
-    );
+$("forgotForm").addEventListener(
+  "submit",async event=>{
+
+    event.preventDefault();
+
+    if(!client){
+      setStatus("ไม่สามารถเชื่อมต่อ Supabase");
+      return;
+    }
+
+    const email = $("recoveryEmail").value.trim();
+
+    if(!email){
+      setStatus("กรุณากรอกอีเมล");
+      return;
+    }
+
+    const button = $("sendRecoveryButton");
+    button.disabled = true;
+
+    setStatus("กำลังส่งอีเมลกู้คืนรหัสผ่าน...");
+
+    try{
+      const {error} =
+        await client.auth.resetPasswordForEmail(
+          email,
+          {
+            redirectTo:RECOVERY_URL
+          }
+        );
+
+      if(error)throw error;
+
+      setStatus(
+        "หากอีเมลนี้มีบัญชี MedCrew " +
+        "ระบบจะส่งลิงก์ตั้งรหัสผ่านใหม่ให้ " +
+        "กรุณาตรวจสอบกล่องจดหมายและ Spam"
+      );
+
+    }catch(error){
+      setStatus(
+        "ส่งอีเมลไม่สำเร็จ: " +
+        (error?.message || String(error))
+      );
+    }finally{
+      button.disabled = false;
+    }
   }
+);
 
-  const button = $("submitButton");
-  button.disabled = true;
-  setStatus("กำลังเข้าสู่ระบบ...");
+$("logoutButton").addEventListener(
+  "click",async()=>{
 
-  try{
-    const email = $("email").value.trim();
-    const password = $("password").value;
+    if(!client)return;
 
-    const {error} =
-      await client.auth.signInWithPassword({
-        email,
-        password
-      });
+    try{
+      const {error} = await client.auth.signOut();
+      if(error)throw error;
 
-    if(error)throw error;
+      await refresh();
+      setMode(false);
+      setStatus("ออกจากระบบแล้ว");
 
-    await refresh();
-    setStatus("เข้าสู่ระบบสำเร็จ");
-
-  }catch(error){
-    setStatus(
-      "เกิดข้อผิดพลาด: " +
-      (error?.message || String(error))
-    );
-  }finally{
-    button.disabled = false;
+    }catch(error){
+      setStatus(
+        "เกิดข้อผิดพลาด: " + error.message
+      );
+    }
   }
-});
-
-$("logoutButton").addEventListener("click",async()=>{
-  if(!client)return;
-
-  try{
-    const {error} = await client.auth.signOut();
-    if(error)throw error;
-
-    await refresh();
-    setMode(false);
-    setStatus("ออกจากระบบแล้ว");
-
-  }catch(error){
-    setStatus("เกิดข้อผิดพลาด: "+error.message);
-  }
-});
+);
 
 try{
   const {createClient} = await import(
@@ -648,6 +838,7 @@ try{
     (error?.message || String(error))
   );
 }
+
 </script>
 </body>
 </html>
