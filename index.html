@@ -5,447 +5,738 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#edf7f8">
-<title>MadCrewTH.Group | Healthcare Careers</title>
+<meta name="description" content="MadCrewTH.Group แพลตฟอร์มค้นหางานสำหรับบุคลากรทางการแพทย์ในประเทศไทย">
+<title>MadCrewTH.Group | Healthcare Careers Thailand</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root{
-  --navy:#102b40;
-  --teal:#087e83;
-  --muted:#61788a;
-  --glass:rgba(255,255,255,.35);
+:root {
+  --navy: #102b40;
+  --teal: #087e83;
+  --teal-dark: #06676b;
+  --muted: #64788a;
+  --bg: #f4f8fa;
+  --glass: rgba(255,255,255,.27);
+  --glass-border: rgba(255,255,255,.75);
+  --shadow: 0 8px 30px rgba(18,66,85,.07);
 }
 
-*{box-sizing:border-box}
-
-html{
-  scroll-behavior:smooth;
-  scroll-padding-top:130px;
+* {
+  box-sizing: border-box;
 }
 
-body{
-  margin:0;
-  overflow-x:hidden;
-  font-family:"Noto Sans Thai",sans-serif;
-  color:var(--navy);
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 145px;
+}
+
+body {
+  margin: 0;
+  min-width: 0;
+  overflow-x: hidden;
+  font-family: "Noto Sans Thai",sans-serif;
+  color: var(--navy);
   background:
-    radial-gradient(circle at 10% 15%,#c7eeeb,transparent 38%),
-    radial-gradient(circle at 90% 40%,#d2e3ff,transparent 42%),
+    radial-gradient(ellipse at 10% 10%,#c9eeeb,transparent 38%),
+    radial-gradient(ellipse at 90% 38%,#d8e6fa,transparent 43%),
     #f4f8fa;
+  -webkit-font-smoothing: antialiased;
 }
 
-button,input,select{font:inherit}
-button{cursor:pointer}
-a{text-decoration:none;color:inherit}
-
-.container{
-  width:min(1080px,calc(100% - 28px));
-  margin:auto;
+body.modal-open {
+  overflow: hidden;
 }
 
-.glass{
-  background:var(--glass);
-  border:1px solid rgba(255,255,255,.8);
+button,input,select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+
+.container {
+  width: min(1080px,calc(100% - 28px));
+  margin-inline: auto;
+}
+
+/* GLASS SURFACE */
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
   box-shadow:
-    0 8px 30px rgba(18,66,85,.07),
-    inset 0 1px rgba(255,255,255,.7);
-  backdrop-filter:blur(20px) saturate(160%);
-  -webkit-backdrop-filter:blur(20px) saturate(160%);
+    var(--shadow),
+    inset 0 1px 1px rgba(255,255,255,.75);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  backdrop-filter: blur(24px) saturate(165%);
 }
 
 /* HEADER */
 
-header{
-  position:sticky;
-  top:0;
-  z-index:30;
-  padding:8px 0;
-  background:rgba(235,248,249,.23);
-  backdrop-filter:blur(18px);
-  -webkit-backdrop-filter:blur(18px);
-  border-bottom:1px solid rgba(255,255,255,.55);
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: 8px 0;
+  background: rgba(235,248,249,.22);
+  border-bottom: 1px solid rgba(255,255,255,.55);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
 }
 
-.headrow{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  margin-bottom:7px;
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
 }
 
-.brand{
-  font-weight:800;
-  font-size:clamp(15px,3.4vw,20px);
-  white-space:nowrap;
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  color: var(--navy);
+  font-family: "Plus Jakarta Sans",sans-serif;
+  font-size: clamp(14px,3.5vw,20px);
+  font-weight: 800;
+  letter-spacing: -.65px;
+  white-space: nowrap;
 }
 
-.brand span{color:var(--teal)}
-
-.auth{
-  display:flex;
-  gap:6px;
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: linear-gradient(145deg,#0b9492,#09647b);
+  color: white;
+  font-family: sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  box-shadow: inset 0 1px 2px rgba(255,255,255,.35);
 }
 
-.auth a,.button{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  padding:9px 13px;
-  border-radius:10px;
-  border:1px solid rgba(255,255,255,.8);
-  background:rgba(255,255,255,.5);
-  font-size:12px;
-  font-weight:700;
+.brand span.accent {
+  color: var(--teal);
 }
 
-.auth a:last-child,.button.primary{
-  background:var(--teal);
-  color:white;
-  border-color:var(--teal);
+.auth {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
-/* LIQUID GLASS NAV */
-
-.tabs{
-  position:relative;
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  padding:5px;
-  border-radius:999px;
-  isolation:isolate;
-  touch-action:pan-y;
-  user-select:none;
-  -webkit-user-select:none;
+.auth a,.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 37px;
+  padding: 8px 13px;
+  border: 1px solid rgba(255,255,255,.85);
+  border-radius: 10px;
+  background: rgba(255,255,255,.5);
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
 }
 
-.indicator{
-  position:absolute;
-  top:5px;
-  bottom:5px;
-  left:0;
-  z-index:-1;
-  border:1px solid rgba(255,255,255,.96);
-  border-radius:999px;
-  background:linear-gradient(
-    155deg,
-    rgba(255,255,255,.92),
-    rgba(220,249,247,.56)
+.auth a:last-child,
+.button.primary {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: white;
+}
+
+/* PROFESSIONAL LIQUID GLASS NAV */
+
+.tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  padding: 5px;
+  border-radius: 999px;
+  isolation: isolate;
+  background: rgba(255,255,255,.24);
+  border: 1px solid rgba(255,255,255,.75);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  backdrop-filter: blur(24px) saturate(170%);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.indicator {
+  position: absolute;
+  z-index: -1;
+  top: 5px;
+  bottom: 5px;
+  left: 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,.9),
+    rgba(231,250,248,.64)
   );
+  border: 1px solid rgba(255,255,255,.97);
   box-shadow:
-    0 5px 14px rgba(8,87,99,.16),
-    inset 0 1px 2px white;
-  pointer-events:none;
-  will-change:transform;
+    0 5px 15px rgba(28,93,103,.14),
+    inset 0 1px 2px rgba(255,255,255,.98),
+    inset 0 -1px 2px rgba(93,156,162,.08);
+  pointer-events: none;
+  will-change: transform;
   transition:
-    transform .34s cubic-bezier(.2,.9,.2,1),
-    width .2s;
+    transform .38s cubic-bezier(.22,1,.36,1),
+    width .2s ease;
 }
 
-.tab{
-  min-width:0;
-  min-height:40px;
-  padding:7px 3px;
-  border:0;
-  border-radius:999px;
-  background:none;
-  color:#536d7c;
-  font-size:clamp(9px,2.7vw,12px);
-  font-weight:700;
-  touch-action:pan-y;
+.indicator::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 13%;
+  right: 13%;
+  height: 40%;
+  border-radius: 50%;
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,.8),
+    transparent
+  );
 }
 
-.tab.active{color:#075e63}
+.tab {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  min-height: 43px;
+  padding: 8px 5px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #7b929e;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  touch-action: pan-y;
+  transition: color .25s ease;
+}
+
+.tab.active {
+  color: var(--teal-dark);
+  font-weight: 700;
+}
+
+.tab svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: .78;
+}
+
+.tab.active svg {
+  opacity: 1;
+}
 
 /* HERO */
 
-.hero{padding:65px 0 55px}
-
-.eyebrow{
-  color:var(--teal);
-  font-size:11px;
-  letter-spacing:1px;
-  font-weight:800;
+.hero {
+  padding: 65px 0 52px;
 }
 
-h1{
-  margin:16px 0;
-  font-size:clamp(30px,6vw,52px);
-  line-height:1.35;
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--teal);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
 }
 
-h1 em{
-  font-style:normal;
-  color:var(--teal);
+.eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #0a9b97;
 }
 
-.intro{
-  max-width:660px;
-  color:var(--muted);
-  font-size:14px;
-  line-height:1.85;
+.hero h1 {
+  margin: 17px 0 13px;
+  font-size: clamp(30px,5.7vw,52px);
+  line-height: 1.35;
+  font-weight: 800;
+  letter-spacing: -.6px;
 }
 
-.search{
-  display:flex;
-  gap:8px;
-  max-width:730px;
-  margin-top:25px;
-  padding:7px;
-  border-radius:16px;
+.hero h1 em {
+  color: var(--teal);
+  font-style: normal;
+  overflow-wrap: anywhere;
 }
 
-.search input{
-  flex:1;
-  min-width:0;
-  padding:12px;
-  border:0;
-  outline:none;
-  background:transparent;
-  font-size:16px;
+.intro {
+  max-width: 660px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
 }
 
-.search button{
-  padding:10px 19px;
-  border:0;
-  border-radius:10px;
-  background:var(--teal);
-  color:white;
-  font-weight:700;
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 730px;
+  margin-top: 25px;
+  padding: 7px;
+  border-radius: 16px;
 }
 
-.chips{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-top:14px;
+.search-icon {
+  display: grid;
+  place-items: center;
+  padding-left: 11px;
+  color: #7e95a1;
 }
 
-.chips button,.filter{
-  padding:8px 15px;
-  border:1px solid rgba(255,255,255,.8);
-  border-radius:999px;
-  background:rgba(255,255,255,.42);
-  color:var(--navy);
-  font-size:12px;
+.search-icon svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
 }
 
-.filter.active{
-  background:var(--navy);
-  color:white;
+.search input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 12px 3px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--navy);
+  font-size: 16px;
 }
 
-/* CONTENT */
-
-section.content{padding:40px 0}
-
-h2{
-  margin:0 0 9px;
-  font-size:clamp(22px,4vw,30px);
+.search input::placeholder {
+  color: #8499a5;
+  font-size: 13px;
 }
 
-.sub{
-  margin:0 0 23px;
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.8;
+.search button {
+  min-height: 43px;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--teal);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
 }
 
-.panel{
-  padding:23px;
-  border-radius:20px;
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 15px;
 }
 
-.formgrid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:14px;
+.chips button,
+.filter {
+  min-height: 37px;
+  padding: 8px 15px;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 999px;
+  background: rgba(255,255,255,.45);
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 600;
 }
 
-.field{
-  display:grid;
-  gap:7px;
-  font-size:12px;
-  font-weight:700;
+.filter.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: white;
 }
 
-.field input,.field select{
-  width:100%;
-  min-width:0;
-  padding:12px;
-  border:1px solid rgba(138,169,182,.32);
-  border-radius:11px;
-  background:rgba(255,255,255,.7);
-  color:var(--navy);
+/* SECTIONS */
+
+section.content {
+  padding: 42px 0;
+  scroll-margin-top: 145px;
 }
 
-.result{
-  margin-top:17px;
-  padding:16px;
-  border-radius:12px;
-  background:rgba(220,248,244,.65);
+h2 {
+  margin: 0 0 9px;
+  font-size: clamp(22px,4vw,30px);
+  line-height: 1.45;
 }
 
-.result strong{
-  font-size:23px;
-  color:var(--teal);
+.sub {
+  margin: 0 0 23px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.85;
 }
 
-.fine{
-  color:var(--muted);
-  font-size:11px;
-  line-height:1.8;
+.panel {
+  padding: 24px;
+  border-radius: 20px;
 }
 
-.row{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  flex-wrap:wrap;
+.formgrid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 14px;
 }
 
-/* JOBS */
-
-.jobs{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:13px;
-  margin-top:15px;
+.field {
+  display: grid;
+  gap: 8px;
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 700;
 }
 
-.job{
-  padding:20px;
-  border-radius:16px;
+.field input,
+.field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 45px;
+  padding: 11px 12px;
+  border: 1px solid rgba(138,169,182,.32);
+  border-radius: 11px;
+  background: rgba(255,255,255,.68);
+  color: var(--navy);
+  font-size: 14px;
 }
 
-.job h3{
-  margin:0 0 6px;
-  font-size:16px;
+.result {
+  margin-top: 18px;
+  padding: 18px;
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: 13px;
+  background: rgba(220,248,244,.62);
 }
 
-.job p{
-  margin:4px 0;
-  color:var(--muted);
-  font-size:12px;
+.result strong {
+  display: block;
+  margin: 5px 0;
+  color: var(--teal);
+  font-size: clamp(21px,4vw,27px);
 }
 
-.salary{
-  color:var(--teal)!important;
-  font-weight:800;
+.fine {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.85;
 }
 
-.job button{
-  margin-top:12px;
-  padding:9px 12px;
-  border:0;
-  border-radius:9px;
-  background:var(--navy);
-  color:white;
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
-.empty{
-  grid-column:1/-1;
-  padding:25px;
-  text-align:center;
+/* JOB CARDS */
+
+.jobs {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.job {
+  min-width: 0;
+  padding: 21px;
+  border-radius: 16px;
+}
+
+.job h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.job p {
+  margin: 5px 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.job .salary {
+  color: var(--teal);
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.job button {
+  margin-top: 13px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--navy);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.empty {
+  grid-column: 1/-1;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
 }
 
 /* CONTACT */
 
-.contact{
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
-.contact a{
-  padding:11px 17px;
-  border:1px solid white;
-  border-radius:11px;
-  background:rgba(255,255,255,.6);
-  font-size:13px;
-  font-weight:700;
+.contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 43px;
+  padding: 11px 17px;
+  border: 1px solid rgba(255,255,255,.85);
+  border-radius: 11px;
+  background: rgba(255,255,255,.56);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.contact svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: .75;
 }
 
 /* FOOTER */
 
-footer{
-  margin-top:45px;
-  padding:28px 0;
-  background:var(--navy);
-  color:#c9d8df;
-  font-size:12px;
+footer {
+  margin-top: 45px;
+  padding: 30px 0;
+  background: var(--navy);
+  color: #c9d8df;
+  font-size: 12px;
+}
+
+footer strong {
+  display: block;
+  margin-bottom: 6px;
+  color: white;
+  font-family: "Plus Jakarta Sans",sans-serif;
+  font-size: 17px;
 }
 
 /* MODAL */
 
-.modal{
-  position:fixed;
-  inset:0;
-  z-index:100;
-  display:none;
-  place-items:center;
-  padding:16px;
-  background:rgba(13,35,50,.58);
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  place-items: center;
+  padding: 16px;
+  background: rgba(13,35,50,.58);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
 }
 
-.modal.open{display:grid}
-
-.dialog{
-  width:min(430px,100%);
-  max-height:90dvh;
-  overflow:auto;
-  padding:25px;
-  border-radius:18px;
-  background:white;
+.modal.open {
+  display: grid;
 }
 
-.dialog p{
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.8;
+.dialog {
+  width: min(430px,100%);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 25px;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 20px 45px rgba(0,0,0,.16);
+}
+
+.dialog h3 {
+  margin: 0 0 10px;
+  font-size: 19px;
+}
+
+.dialog p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.85;
 }
 
 /* MOBILE */
 
-@media(max-width:700px){
-  .hero{padding:43px 0 35px}
-  .formgrid{grid-template-columns:1fr}
-  .jobs{grid-template-columns:1fr}
-  .panel{padding:17px}
-  .auth a{padding:8px;font-size:10px}
-  .tab{min-height:37px}
-  .search button{padding:10px 12px;font-size:12px}
+@media(max-width:700px) {
+  .hero {
+    padding: 43px 0 36px;
+  }
+
+  .formgrid {
+    grid-template-columns: 1fr;
+  }
+
+  .jobs {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+
+  .auth a {
+    min-height: 34px;
+    padding: 8px 9px;
+    font-size: 10px;
+  }
+
+  .tab {
+    flex-direction: column;
+    gap: 3px;
+    min-height: 49px;
+    padding: 6px 2px;
+    font-size: 10px;
+    letter-spacing: .1px;
+  }
+
+  .tab svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .tabs {
+    padding: 4px;
+  }
+
+  .indicator {
+    top: 4px;
+    bottom: 4px;
+  }
+
+  .search button {
+    padding: 10px 13px;
+    font-size: 12px;
+  }
+
+  section.content {
+    padding: 35px 0;
+  }
 }
 
-@media(max-width:360px){
-  .brand{font-size:13px}
-  .auth a{font-size:9px;padding:7px 5px}
-  .tab{font-size:9px}
+@media(max-width:360px) {
+  .brand {
+    font-size: 12px;
+  }
+
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    font-size: 20px;
+  }
+
+  .auth a {
+    padding: 7px 6px;
+    font-size: 9px;
+  }
+
+  .tab {
+    font-size: 9px;
+  }
+
+  .tab svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
 }
 
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .indicator{transition:none}
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .indicator {
+    transition: none;
+  }
 }
 
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .glass{background:white}
-  header{background:#f4f8fa}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .glass {
+    background: rgba(255,255,255,.95);
+  }
+
+  .site-header {
+    background: #f4f8fa;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<header>
+<!-- HEADER -->
+
+<header class="site-header" id="siteHeader">
   <div class="container">
 
-    <div class="headrow">
-      <a href="#home" class="brand">
-        ✚ MadCrew<span>TH.Group</span>
+    <div class="header-row">
+      <a href="#home" class="brand" aria-label="MadCrewTH.Group Home">
+        <span class="brand-mark">+</span>
+        MadCrew<span class="accent">TH.Group</span>
       </a>
 
       <div class="auth">
@@ -454,23 +745,42 @@ footer{
       </div>
     </div>
 
-    <nav class="tabs glass" id="tabs" aria-label="เมนูหลัก">
+    <!-- LIQUID GLASS MENU -->
+
+    <nav class="tabs glass" id="tabs" aria-label="Main navigation">
       <span class="indicator" id="indicator" aria-hidden="true"></span>
 
-      <button class="tab active" data-target="home" aria-current="location">
-        หน้าแรก
+      <button type="button" class="tab active" data-target="home" aria-current="location">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>
+        </svg>
+        <span>Home</span>
       </button>
 
-      <button class="tab" data-target="calculator">
-        คำนวณราคาเบื้องต้น
+      <button type="button" class="tab" data-target="calculator">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="5" y="3" width="14" height="18" rx="2"/>
+          <path d="M8 7h8M8 11h2m4 0h2M8 15h2m4 0h2"/>
+        </svg>
+        <span>Pricing</span>
       </button>
 
-      <button class="tab" data-target="areas">
-        ค้นหาพื้นที่รองรับ
+      <button type="button" class="tab" data-target="areas">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z"/>
+          <circle cx="12" cy="10" r="2.5"/>
+        </svg>
+        <span>Coverage</span>
       </button>
 
-      <button class="tab" data-target="contact">
-        ติดต่อ Mad Crew
+      <button type="button" class="tab" data-target="contact">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 13v-2a8 8 0 0 1 16 0v6a3 3 0 0 1-3 3h-3"/>
+          <rect x="2" y="11" width="4" height="7" rx="2"/>
+          <rect x="18" y="11" width="4" height="7" rx="2"/>
+          <path d="M11 20h3"/>
+        </svg>
+        <span>Contact</span>
       </button>
     </nav>
 
@@ -497,26 +807,34 @@ footer{
       การทำงานทั่วประเทศไทย
     </p>
 
-    <div class="search glass">
+    <div class="search glass" role="search">
+      <span class="search-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="m20 20-4-4"/>
+        </svg>
+      </span>
+
       <input
         id="search"
         type="search"
         placeholder="ค้นหาตำแหน่งงาน โรงพยาบาล..."
-        aria-label="ค้นหางาน"
+        aria-label="ค้นหาตำแหน่งงาน"
       >
-      <button id="searchBtn">ค้นหา</button>
+
+      <button type="button" id="searchBtn">ค้นหา</button>
     </div>
 
     <div class="chips">
-      <button data-quick="RN">RN · พยาบาล</button>
-      <button data-quick="PN">PN · ผู้ช่วยพยาบาล</button>
-      <button data-quick="NA">NA · ผู้ช่วยเหลือคนไข้</button>
+      <button type="button" data-quick="RN">RN · พยาบาล</button>
+      <button type="button" data-quick="PN">PN · ผู้ช่วยพยาบาล</button>
+      <button type="button" data-quick="NA">NA · ผู้ช่วยเหลือคนไข้</button>
     </div>
 
   </div>
 </section>
 
-<!-- CALCULATOR -->
+<!-- PRICING -->
 
 <section class="content" id="calculator">
   <div class="container">
@@ -524,12 +842,11 @@ footer{
     <h2>คำนวณราคาเบื้องต้น</h2>
 
     <p class="sub">
-      ทดลองประเมินงบประมาณสำหรับการจัดเวรบุคลากร
-      (อัตราตัวอย่าง ยังไม่ใช่ราคาบริการจริง)
+      ทดลองประเมินงบประมาณสำหรับการจัดเวรบุคลากรทางการแพทย์
+      โดยใช้อัตราตัวอย่างสำหรับทดสอบระบบ
     </p>
 
     <div class="panel glass">
-
       <div class="formgrid">
 
         <label class="field">
@@ -543,33 +860,33 @@ footer{
 
         <label class="field">
           จำนวนเวร
-          <input id="shifts" type="number" min="1" max="1000" value="1" inputmode="numeric">
+          <input id="shifts" type="number" min="1" max="1000" step="1" value="1" inputmode="numeric">
         </label>
 
         <label class="field">
           จำนวนคนต่อเวร
-          <input id="people" type="number" min="1" max="100" value="1" inputmode="numeric">
+          <input id="people" type="number" min="1" max="100" step="1" value="1" inputmode="numeric">
         </label>
 
       </div>
 
-      <div class="result">
+      <div class="result" aria-live="polite">
         <div class="fine">งบประมาณตัวอย่าง</div>
         <strong id="estimate">—</strong>
         <div class="fine" id="formula"></div>
       </div>
 
       <p class="fine">
-        * อัตราสมมติสำหรับสาธิต: RN 1,500 / PN 1,000 /
-        NA 800 บาทต่อคนต่อเวร ไม่รวมเงื่อนไขการทำงาน
-        ค่าธรรมเนียม และภาษี ไม่ใช่ใบเสนอราคา
+        * อัตราสมมติสำหรับสาธิต: RN 1,500 บาท,
+        PN 1,000 บาท และ NA 800 บาทต่อคนต่อเวร
+        ไม่ใช่ราคาบริการจริงหรือใบเสนอราคา
       </p>
-
     </div>
+
   </div>
 </section>
 
-<!-- AREAS -->
+<!-- COVERAGE -->
 
 <section class="content" id="areas">
   <div class="container">
@@ -577,20 +894,20 @@ footer{
     <h2>ค้นหาพื้นที่รองรับ</h2>
 
     <p class="sub">
-      ทดลองเลือกจังหวัดและดูตำแหน่งงานในระบบตัวอย่าง
-      ยังไม่ใช่การยืนยันพื้นที่ให้บริการจริง
+      ค้นหาตำแหน่งงานตามจังหวัดและประเภทบุคลากร
+      ขณะนี้ยังเป็นข้อมูลตัวอย่างสำหรับทดสอบระบบ
     </p>
 
     <div class="panel glass">
 
       <div class="row">
         <label class="field" style="flex:1;min-width:180px">
-          จังหวัด
+          เลือกจังหวัด
           <select id="province">
             <option value="">ทุกจังหวัด</option>
-            <option>กรุงเทพมหานคร</option>
-            <option>นนทบุรี</option>
-            <option>เชียงใหม่</option>
+            <option value="กรุงเทพมหานคร">กรุงเทพมหานคร</option>
+            <option value="นนทบุรี">นนทบุรี</option>
+            <option value="เชียงใหม่">เชียงใหม่</option>
           </select>
         </label>
 
@@ -598,10 +915,10 @@ footer{
       </div>
 
       <div class="chips" id="filters">
-        <button class="filter active" data-type="ทั้งหมด" aria-pressed="true">ทั้งหมด</button>
-        <button class="filter" data-type="RN" aria-pressed="false">RN</button>
-        <button class="filter" data-type="PN" aria-pressed="false">PN</button>
-        <button class="filter" data-type="NA" aria-pressed="false">NA</button>
+        <button type="button" class="filter active" data-type="ทั้งหมด" aria-pressed="true">ทั้งหมด</button>
+        <button type="button" class="filter" data-type="RN" aria-pressed="false">RN</button>
+        <button type="button" class="filter" data-type="PN" aria-pressed="false">PN</button>
+        <button type="button" class="filter" data-type="NA" aria-pressed="false">NA</button>
       </div>
 
       <div class="jobs" id="jobs"></div>
@@ -620,12 +937,27 @@ footer{
 
       <p class="sub">
         สำหรับโรงพยาบาล คลินิก และบุคลากรทางการแพทย์
-        ที่ต้องการสอบถามรายละเอียด
+        ที่ต้องการสอบถามรายละเอียดเกี่ยวกับแพลตฟอร์ม
       </p>
 
       <div class="contact">
-        <a href="./register.html">สมัครสมาชิก / เข้าสู่ระบบ</a>
-        <a href="./post-job.html">ลงประกาศงาน</a>
+
+        <a href="./register.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 21a8 8 0 0 1 16 0"/>
+          </svg>
+          สมัครสมาชิก / เข้าสู่ระบบ
+        </a>
+
+        <a href="./post-job.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="7" width="18" height="14" rx="2"/>
+            <path d="M9 7V4h6v3M3 13h18"/>
+          </svg>
+          ลงประกาศงาน
+        </a>
+
       </div>
 
       <p class="fine">
@@ -639,46 +971,52 @@ footer{
 
 </main>
 
+<!-- FOOTER -->
+
 <footer>
   <div class="container">
     <strong>MadCrewTH.Group</strong>
-    <div>Healthcare Careers Thailand · © 2026 MadCrewTH.Group</div>
+    <div>Healthcare Careers Thailand</div>
+    <div>© 2026 MadCrewTH.Group. All rights reserved.</div>
   </div>
 </footer>
 
 <!-- MODAL -->
 
 <div class="modal" id="modal">
-  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalText">
     <h3 id="modalTitle"></h3>
     <p id="modalText"></p>
-    <button class="button primary" id="closeModal">ปิด</button>
+    <button type="button" class="button primary" id="closeModal">ปิด</button>
   </div>
 </div>
 
 <script>
 
-/* GLASS NAVIGATION */
+/* NAVIGATION */
 
 const tabs = [...document.querySelectorAll(".tab")];
 const indicator = document.getElementById("indicator");
 const nav = document.getElementById("tabs");
+const header = document.getElementById("siteHeader");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 let active = 0;
 let dragging = false;
 let startX = 0;
 let startIndex = 0;
 let dragDelta = 0;
-let ignoreClick = false;
+let suppressClick = false;
+let navScrollLock = false;
+let navScrollTimer = null;
 
-const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+function place(index, instant = false) {
+  const button = tabs[index];
+  if (!button) return;
 
-function place(i, instant = false) {
-  i = Math.max(0, Math.min(tabs.length - 1, i));
-
-  const button = tabs[i];
-
-  if (instant) indicator.style.transition = "none";
+  if (instant) {
+    indicator.style.transition = "none";
+  }
 
   indicator.style.width = button.offsetWidth + "px";
   indicator.style.transform =
@@ -686,21 +1024,23 @@ function place(i, instant = false) {
 
   if (instant) {
     requestAnimationFrame(() => {
-      indicator.style.transition = "";
+      requestAnimationFrame(() => {
+        indicator.style.transition = "";
+      });
     });
   }
 }
 
-function activate(i, scroll = false) {
-  active = Math.max(0, Math.min(tabs.length - 1, i));
+function activate(index, shouldScroll = false) {
+  active = Math.max(0,Math.min(tabs.length - 1,index));
 
-  tabs.forEach((button, index) => {
-    const selected = index === active;
+  tabs.forEach((button,i) => {
+    const isActive = i === active;
 
-    button.classList.toggle("active", selected);
+    button.classList.toggle("active",isActive);
 
-    if (selected) {
-      button.setAttribute("aria-current", "location");
+    if (isActive) {
+      button.setAttribute("aria-current","location");
     } else {
       button.removeAttribute("aria-current");
     }
@@ -708,38 +1048,48 @@ function activate(i, scroll = false) {
 
   place(active);
 
-  if (scroll) {
+  if (shouldScroll) {
+    navScrollLock = true;
+    clearTimeout(navScrollTimer);
+
     const target = document.getElementById(
       tabs[active].dataset.target
     );
 
-    target.scrollIntoView({
-      behavior: reduced.matches ? "auto" : "smooth",
-      block: "start"
-    });
+    if (target) {
+      target.scrollIntoView({
+        behavior: reducedMotion.matches ? "auto" : "smooth",
+        block: "start"
+      });
+    }
+
+    navScrollTimer = setTimeout(() => {
+      navScrollLock = false;
+      syncScroll();
+    }, reducedMotion.matches ? 50 : 850);
   }
 }
 
-tabs.forEach((button, index) => {
-  button.addEventListener("click", () => {
-    if (ignoreClick) return;
-    activate(index, true);
+tabs.forEach((button,index) => {
+  button.addEventListener("click",() => {
+    if (suppressClick) return;
+    activate(index,true);
   });
 });
 
-/* DRAG GLASS INDICATOR */
+/* DRAG SLIDING INDICATOR */
 
-nav.addEventListener("pointerdown", event => {
+nav.addEventListener("pointerdown",event => {
   if (event.pointerType === "mouse" && event.button !== 0) return;
 
   dragging = true;
   startX = event.clientX;
   startIndex = active;
   dragDelta = 0;
-  ignoreClick = false;
+  suppressClick = false;
 });
 
-nav.addEventListener("pointermove", event => {
+nav.addEventListener("pointermove",event => {
   if (!dragging) return;
 
   dragDelta = event.clientX - startX;
@@ -747,17 +1097,21 @@ nav.addEventListener("pointermove", event => {
   if (Math.abs(dragDelta) < 7) return;
 
   if (Math.abs(dragDelta) > 12) {
-    ignoreClick = true;
+    suppressClick = true;
   }
 
   const first = tabs[0].offsetLeft;
   const last = tabs[tabs.length - 1].offsetLeft;
   const start = tabs[startIndex].offsetLeft;
 
-  indicator.style.transition = "none";
+  const position = Math.max(
+    first,
+    Math.min(last,start + dragDelta)
+  );
 
+  indicator.style.transition = "none";
   indicator.style.transform =
-    `translate3d(${Math.max(first, Math.min(last, start + dragDelta))}px,0,0)`;
+    `translate3d(${position}px,0,0)`;
 });
 
 function endDrag() {
@@ -772,7 +1126,7 @@ function endDrag() {
     let nearest = 0;
     let distance = Infinity;
 
-    tabs.forEach((button, index) => {
+    tabs.forEach((button,index) => {
       const d = Math.abs(button.offsetLeft - x);
 
       if (d < distance) {
@@ -781,64 +1135,61 @@ function endDrag() {
       }
     });
 
-    activate(nearest, true);
-
-    setTimeout(() => {
-      ignoreClick = false;
-    }, 0);
-
+    activate(nearest,true);
   } else {
     place(active);
-
-    setTimeout(() => {
-      ignoreClick = false;
-    }, 0);
   }
+
+  setTimeout(() => {
+    suppressClick = false;
+  },50);
 }
 
-nav.addEventListener("pointerup", endDrag);
-nav.addEventListener("pointercancel", endDrag);
+nav.addEventListener("pointerup",endDrag);
+nav.addEventListener("pointercancel",endDrag);
 
-window.addEventListener("resize", () => {
-  place(active, true);
+window.addEventListener("resize",() => {
+  place(active,true);
 });
 
-/* AUTOMATIC SCROLL TRACKING */
+/* SCROLL TRACKING */
 
 let ticking = false;
 
 function syncScroll() {
-  if (dragging) return;
+  if (dragging || navScrollLock) return;
 
   const threshold =
-    document.querySelector("header").offsetHeight +
-    Math.min(130, innerHeight * .22);
+    header.offsetHeight + Math.min(100,innerHeight * .18);
 
   let index = 0;
 
-  tabs.forEach((button, i) => {
+  tabs.forEach((button,i) => {
     const section = document.getElementById(
       button.dataset.target
     );
 
-    if (section.getBoundingClientRect().top <= threshold) {
+    if (
+      section &&
+      section.getBoundingClientRect().top <= threshold
+    ) {
       index = i;
     }
   });
 
   if (
-    scrollY + innerHeight >=
+    window.scrollY + window.innerHeight >=
     document.documentElement.scrollHeight - 8
   ) {
     index = tabs.length - 1;
   }
 
   if (index !== active) {
-    activate(index, false);
+    activate(index,false);
   }
 }
 
-window.addEventListener("scroll", () => {
+window.addEventListener("scroll",() => {
   if (!ticking) {
     ticking = true;
 
@@ -847,14 +1198,14 @@ window.addEventListener("scroll", () => {
       ticking = false;
     });
   }
-}, { passive: true });
+},{passive:true});
 
 /* PRICE CALCULATOR */
 
 const rates = {
-  RN: 1500,
-  PN: 1000,
-  NA: 800
+  RN:1500,
+  PN:1000,
+  NA:800
 };
 
 function calculate() {
@@ -888,142 +1239,163 @@ function calculate() {
     `${rates[role].toLocaleString("th-TH")} บาท × ${shifts} เวร × ${people} คน`;
 }
 
-["role", "shifts", "people"].forEach(id => {
+["role","shifts","people"].forEach(id => {
   document.getElementById(id)
-    .addEventListener("input", calculate);
+    .addEventListener("input",calculate);
 });
 
 calculate();
 
-/* DEMO JOB DATA */
+/* DEMO JOBS */
 
 const jobs = [
   {
-    type: "RN",
-    title: "พยาบาลวิชาชีพ",
-    company: "โรงพยาบาลตัวอย่าง",
-    province: "กรุงเทพมหานคร",
-    salary: "25,000–40,000 บาท",
-    shift: "งานประจำ · มีค่าเวร"
+    type:"RN",
+    title:"พยาบาลวิชาชีพ",
+    company:"โรงพยาบาลตัวอย่าง",
+    province:"กรุงเทพมหานคร",
+    salary:"25,000–40,000 บาท",
+    shift:"งานประจำ · มีค่าเวร"
   },
   {
-    type: "PN",
-    title: "ผู้ช่วยพยาบาล",
-    company: "คลินิกตัวอย่าง",
-    province: "นนทบุรี",
-    salary: "18,000–25,000 บาท",
-    shift: "งานประจำ · เข้ากะได้"
+    type:"PN",
+    title:"ผู้ช่วยพยาบาล",
+    company:"คลินิกตัวอย่าง",
+    province:"นนทบุรี",
+    salary:"18,000–25,000 บาท",
+    shift:"งานประจำ · เข้ากะได้"
   },
   {
-    type: "NA",
-    title: "ผู้ช่วยเหลือคนไข้",
-    company: "ศูนย์ดูแลตัวอย่าง",
-    province: "เชียงใหม่",
-    salary: "14,000–18,000 บาท",
-    shift: "งานประจำ · มีที่พัก"
+    type:"NA",
+    title:"ผู้ช่วยเหลือคนไข้",
+    company:"ศูนย์ดูแลตัวอย่าง",
+    province:"เชียงใหม่",
+    salary:"14,000–18,000 บาท",
+    shift:"งานประจำ · มีที่พัก"
   }
 ];
 
 let selected = "ทั้งหมด";
 
+const search = document.getElementById("search");
+const province = document.getElementById("province");
+
 function setType(type) {
   selected = type;
 
   document.querySelectorAll(".filter").forEach(button => {
-    const yes = button.dataset.type === type;
-    button.classList.toggle("active", yes);
-    button.setAttribute("aria-pressed", String(yes));
+    const isActive = button.dataset.type === type;
+
+    button.classList.toggle("active",isActive);
+    button.setAttribute("aria-pressed",String(isActive));
   });
 
   render();
 }
 
 document.querySelectorAll(".filter").forEach(button => {
-  button.addEventListener("click", () => {
+  button.addEventListener("click",() => {
     setType(button.dataset.type);
   });
 });
 
 document.querySelectorAll("[data-quick]").forEach(button => {
-  button.addEventListener("click", () => {
-    document.getElementById("search").value = "";
+  button.addEventListener("click",() => {
+    search.value = "";
     setType(button.dataset.quick);
-    activate(2, true);
+    activate(2,true);
   });
 });
 
-const search = document.getElementById("search");
-
-search.addEventListener("input", render);
-
-document.getElementById("province")
-  .addEventListener("change", render);
+search.addEventListener("input",render);
+province.addEventListener("change",render);
 
 document.getElementById("searchBtn")
-  .addEventListener("click", () => activate(2, true));
+  .addEventListener("click",() => activate(2,true));
 
-search.addEventListener("keydown", event => {
-  if (event.key === "Enter") activate(2, true);
+search.addEventListener("keydown",event => {
+  if (event.key === "Enter") {
+    activate(2,true);
+  }
 });
 
-/* JOB DETAILS MODAL */
+/* MODAL */
 
 let priorFocus = null;
 
 function showModal(job) {
   priorFocus = document.activeElement;
 
-  document.getElementById("modalTitle").textContent = job.title;
+  document.getElementById("modalTitle").textContent =
+    job.title + " (" + job.type + ")";
 
   document.getElementById("modalText").textContent =
     `${job.company} · ${job.province} · ${job.salary} — ข้อมูลตัวอย่าง ยังไม่เปิดรับสมัครจริง`;
 
   document.getElementById("modal").classList.add("open");
+  document.body.classList.add("modal-open");
   document.getElementById("closeModal").focus();
 }
 
 function hideModal() {
-  document.getElementById("modal").classList.remove("open");
-  priorFocus?.focus();
+  const modal = document.getElementById("modal");
+  if (!modal.classList.contains("open")) return;
+
+  modal.classList.remove("open");
+  document.body.classList.remove("modal-open");
+
+  if (priorFocus && priorFocus.isConnected) {
+    priorFocus.focus();
+  }
 }
 
 document.getElementById("closeModal")
-  .addEventListener("click", hideModal);
+  .addEventListener("click",hideModal);
 
 document.getElementById("modal")
-  .addEventListener("click", event => {
+  .addEventListener("click",event => {
     if (event.target.id === "modal") hideModal();
   });
 
-document.addEventListener("keydown", event => {
+document.addEventListener("keydown",event => {
+  const modalOpen =
+    document.getElementById("modal").classList.contains("open");
+
+  if (!modalOpen) return;
+
   if (event.key === "Escape") hideModal();
 
-  if (
-    event.key === "Tab" &&
-    document.getElementById("modal").classList.contains("open")
-  ) {
+  if (event.key === "Tab") {
     event.preventDefault();
     document.getElementById("closeModal").focus();
   }
 });
 
-/* RENDER JOB LISTINGS */
+/* RENDER JOBS */
 
 function render() {
   const query = search.value.toLocaleLowerCase("th").trim();
-  const province = document.getElementById("province").value;
+  const provinceValue = province.value;
 
-  const matches = jobs.filter(job =>
-    (selected === "ทั้งหมด" || job.type === selected) &&
-    (!province || job.province === province) &&
-    [
+  const matches = jobs.filter(job => {
+    const matchesType =
+      selected === "ทั้งหมด" || job.type === selected;
+
+    const matchesProvince =
+      !provinceValue || job.province === provinceValue;
+
+    const searchable = [
       job.type,
       job.title,
       job.company,
       job.province,
       job.shift
-    ].join(" ").toLocaleLowerCase("th").includes(query)
-  );
+    ].join(" ").toLocaleLowerCase("th");
+
+    return matchesType &&
+      matchesProvince &&
+      searchable.includes(query);
+  });
 
   document.getElementById("count").textContent =
     `พบ ${matches.length} ตำแหน่งงาน`;
@@ -1059,10 +1431,11 @@ function render() {
     salary.textContent = job.salary;
 
     const button = document.createElement("button");
+    button.type = "button";
     button.textContent = "ดูรายละเอียด →";
-    button.addEventListener("click", () => showModal(job));
+    button.addEventListener("click",() => showModal(job));
 
-    card.append(title, company, location, salary, button);
+    card.append(title,company,location,salary,button);
     box.append(card);
   });
 }
@@ -1072,7 +1445,7 @@ function render() {
 render();
 
 requestAnimationFrame(() => {
-  place(0, true);
+  place(0,true);
   syncScroll();
 });
 
