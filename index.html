@@ -3,1541 +3,899 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#edf5f6">
-<meta name="description" content="MadCrewTH.Group แพลตฟอร์มค้นหางานสำหรับพยาบาลและบุคลากรทางการแพทย์ในประเทศไทย">
-<title>MadCrewTH.Group | Healthcare Careers Thailand</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#edf7f8">
+<title>MadCrewTH.Group | Healthcare Careers</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --navy: #102b40;
-  --navy-light: #1a4357;
-  --teal: #087e83;
-  --teal-dark: #06676b;
-  --mint: #e4f5f2;
-  --bg: #f4f8fa;
-  --text: #183044;
-  --muted: #64788a;
-  --border: rgba(138,169,182,.23);
-  --glass: rgba(255,255,255,.69);
-  --glass-border: rgba(255,255,255,.85);
-  --shadow: 0 10px 32px rgba(22,57,76,.065);
-  --radius: 18px;
+:root{
+  --navy:#102b40;
+  --teal:#087e83;
+  --muted:#61788a;
+  --glass:rgba(255,255,255,.35);
 }
 
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:130px;
 }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 115px;
-}
-
-body {
-  margin: 0;
-  min-width: 0;
-  overflow-x: hidden;
-  font-family: "Noto Sans Thai", sans-serif;
+body{
+  margin:0;
+  overflow-x:hidden;
+  font-family:"Noto Sans Thai",sans-serif;
+  color:var(--navy);
   background:
-    radial-gradient(ellipse at 5% 4%, rgba(94,190,185,.15), transparent 34%),
-    radial-gradient(ellipse at 96% 27%, rgba(128,180,218,.14), transparent 30%),
-    var(--bg);
-  color: var(--text);
-  -webkit-font-smoothing: antialiased;
+    radial-gradient(circle at 10% 15%,#c7eeeb,transparent 38%),
+    radial-gradient(circle at 90% 40%,#d2e3ff,transparent 42%),
+    #f4f8fa;
 }
 
-body.modal-open {
-  overflow: hidden;
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+
+.container{
+  width:min(1080px,calc(100% - 28px));
+  margin:auto;
 }
 
-button, input, select {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-select:focus-visible {
-  outline: 2px solid var(--teal);
-  outline-offset: 3px;
-}
-
-.container {
-  width: min(1100px, calc(100% - 32px));
-  margin-inline: auto;
-}
-
-/* GLASS SURFACES */
-
-.glass {
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--shadow);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
-  backdrop-filter: blur(20px) saturate(150%);
-}
-
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass {
-    background: #fff;
-  }
-}
-
-/* NAVIGATION */
-
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  padding: 9px 0;
-  background: rgba(244,248,250,.65);
-  border-bottom: 1px solid rgba(255,255,255,.4);
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
-}
-
-.nav-shell {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 54px;
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  min-width: 0;
-  flex-shrink: 0;
-}
-
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 39px;
-  height: 39px;
-  flex-shrink: 0;
-  border-radius: 12px;
-  background: linear-gradient(145deg, #0a9291, #096077);
-  color: #fff;
-  font-size: 26px;
-  font-weight: 500;
+.glass{
+  background:var(--glass);
+  border:1px solid rgba(255,255,255,.8);
   box-shadow:
-    inset 0 1px 2px rgba(255,255,255,.35),
-    0 4px 12px rgba(8,126,131,.17);
+    0 8px 30px rgba(18,66,85,.07),
+    inset 0 1px rgba(255,255,255,.7);
+  backdrop-filter:blur(20px) saturate(160%);
+  -webkit-backdrop-filter:blur(20px) saturate(160%);
 }
 
-.brand-name {
-  color: var(--navy);
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 18px;
-  font-weight: 800;
-  letter-spacing: -.8px;
-  white-space: nowrap;
+/* HEADER */
+
+header{
+  position:sticky;
+  top:0;
+  z-index:30;
+  padding:8px 0;
+  background:rgba(235,248,249,.23);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(255,255,255,.55);
 }
 
-.brand-name span {
-  color: var(--teal);
+.headrow{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:7px;
 }
 
-/* SLIDING GLASS NAVIGATION */
-
-.glass-nav {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0,1fr));
-  align-items: center;
-  width: 322px;
-  min-width: 0;
-  padding: 5px;
-  border-radius: 999px;
-  background: rgba(220,233,239,.55);
-  border: 1px solid rgba(255,255,255,.9);
-  box-shadow:
-    inset 0 1px 3px rgba(28,64,82,.055),
-    0 3px 12px rgba(25,63,82,.045);
-  isolation: isolate;
+.brand{
+  font-weight:800;
+  font-size:clamp(15px,3.4vw,20px);
+  white-space:nowrap;
 }
 
-.nav-indicator {
-  position: absolute;
-  z-index: 0;
-  top: 5px;
-  bottom: 5px;
-  left: 5px;
-  width: calc((100% - 10px) / 3);
-  border-radius: 999px;
-  background: linear-gradient(
-    145deg,
-    rgba(255,255,255,.98),
-    rgba(240,250,250,.84)
+.brand span{color:var(--teal)}
+
+.auth{
+  display:flex;
+  gap:6px;
+}
+
+.auth a,.button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:9px 13px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,.8);
+  background:rgba(255,255,255,.5);
+  font-size:12px;
+  font-weight:700;
+}
+
+.auth a:last-child,.button.primary{
+  background:var(--teal);
+  color:white;
+  border-color:var(--teal);
+}
+
+/* LIQUID GLASS NAV */
+
+.tabs{
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  padding:5px;
+  border-radius:999px;
+  isolation:isolate;
+  touch-action:pan-y;
+  user-select:none;
+  -webkit-user-select:none;
+}
+
+.indicator{
+  position:absolute;
+  top:5px;
+  bottom:5px;
+  left:0;
+  z-index:-1;
+  border:1px solid rgba(255,255,255,.96);
+  border-radius:999px;
+  background:linear-gradient(
+    155deg,
+    rgba(255,255,255,.92),
+    rgba(220,249,247,.56)
   );
-  border: 1px solid rgba(255,255,255,.96);
   box-shadow:
-    0 4px 12px rgba(22,72,89,.13),
-    inset 0 1px 2px rgba(255,255,255,1),
-    inset 0 -1px 2px rgba(90,146,153,.08);
-  transform: translateX(0);
+    0 5px 14px rgba(8,87,99,.16),
+    inset 0 1px 2px white;
+  pointer-events:none;
+  will-change:transform;
   transition:
-    transform .42s cubic-bezier(.22,1,.36,1),
-    box-shadow .25s ease;
-  pointer-events: none;
+    transform .34s cubic-bezier(.2,.9,.2,1),
+    width .2s;
 }
 
-.nav-indicator::before {
-  content: "";
-  position: absolute;
-  top: 2px;
-  left: 12%;
-  right: 12%;
-  height: 40%;
-  border-radius: 100%;
-  background: linear-gradient(
-    180deg,
-    rgba(255,255,255,.75),
-    transparent
-  );
-  pointer-events: none;
+.tab{
+  min-width:0;
+  min-height:40px;
+  padding:7px 3px;
+  border:0;
+  border-radius:999px;
+  background:none;
+  color:#536d7c;
+  font-size:clamp(9px,2.7vw,12px);
+  font-weight:700;
+  touch-action:pan-y;
 }
 
-.nav-link {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-width: 0;
-  min-height: 38px;
-  padding: 7px 4px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: #6c8090;
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
-  transition: color .25s;
-}
-
-.nav-link.active {
-  color: var(--teal-dark);
-}
-
-.nav-link svg {
-  width: 15px;
-  height: 15px;
-  flex-shrink: 0;
-}
-
-.nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  flex-shrink: 0;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 39px;
-  padding: 9px 14px;
-  border: 1px solid transparent;
-  border-radius: 11px;
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
-  text-align: center;
-  transition:
-    background .2s,
-    box-shadow .2s,
-    transform .2s;
-}
-
-.btn:active {
-  transform: scale(.97);
-}
-
-.btn-primary {
-  color: white;
-  background: linear-gradient(145deg, #0a8f91, #08747c);
-  box-shadow:
-    inset 0 1px 1px rgba(255,255,255,.2),
-    0 4px 12px rgba(8,126,131,.15);
-}
-
-.btn-primary:hover {
-  background: var(--teal-dark);
-}
-
-.btn-glass {
-  color: var(--navy);
-  background: rgba(255,255,255,.75);
-  border-color: rgba(255,255,255,.95);
-  box-shadow: 0 3px 10px rgba(18,50,65,.05);
-}
-
-.btn-glass:hover {
-  background: white;
-}
+.tab.active{color:#075e63}
 
 /* HERO */
 
-.hero {
-  position: relative;
-  padding: 66px 0 64px;
-  overflow: hidden;
-}
-
-.hero::before {
-  content: "";
-  position: absolute;
-  width: 430px;
-  height: 430px;
-  top: -160px;
-  right: -100px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(71,182,178,.19),
-    transparent 70%
-  );
-  pointer-events: none;
-}
-
-.hero::after {
-  content: "";
-  position: absolute;
-  width: 320px;
-  height: 320px;
-  left: -180px;
-  bottom: -140px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(127,170,215,.16),
-    transparent 70%
-  );
-  pointer-events: none;
-}
-
-.hero-inner {
-  position: relative;
-  z-index: 1;
-  max-width: 800px;
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 12px;
-  border: 1px solid rgba(8,126,131,.13);
-  border-radius: 999px;
-  background: rgba(255,255,255,.55);
-  color: var(--teal);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: .8px;
-}
-
-.eyebrow-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #0aa69e;
-}
-
-.hero h1 {
-  margin: 22px 0 14px;
-  color: var(--navy);
-  font-size: clamp(32px, 5vw, 52px);
-  line-height: 1.3;
-  font-weight: 800;
-  letter-spacing: -.8px;
-}
-
-.hero h1 span {
-  color: var(--teal);
-}
-
-.hero-description {
-  max-width: 620px;
-  margin: 0 0 26px;
-  color: #587084;
-  font-size: 14px;
-  line-height: 1.9;
-}
-
-/* SEARCH GLASS */
-
-.search-panel {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  width: 100%;
-  max-width: 760px;
-  padding: 7px;
-  border: 1px solid rgba(255,255,255,.96);
-  border-radius: 16px;
-  background: rgba(255,255,255,.8);
-  box-shadow:
-    0 10px 30px rgba(25,65,84,.1),
-    inset 0 1px 2px rgba(255,255,255,1);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
-}
-
-.search-panel:focus-within {
-  outline: 2px solid rgba(8,126,131,.28);
-}
-
-.search-field {
-  display: flex;
-  align-items: center;
-  flex: 1;
-  gap: 10px;
-  min-width: 0;
-  padding-left: 13px;
-}
-
-.search-field svg {
-  width: 19px;
-  height: 19px;
-  color: #79909f;
-  flex-shrink: 0;
-}
-
-.search-field input {
-  flex: 1;
-  width: 100%;
-  min-width: 0;
-  padding: 12px 0;
-  border: none;
-  outline: none;
-  background: transparent;
-  color: var(--navy);
-  font-size: 14px;
-}
-
-.search-field input::placeholder {
-  color: #91a0ad;
-}
-
-.clear-search {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  width: 27px;
-  height: 27px;
-  flex-shrink: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: #edf3f5;
-  color: #61788b;
-}
-
-.clear-search.visible {
-  display: flex;
-}
-
-.search-submit {
-  min-height: 45px;
-  flex-shrink: 0;
-  padding: 10px 23px;
-  border: 0;
-  border-radius: 11px;
-  background: linear-gradient(145deg,#0b9292,#08747c);
-  color: white;
-  font-size: 13px;
-  font-weight: 700;
-  box-shadow: inset 0 1px 1px rgba(255,255,255,.25);
-}
+.hero{padding:65px 0 55px}
 
-.search-submit:hover {
-  background: var(--teal-dark);
+.eyebrow{
+  color:var(--teal);
+  font-size:11px;
+  letter-spacing:1px;
+  font-weight:800;
 }
 
-.hero-note {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 18px;
-  color: #728596;
-  font-size: 12px;
+h1{
+  margin:16px 0;
+  font-size:clamp(30px,6vw,52px);
+  line-height:1.35;
 }
 
-.quick-chip {
-  padding: 6px 13px;
-  border: 1px solid rgba(255,255,255,.95);
-  border-radius: 999px;
-  background: rgba(255,255,255,.6);
-  color: var(--teal-dark);
-  font-size: 11px;
-  font-weight: 700;
-  box-shadow: 0 2px 7px rgba(24,67,85,.04);
+h1 em{
+  font-style:normal;
+  color:var(--teal);
 }
 
-.quick-chip:hover {
-  background: white;
+.intro{
+  max-width:660px;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.85;
 }
 
-/* CATEGORY CARDS */
-
-.categories {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 14px;
-  margin-top: -12px;
-  position: relative;
-  z-index: 2;
+.search{
+  display:flex;
+  gap:8px;
+  max-width:730px;
+  margin-top:25px;
+  padding:7px;
+  border-radius:16px;
 }
 
-.category {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  min-width: 0;
-  padding: 19px;
-  border-radius: var(--radius);
-  text-align: left;
-  color: var(--text);
-  transition:
-    transform .2s,
-    border-color .2s,
-    box-shadow .2s;
+.search input{
+  flex:1;
+  min-width:0;
+  padding:12px;
+  border:0;
+  outline:none;
+  background:transparent;
+  font-size:16px;
 }
 
-.category:hover {
-  transform: translateY(-3px);
-  border-color: rgba(8,126,131,.28);
-  box-shadow: 0 12px 28px rgba(23,72,86,.09);
+.search button{
+  padding:10px 19px;
+  border:0;
+  border-radius:10px;
+  background:var(--teal);
+  color:white;
+  font-weight:700;
 }
 
-.category-code {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 49px;
-  height: 49px;
-  border-radius: 13px;
-  background: linear-gradient(145deg,#e6f8f4,#d8eeed);
-  color: var(--teal);
-  font-family: "Plus Jakarta Sans",sans-serif;
-  font-size: 17px;
-  font-weight: 800;
-  box-shadow: inset 0 1px 2px white;
+.chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:14px;
 }
 
-.category-info {
-  min-width: 0;
+.chips button,.filter{
+  padding:8px 15px;
+  border:1px solid rgba(255,255,255,.8);
+  border-radius:999px;
+  background:rgba(255,255,255,.42);
+  color:var(--navy);
+  font-size:12px;
 }
 
-.category-info strong {
-  display: block;
-  color: var(--navy);
-  font-size: 13px;
-  font-weight: 800;
+.filter.active{
+  background:var(--navy);
+  color:white;
 }
 
-.category-info span {
-  display: block;
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: 11px;
-}
-
-/* LISTINGS */
-
-.section {
-  padding: 57px 0 45px;
-}
-
-.section-label {
-  color: var(--teal);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1px;
-}
-
-.section-heading h2 {
-  margin: 9px 0 5px;
-  color: var(--navy);
-  font-size: clamp(23px,3vw,31px);
-}
-
-.section-heading p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-/* FILTER TOOLBAR */
-
-.controls {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin: 25px 0 18px;
-}
-
-.filters {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-
-.filter {
-  min-height: 39px;
-  padding: 9px 17px;
-  border: 1px solid rgba(255,255,255,.95);
-  border-radius: 999px;
-  background: rgba(255,255,255,.67);
-  color: #607487;
-  font-size: 12px;
-  font-weight: 700;
-  box-shadow: 0 2px 8px rgba(30,70,90,.035);
-  transition: background .2s, color .2s;
-}
-
-.filter.active {
-  background: var(--navy);
-  border-color: var(--navy);
-  color: white;
-  box-shadow: 0 4px 12px rgba(16,43,64,.14);
-}
-
-.toolbar {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.job-count {
-  color: #728596;
-  font-size: 12px;
-  white-space: nowrap;
-}
-
-.province-select {
-  min-height: 40px;
-  max-width: 100%;
-  padding: 9px 13px;
-  border: 1px solid rgba(255,255,255,.95);
-  border-radius: 11px;
-  background: rgba(255,255,255,.78);
-  color: var(--navy);
-  font-size: 12px;
-  box-shadow: 0 3px 10px rgba(22,64,82,.04);
-}
-
-/* JOB CARDS */
-
-.jobs {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 15px;
-}
-
-.job-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-width: 0;
-  padding: 23px;
-  border-radius: var(--radius);
-  transition:
-    transform .2s,
-    box-shadow .2s,
-    border-color .2s;
-}
-
-.job-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(8,126,131,.28);
-  box-shadow: 0 14px 30px rgba(22,62,82,.1);
-}
+/* CONTENT */
 
-.job-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
-}
+section.content{padding:40px 0}
 
-.job-top-left {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  min-width: 0;
+h2{
+  margin:0 0 9px;
+  font-size:clamp(22px,4vw,30px);
 }
 
-.company-icon {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 46px;
-  height: 46px;
-  border-radius: 13px;
-  background: linear-gradient(145deg,#e6f8f4,#d8eeed);
-  color: var(--teal);
-  font-size: 25px;
+.sub{
+  margin:0 0 23px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
 }
 
-.job-info {
-  min-width: 0;
+.panel{
+  padding:23px;
+  border-radius:20px;
 }
 
-.job-title {
-  margin: 0 0 5px;
-  color: var(--navy);
-  font-size: 15px;
-  font-weight: 800;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
+.formgrid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
 }
 
-.company {
-  margin: 0;
-  color: var(--muted);
-  font-size: 12px;
-  overflow-wrap: anywhere;
+.field{
+  display:grid;
+  gap:7px;
+  font-size:12px;
+  font-weight:700;
 }
 
-.badge-type {
-  flex-shrink: 0;
-  padding: 6px 10px;
-  border: 1px solid rgba(8,126,131,.08);
-  border-radius: 8px;
-  background: var(--mint);
-  color: var(--teal);
-  font-size: 11px;
-  font-weight: 800;
+.field input,.field select{
+  width:100%;
+  min-width:0;
+  padding:12px;
+  border:1px solid rgba(138,169,182,.32);
+  border-radius:11px;
+  background:rgba(255,255,255,.7);
+  color:var(--navy);
 }
 
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin: 19px 0;
+.result{
+  margin-top:17px;
+  padding:16px;
+  border-radius:12px;
+  background:rgba(220,248,244,.65);
 }
 
-.tag {
-  padding: 7px 10px;
-  border-radius: 8px;
-  background: rgba(235,242,245,.8);
-  color: #5b7182;
-  font-size: 11px;
-  line-height: 1.5;
+.result strong{
+  font-size:23px;
+  color:var(--teal);
 }
 
-.job-bottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding-top: 16px;
-  border-top: 1px solid rgba(145,175,186,.18);
+.fine{
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.8;
 }
 
-.salary-wrap {
-  min-width: 0;
+.row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
 }
 
-.salary-label {
-  display: block;
-  margin-bottom: 4px;
-  color: var(--muted);
-  font-size: 10px;
-}
+/* JOBS */
 
-.salary {
-  display: block;
-  color: var(--teal);
-  font-size: 14px;
-  font-weight: 800;
-  overflow-wrap: anywhere;
+.jobs{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+  margin-top:15px;
 }
 
-.apply {
-  flex-shrink: 0;
-  min-height: 39px;
-  padding: 9px 14px;
-  border: 1px solid rgba(255,255,255,.2);
-  border-radius: 10px;
-  background: var(--navy);
-  color: white;
-  font-size: 12px;
-  font-weight: 700;
-  box-shadow: inset 0 1px 1px rgba(255,255,255,.15);
+.job{
+  padding:20px;
+  border-radius:16px;
 }
 
-.apply:hover {
-  background: var(--teal);
+.job h3{
+  margin:0 0 6px;
+  font-size:16px;
 }
 
-/* EMPTY STATE */
-
-.empty {
-  grid-column: 1/-1;
-  padding: 45px 20px;
-  border-radius: var(--radius);
-  text-align: center;
+.job p{
+  margin:4px 0;
+  color:var(--muted);
+  font-size:12px;
 }
 
-.empty h3 {
-  margin: 0 0 8px;
-  color: var(--navy);
-  font-size: 16px;
+.salary{
+  color:var(--teal)!important;
+  font-weight:800;
 }
 
-.empty p {
-  margin: 0 0 18px;
-  color: var(--muted);
-  font-size: 13px;
+.job button{
+  margin-top:12px;
+  padding:9px 12px;
+  border:0;
+  border-radius:9px;
+  background:var(--navy);
+  color:white;
 }
 
-.demo-note {
-  margin-top: 17px;
-  color: #8495a2;
-  font-size: 11px;
-  line-height: 1.8;
+.empty{
+  grid-column:1/-1;
+  padding:25px;
+  text-align:center;
 }
 
-/* EMPLOYER CTA */
-
-.cta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 34px;
-  border-radius: 21px;
-  background: linear-gradient(
-    125deg,
-    rgba(223,244,241,.88),
-    rgba(240,250,251,.82)
-  );
-  border: 1px solid rgba(255,255,255,.9);
-  box-shadow: 0 9px 28px rgba(27,73,87,.06);
-}
+/* CONTACT */
 
-.cta h2 {
-  margin: 0 0 8px;
-  color: var(--navy);
-  font-size: 21px;
+.contact{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
 }
 
-.cta p {
-  max-width: 620px;
-  margin: 0;
-  color: #5c7584;
-  font-size: 13px;
-  line-height: 1.8;
+.contact a{
+  padding:11px 17px;
+  border:1px solid white;
+  border-radius:11px;
+  background:rgba(255,255,255,.6);
+  font-size:13px;
+  font-weight:700;
 }
 
 /* FOOTER */
 
-footer {
-  margin-top: 58px;
-  padding: 34px 0;
-  background: #102b40;
-  color: #b2c2cb;
-}
-
-.footer-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 18px;
-}
-
-.footer-brand {
-  color: white;
-  font-family: "Plus Jakarta Sans",sans-serif;
-  font-size: 20px;
-  font-weight: 800;
-}
-
-footer p {
-  margin: 6px 0 0;
-  font-size: 11px;
-  line-height: 1.8;
+footer{
+  margin-top:45px;
+  padding:28px 0;
+  background:var(--navy);
+  color:#c9d8df;
+  font-size:12px;
 }
 
 /* MODAL */
 
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: none;
-  place-items: center;
-  padding: 16px;
-  background: rgba(9,30,46,.55);
-  -webkit-backdrop-filter: blur(9px);
-  backdrop-filter: blur(9px);
+.modal{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  display:none;
+  place-items:center;
+  padding:16px;
+  background:rgba(13,35,50,.58);
 }
 
-.modal-backdrop.open {
-  display: grid;
+.modal.open{display:grid}
+
+.dialog{
+  width:min(430px,100%);
+  max-height:90dvh;
+  overflow:auto;
+  padding:25px;
+  border-radius:18px;
+  background:white;
 }
 
-.modal-card {
-  width: min(430px,100%);
-  max-height: calc(100dvh - 32px);
-  overflow-y: auto;
-  padding: 27px;
-  border: 1px solid rgba(255,255,255,.95);
-  border-radius: 21px;
-  background: rgba(255,255,255,.94);
-  box-shadow: 0 20px 50px rgba(0,0,0,.16);
-}
-
-.modal-badge {
-  display: inline-block;
-  margin-bottom: 13px;
-  padding: 6px 11px;
-  border-radius: 8px;
-  background: var(--mint);
-  color: var(--teal);
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.modal-card h3 {
-  margin: 0 0 10px;
-  color: var(--navy);
-  font-size: 19px;
-}
-
-.modal-card p {
-  margin: 0 0 23px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.85;
-}
-
-.modal-actions {
-  display: flex;
-  justify-content: flex-end;
-}
-
-/* TABLET */
-
-@media (max-width: 950px) {
-  .nav-shell {
-    flex-wrap: wrap;
-  }
-
-  .glass-nav {
-    order: 3;
-    width: 100%;
-  }
-
-  .nav-link {
-    min-height: 36px;
-  }
-
-  .categories {
-    gap: 10px;
-  }
-
-  .category {
-    padding: 14px;
-  }
-
-  .jobs {
-    grid-template-columns: 1fr;
-  }
+.dialog p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
 }
 
 /* MOBILE */
 
-@media (max-width: 600px) {
-  .container {
-    width: calc(100% - 28px);
-  }
-
-  .site-header {
-    padding: 7px 0 8px;
-  }
-
-  .nav-shell {
-    gap: 8px;
-  }
-
-  .brand {
-    gap: 6px;
-  }
-
-  .brand-mark {
-    width: 33px;
-    height: 33px;
-    border-radius: 10px;
-    font-size: 22px;
-  }
-
-  .brand-name {
-    font-size: 15px;
-    letter-spacing: -.65px;
-  }
-
-  .nav-actions {
-    gap: 5px;
-  }
-
-  .nav-actions .btn {
-    min-height: 34px;
-    padding: 7px 9px;
-    border-radius: 9px;
-    font-size: 10px;
-  }
-
-  .glass-nav {
-    padding: 4px;
-    border-radius: 999px;
-  }
-
-  .nav-indicator {
-    top: 4px;
-    bottom: 4px;
-    left: 4px;
-    width: calc((100% - 8px) / 3);
-  }
-
-  .nav-link {
-    min-height: 36px;
-    padding: 7px 4px;
-    font-size: 11px;
-    gap: 6px;
-  }
-
-  .nav-link svg {
-    width: 14px;
-    height: 14px;
-  }
-
-  .hero {
-    padding: 42px 0 49px;
-  }
-
-  .eyebrow {
-    font-size: 9px;
-    letter-spacing: .5px;
-  }
-
-  .hero h1 {
-    margin: 17px 0 12px;
-    font-size: clamp(28px,7.6vw,35px);
-    line-height: 1.35;
-  }
-
-  .hero-description {
-    margin-bottom: 21px;
-    font-size: 12.5px;
-    line-height: 1.85;
-  }
-
-  .search-panel {
-    padding: 5px;
-    border-radius: 13px;
-  }
-
-  .search-field {
-    gap: 7px;
-    padding-left: 8px;
-  }
-
-  .search-field svg {
-    width: 17px;
-    height: 17px;
-  }
-
-  .search-field input {
-    padding: 11px 0;
-    font-size: 16px;
-  }
-
-  .search-field input::placeholder {
-    font-size: 11px;
-  }
-
-  .search-submit {
-    min-height: 40px;
-    padding: 9px 13px;
-    font-size: 12px;
-  }
-
-  .hero-note {
-    margin-top: 14px;
-    gap: 6px;
-    font-size: 11px;
-  }
-
-  .quick-chip {
-    padding: 5px 11px;
-    font-size: 11px;
-  }
-
-  .categories {
-    gap: 8px;
-    margin-top: -10px;
-  }
-
-  .category {
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    min-height: 94px;
-    padding: 12px 5px;
-    gap: 8px;
-    text-align: center;
-    border-radius: 15px;
-  }
-
-  .category-code {
-    width: 37px;
-    height: 37px;
-    border-radius: 11px;
-    font-size: 14px;
-  }
-
-  .category-info strong {
-    font-size: 10px;
-    line-height: 1.5;
-  }
-
-  .category-info span {
-    display: none;
-  }
-
-  .section {
-    padding: 39px 0 35px;
-  }
-
-  .section-heading h2 {
-    font-size: 23px;
-  }
-
-  .section-heading p {
-    font-size: 12px;
-  }
-
-  .controls {
-    align-items: stretch;
-    gap: 13px;
-    margin: 21px 0 16px;
-  }
-
-  .filters {
-    display: grid;
-    grid-template-columns: repeat(4,minmax(0,1fr));
-    width: 100%;
-    gap: 7px;
-  }
-
-  .filter {
-    min-width: 0;
-    min-height: 39px;
-    padding: 8px 4px;
-    font-size: 11px;
-  }
-
-  .toolbar {
-    width: 100%;
-    justify-content: space-between;
-  }
-
-  .province-select {
-    max-width: 55%;
-  }
-
-  .job-card {
-    padding: 18px;
-    border-radius: 16px;
-  }
-
-  .job-title {
-    font-size: 14px;
-  }
-
-  .company {
-    font-size: 11px;
-  }
-
-  .company-icon {
-    width: 41px;
-    height: 41px;
-    font-size: 22px;
-  }
-
-  .tags {
-    margin: 15px 0;
-  }
-
-  .tag {
-    font-size: 10px;
-  }
-
-  .salary {
-    font-size: 12px;
-  }
-
-  .apply {
-    padding: 9px 11px;
-    font-size: 11px;
-  }
-
-  .cta {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 18px;
-    padding: 25px 21px;
-    border-radius: 18px;
-  }
-
-  .cta h2 {
-    font-size: 18px;
-  }
-
-  .cta p {
-    font-size: 12px;
-  }
-
-  .cta .btn {
-    width: 100%;
-  }
-
-  footer {
-    margin-top: 43px;
-    padding: 29px 0;
-  }
-
-  .footer-inner {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-  }
+@media(max-width:700px){
+  .hero{padding:43px 0 35px}
+  .formgrid{grid-template-columns:1fr}
+  .jobs{grid-template-columns:1fr}
+  .panel{padding:17px}
+  .auth a{padding:8px;font-size:10px}
+  .tab{min-height:37px}
+  .search button{padding:10px 12px;font-size:12px}
 }
 
-/* SMALL IPHONES */
-
-@media (max-width: 360px) {
-  .container {
-    width: calc(100% - 22px);
-  }
-
-  .brand-name {
-    font-size: 13px;
-  }
-
-  .brand-mark {
-    width: 29px;
-    height: 29px;
-  }
-
-  .nav-actions .btn {
-    padding: 7px 6px;
-    font-size: 9px;
-  }
-
-  .nav-link {
-    font-size: 10px;
-  }
-
-  .hero h1 {
-    font-size: 27px;
-  }
-
-  .salary {
-    font-size: 11px;
-  }
+@media(max-width:360px){
+  .brand{font-size:13px}
+  .auth a{font-size:9px;padding:7px 5px}
+  .tab{font-size:9px}
 }
 
-/* REDUCED MOTION */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .indicator{transition:none}
+}
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
-  }
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .glass{background:white}
+  header{background:#f4f8fa}
 }
 </style>
 </head>
 
 <body>
 
-<!-- GLASS NAVBAR -->
+<header>
+  <div class="container">
 
-<header class="site-header" id="siteHeader">
-  <div class="container nav-shell">
+    <div class="headrow">
+      <a href="#home" class="brand">
+        ✚ MadCrew<span>TH.Group</span>
+      </a>
 
-    <a class="brand" href="./index.html" aria-label="MadCrewTH.Group หน้าแรก">
-      <span class="brand-mark">+</span>
-      <span class="brand-name">MadCrew<span>TH.Group</span></span>
-    </a>
+      <div class="auth">
+        <a href="./register.html">เข้าสู่ระบบ</a>
+        <a href="./register.html">สมัครสมาชิก</a>
+      </div>
+    </div>
 
-    <nav class="glass-nav" aria-label="เมนูหลัก" id="glassNav">
-      <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+    <nav class="tabs glass" id="tabs" aria-label="เมนูหลัก">
+      <span class="indicator" id="indicator" aria-hidden="true"></span>
 
-      <button class="nav-link active" data-nav="home" aria-current="page" onclick="navigateTab('home')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>
-        </svg>
+      <button class="tab active" data-target="home" aria-current="location">
         หน้าแรก
       </button>
 
-      <button class="nav-link" data-nav="jobs" onclick="navigateTab('jobs')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="7"/>
-          <path d="m20 20-4-4"/>
-        </svg>
-        ค้นหางาน
+      <button class="tab" data-target="calculator">
+        คำนวณราคาเบื้องต้น
       </button>
 
-      <button class="nav-link" data-nav="employer" onclick="navigateTab('employer')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-          <rect x="4" y="7" width="16" height="14" rx="2"/>
-          <path d="M9 7V4h6v3M4 13h16M11 13v2h2v-2"/>
-        </svg>
-        นายจ้าง
+      <button class="tab" data-target="areas">
+        ค้นหาพื้นที่รองรับ
+      </button>
+
+      <button class="tab" data-target="contact">
+        ติดต่อ Mad Crew
       </button>
     </nav>
-
-    <div class="nav-actions">
-      <a class="btn btn-glass" href="./register.html">เข้าสู่ระบบ</a>
-      <a class="btn btn-primary" href="./register.html">สมัครสมาชิก</a>
-    </div>
 
   </div>
 </header>
 
-<!-- HERO -->
+<main>
+
+<!-- HOME -->
 
 <section class="hero" id="home">
   <div class="container">
-    <div class="hero-inner">
 
-      <div class="eyebrow">
-        <span class="eyebrow-dot"></span>
-        HEALTHCARE CAREERS THAILAND
-      </div>
+    <div class="eyebrow">HEALTHCARE CAREERS THAILAND</div>
 
-      <h1>
-        โอกาสใหม่ของคุณ<br>
-        เริ่มต้นที่ <span>MadCrewTH.Group</span>
-      </h1>
+    <h1>
+      โอกาสใหม่ของคุณ<br>
+      เริ่มต้นที่ <em>MadCrewTH.Group</em>
+    </h1>
 
-      <p class="hero-description">
-        แพลตฟอร์มค้นหางานสำหรับบุคลากรทางการแพทย์
-        เชื่อมต่อพยาบาลและผู้ช่วยพยาบาลกับโอกาส
-        การทำงานทั่วประเทศไทย
-      </p>
-
-      <div class="search-panel" role="search">
-        <div class="search-field">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="7"/>
-            <path d="m20 20-4-4"/>
-          </svg>
-
-          <input
-            id="search"
-            type="search"
-            placeholder="ค้นหาตำแหน่งงาน โรงพยาบาล..."
-            aria-label="ค้นหางาน"
-            oninput="handleSearchInput()"
-            onkeydown="if(event.key==='Enter') scrollToListings()"
-          >
-
-          <button
-            type="button"
-            class="clear-search"
-            id="clearSearch"
-            aria-label="ล้างคำค้นหา"
-            onclick="clearSearch()"
-          >×</button>
-        </div>
-
-        <button type="button" class="search-submit" onclick="scrollToListings()">
-          ค้นหา
-        </button>
-      </div>
-
-      <div class="hero-note">
-        <span>ตำแหน่งยอดนิยม:</span>
-        <button type="button" class="quick-chip" onclick="quickFilter('RN')">RN</button>
-        <button type="button" class="quick-chip" onclick="quickFilter('PN')">PN</button>
-        <button type="button" class="quick-chip" onclick="quickFilter('NA')">NA</button>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- CATEGORIES -->
-
-<div class="container">
-  <div class="categories">
-
-    <button type="button" class="category glass" onclick="quickFilter('RN')">
-      <span class="category-code">RN</span>
-      <span class="category-info">
-        <strong>พยาบาลวิชาชีพ</strong>
-        <span>Registered Nurse</span>
-      </span>
-    </button>
-
-    <button type="button" class="category glass" onclick="quickFilter('PN')">
-      <span class="category-code">PN</span>
-      <span class="category-info">
-        <strong>ผู้ช่วยพยาบาล</strong>
-        <span>Practical Nurse</span>
-      </span>
-    </button>
-
-    <button type="button" class="category glass" onclick="quickFilter('NA')">
-      <span class="category-code">NA</span>
-      <span class="category-info">
-        <strong>ผู้ช่วยเหลือคนไข้</strong>
-        <span>Nursing Assistant</span>
-      </span>
-    </button>
-
-  </div>
-</div>
-
-<!-- LISTINGS -->
-
-<main>
-<section class="section" id="listings">
-  <div class="container">
-
-    <div class="section-heading">
-      <div class="section-label">EXPLORE OPPORTUNITIES</div>
-      <h2>ค้นพบงานที่เหมาะกับคุณ</h2>
-      <p>เลือกตำแหน่งและพื้นที่ที่ต้องการทำงาน</p>
-    </div>
-
-    <div class="controls">
-      <div class="filters">
-
-        <button type="button" class="filter active" data-type="ทั้งหมด" aria-pressed="true" onclick="setType('ทั้งหมด')">ทั้งหมด</button>
-        <button type="button" class="filter" data-type="RN" aria-pressed="false" onclick="setType('RN')">RN</button>
-        <button type="button" class="filter" data-type="PN" aria-pressed="false" onclick="setType('PN')">PN</button>
-        <button type="button" class="filter" data-type="NA" aria-pressed="false" onclick="setType('NA')">NA</button>
-
-      </div>
-
-      <div class="toolbar">
-        <span class="job-count" id="jobCount" aria-live="polite"></span>
-
-        <select id="province" class="province-select" aria-label="เลือกจังหวัด" onchange="render()">
-          <option value="">ทุกจังหวัด</option>
-          <option value="กรุงเทพมหานคร">กรุงเทพมหานคร</option>
-          <option value="นนทบุรี">นนทบุรี</option>
-          <option value="เชียงใหม่">เชียงใหม่</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="jobs" id="jobs"></div>
-
-    <p class="demo-note">
-      * ข้อมูลประกาศงานขณะนี้เป็นข้อมูลตัวอย่างสำหรับทดสอบระบบ
+    <p class="intro">
+      แพลตฟอร์มค้นหางานสำหรับบุคลากรทางการแพทย์
+      เชื่อมต่อพยาบาลและผู้ช่วยพยาบาลกับโอกาส
+      การทำงานทั่วประเทศไทย
     </p>
 
+    <div class="search glass">
+      <input
+        id="search"
+        type="search"
+        placeholder="ค้นหาตำแหน่งงาน โรงพยาบาล..."
+        aria-label="ค้นหางาน"
+      >
+      <button id="searchBtn">ค้นหา</button>
+    </div>
+
+    <div class="chips">
+      <button data-quick="RN">RN · พยาบาล</button>
+      <button data-quick="PN">PN · ผู้ช่วยพยาบาล</button>
+      <button data-quick="NA">NA · ผู้ช่วยเหลือคนไข้</button>
+    </div>
+
   </div>
 </section>
 
-<!-- EMPLOYER -->
+<!-- CALCULATOR -->
 
-<section class="container" id="employer">
-  <div class="cta">
+<section class="content" id="calculator">
+  <div class="container">
 
-    <div>
-      <h2>กำลังมองหาบุคลากรทางการแพทย์?</h2>
-      <p>
-        เข้าร่วม MadCrewTH.Group เพื่อประกาศรับสมัครงาน
-        และค้นหาบุคลากรที่เหมาะสมกับองค์กรของคุณ
+    <h2>คำนวณราคาเบื้องต้น</h2>
+
+    <p class="sub">
+      ทดลองประเมินงบประมาณสำหรับการจัดเวรบุคลากร
+      (อัตราตัวอย่าง ยังไม่ใช่ราคาบริการจริง)
+    </p>
+
+    <div class="panel glass">
+
+      <div class="formgrid">
+
+        <label class="field">
+          ประเภทบุคลากร
+          <select id="role">
+            <option value="RN">RN · พยาบาลวิชาชีพ</option>
+            <option value="PN">PN · ผู้ช่วยพยาบาล</option>
+            <option value="NA">NA · ผู้ช่วยเหลือคนไข้</option>
+          </select>
+        </label>
+
+        <label class="field">
+          จำนวนเวร
+          <input id="shifts" type="number" min="1" max="1000" value="1" inputmode="numeric">
+        </label>
+
+        <label class="field">
+          จำนวนคนต่อเวร
+          <input id="people" type="number" min="1" max="100" value="1" inputmode="numeric">
+        </label>
+
+      </div>
+
+      <div class="result">
+        <div class="fine">งบประมาณตัวอย่าง</div>
+        <strong id="estimate">—</strong>
+        <div class="fine" id="formula"></div>
+      </div>
+
+      <p class="fine">
+        * อัตราสมมติสำหรับสาธิต: RN 1,500 / PN 1,000 /
+        NA 800 บาทต่อคนต่อเวร ไม่รวมเงื่อนไขการทำงาน
+        ค่าธรรมเนียม และภาษี ไม่ใช่ใบเสนอราคา
+      </p>
+
+    </div>
+  </div>
+</section>
+
+<!-- AREAS -->
+
+<section class="content" id="areas">
+  <div class="container">
+
+    <h2>ค้นหาพื้นที่รองรับ</h2>
+
+    <p class="sub">
+      ทดลองเลือกจังหวัดและดูตำแหน่งงานในระบบตัวอย่าง
+      ยังไม่ใช่การยืนยันพื้นที่ให้บริการจริง
+    </p>
+
+    <div class="panel glass">
+
+      <div class="row">
+        <label class="field" style="flex:1;min-width:180px">
+          จังหวัด
+          <select id="province">
+            <option value="">ทุกจังหวัด</option>
+            <option>กรุงเทพมหานคร</option>
+            <option>นนทบุรี</option>
+            <option>เชียงใหม่</option>
+          </select>
+        </label>
+
+        <span class="fine" id="count" aria-live="polite"></span>
+      </div>
+
+      <div class="chips" id="filters">
+        <button class="filter active" data-type="ทั้งหมด" aria-pressed="true">ทั้งหมด</button>
+        <button class="filter" data-type="RN" aria-pressed="false">RN</button>
+        <button class="filter" data-type="PN" aria-pressed="false">PN</button>
+        <button class="filter" data-type="NA" aria-pressed="false">NA</button>
+      </div>
+
+      <div class="jobs" id="jobs"></div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="content" id="contact">
+  <div class="container">
+
+    <div class="panel glass">
+      <h2>ติดต่อ Mad Crew</h2>
+
+      <p class="sub">
+        สำหรับโรงพยาบาล คลินิก และบุคลากรทางการแพทย์
+        ที่ต้องการสอบถามรายละเอียด
+      </p>
+
+      <div class="contact">
+        <a href="./register.html">สมัครสมาชิก / เข้าสู่ระบบ</a>
+        <a href="./post-job.html">ลงประกาศงาน</a>
+      </div>
+
+      <p class="fine">
+        ช่องทางอีเมล โทรศัพท์ และ LINE Official
+        จะเพิ่มเมื่อมีข้อมูลติดต่ออย่างเป็นทางการ
       </p>
     </div>
 
-    <a class="btn btn-primary" href="./post-job.html">
-      ลงประกาศงาน →
-    </a>
-
   </div>
 </section>
+
 </main>
 
-<!-- FOOTER -->
-
 <footer>
-  <div class="container footer-inner">
-    <div>
-      <div class="footer-brand">+ MadCrewTH.Group</div>
-      <p>Connecting Healthcare Professionals with Better Opportunities.</p>
-    </div>
-
-    <div>
-      <p>Healthcare Careers Thailand</p>
-      <p>© 2026 MadCrewTH.Group. All rights reserved.</p>
-    </div>
+  <div class="container">
+    <strong>MadCrewTH.Group</strong>
+    <div>Healthcare Careers Thailand · © 2026 MadCrewTH.Group</div>
   </div>
 </footer>
 
 <!-- MODAL -->
 
-<div class="modal-backdrop" id="modal" onclick="if(event.target===this) closeModal()">
-  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc">
-
-    <span class="modal-badge" id="modalBadge">ข้อมูลตัวอย่าง</span>
-    <h3 id="modalTitle">รายละเอียดตำแหน่งงาน</h3>
-    <p id="modalDesc"></p>
-
-    <div class="modal-actions">
-      <button type="button" class="btn btn-primary" onclick="closeModal()">
-        รับทราบ
-      </button>
-    </div>
-
+<div class="modal" id="modal">
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle"></h3>
+    <p id="modalText"></p>
+    <button class="button primary" id="closeModal">ปิด</button>
   </div>
 </div>
 
 <script>
 
-/* JOB DATA */
+/* GLASS NAVIGATION */
+
+const tabs = [...document.querySelectorAll(".tab")];
+const indicator = document.getElementById("indicator");
+const nav = document.getElementById("tabs");
+
+let active = 0;
+let dragging = false;
+let startX = 0;
+let startIndex = 0;
+let dragDelta = 0;
+let ignoreClick = false;
+
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+
+function place(i, instant = false) {
+  i = Math.max(0, Math.min(tabs.length - 1, i));
+
+  const button = tabs[i];
+
+  if (instant) indicator.style.transition = "none";
+
+  indicator.style.width = button.offsetWidth + "px";
+  indicator.style.transform =
+    `translate3d(${button.offsetLeft}px,0,0)`;
+
+  if (instant) {
+    requestAnimationFrame(() => {
+      indicator.style.transition = "";
+    });
+  }
+}
+
+function activate(i, scroll = false) {
+  active = Math.max(0, Math.min(tabs.length - 1, i));
+
+  tabs.forEach((button, index) => {
+    const selected = index === active;
+
+    button.classList.toggle("active", selected);
+
+    if (selected) {
+      button.setAttribute("aria-current", "location");
+    } else {
+      button.removeAttribute("aria-current");
+    }
+  });
+
+  place(active);
+
+  if (scroll) {
+    const target = document.getElementById(
+      tabs[active].dataset.target
+    );
+
+    target.scrollIntoView({
+      behavior: reduced.matches ? "auto" : "smooth",
+      block: "start"
+    });
+  }
+}
+
+tabs.forEach((button, index) => {
+  button.addEventListener("click", () => {
+    if (ignoreClick) return;
+    activate(index, true);
+  });
+});
+
+/* DRAG GLASS INDICATOR */
+
+nav.addEventListener("pointerdown", event => {
+  if (event.pointerType === "mouse" && event.button !== 0) return;
+
+  dragging = true;
+  startX = event.clientX;
+  startIndex = active;
+  dragDelta = 0;
+  ignoreClick = false;
+});
+
+nav.addEventListener("pointermove", event => {
+  if (!dragging) return;
+
+  dragDelta = event.clientX - startX;
+
+  if (Math.abs(dragDelta) < 7) return;
+
+  if (Math.abs(dragDelta) > 12) {
+    ignoreClick = true;
+  }
+
+  const first = tabs[0].offsetLeft;
+  const last = tabs[tabs.length - 1].offsetLeft;
+  const start = tabs[startIndex].offsetLeft;
+
+  indicator.style.transition = "none";
+
+  indicator.style.transform =
+    `translate3d(${Math.max(first, Math.min(last, start + dragDelta))}px,0,0)`;
+});
+
+function endDrag() {
+  if (!dragging) return;
+
+  dragging = false;
+  indicator.style.transition = "";
+
+  if (Math.abs(dragDelta) > 25) {
+    const x = tabs[startIndex].offsetLeft + dragDelta;
+
+    let nearest = 0;
+    let distance = Infinity;
+
+    tabs.forEach((button, index) => {
+      const d = Math.abs(button.offsetLeft - x);
+
+      if (d < distance) {
+        distance = d;
+        nearest = index;
+      }
+    });
+
+    activate(nearest, true);
+
+    setTimeout(() => {
+      ignoreClick = false;
+    }, 0);
+
+  } else {
+    place(active);
+
+    setTimeout(() => {
+      ignoreClick = false;
+    }, 0);
+  }
+}
+
+nav.addEventListener("pointerup", endDrag);
+nav.addEventListener("pointercancel", endDrag);
+
+window.addEventListener("resize", () => {
+  place(active, true);
+});
+
+/* AUTOMATIC SCROLL TRACKING */
+
+let ticking = false;
+
+function syncScroll() {
+  if (dragging) return;
+
+  const threshold =
+    document.querySelector("header").offsetHeight +
+    Math.min(130, innerHeight * .22);
+
+  let index = 0;
+
+  tabs.forEach((button, i) => {
+    const section = document.getElementById(
+      button.dataset.target
+    );
+
+    if (section.getBoundingClientRect().top <= threshold) {
+      index = i;
+    }
+  });
+
+  if (
+    scrollY + innerHeight >=
+    document.documentElement.scrollHeight - 8
+  ) {
+    index = tabs.length - 1;
+  }
+
+  if (index !== active) {
+    activate(index, false);
+  }
+}
+
+window.addEventListener("scroll", () => {
+  if (!ticking) {
+    ticking = true;
+
+    requestAnimationFrame(() => {
+      syncScroll();
+      ticking = false;
+    });
+  }
+}, { passive: true });
+
+/* PRICE CALCULATOR */
+
+const rates = {
+  RN: 1500,
+  PN: 1000,
+  NA: 800
+};
+
+function calculate() {
+  const role = document.getElementById("role").value;
+  const shifts = Number(document.getElementById("shifts").value);
+  const people = Number(document.getElementById("people").value);
+
+  const valid =
+    Number.isInteger(shifts) &&
+    shifts >= 1 &&
+    shifts <= 1000 &&
+    Number.isInteger(people) &&
+    people >= 1 &&
+    people <= 100;
+
+  const estimate = document.getElementById("estimate");
+  const formula = document.getElementById("formula");
+
+  if (!valid) {
+    estimate.textContent = "กรุณากรอกจำนวนที่ถูกต้อง";
+    formula.textContent = "";
+    return;
+  }
+
+  const total = rates[role] * shifts * people;
+
+  estimate.textContent =
+    total.toLocaleString("th-TH") + " บาท";
+
+  formula.textContent =
+    `${rates[role].toLocaleString("th-TH")} บาท × ${shifts} เวร × ${people} คน`;
+}
+
+["role", "shifts", "people"].forEach(id => {
+  document.getElementById(id)
+    .addEventListener("input", calculate);
+});
+
+calculate();
+
+/* DEMO JOB DATA */
 
 const jobs = [
   {
@@ -1545,7 +903,7 @@ const jobs = [
     title: "พยาบาลวิชาชีพ",
     company: "โรงพยาบาลตัวอย่าง",
     province: "กรุงเทพมหานคร",
-    salary: "25,000 - 40,000 บาท",
+    salary: "25,000–40,000 บาท",
     shift: "งานประจำ · มีค่าเวร"
   },
   {
@@ -1553,7 +911,7 @@ const jobs = [
     title: "ผู้ช่วยพยาบาล",
     company: "คลินิกตัวอย่าง",
     province: "นนทบุรี",
-    salary: "18,000 - 25,000 บาท",
+    salary: "18,000–25,000 บาท",
     shift: "งานประจำ · เข้ากะได้"
   },
   {
@@ -1561,316 +919,162 @@ const jobs = [
     title: "ผู้ช่วยเหลือคนไข้",
     company: "ศูนย์ดูแลตัวอย่าง",
     province: "เชียงใหม่",
-    salary: "14,000 - 18,000 บาท",
+    salary: "14,000–18,000 บาท",
     shift: "งานประจำ · มีที่พัก"
   }
 ];
 
 let selected = "ทั้งหมด";
-let previousFocus = null;
-
-/* LIQUID GLASS SLIDING INDICATOR */
-
-const navButtons = Array.from(document.querySelectorAll(".nav-link"));
-const navIndicator = document.getElementById("navIndicator");
-const glassNav = document.getElementById("glassNav");
-
-function setActiveNav(name) {
-  const index = navButtons.findIndex(btn => btn.dataset.nav === name);
-
-  if (index < 0) return;
-
-  navButtons.forEach((btn, i) => {
-    const active = i === index;
-    btn.classList.toggle("active", active);
-
-    if (active) {
-      btn.setAttribute("aria-current", "page");
-    } else {
-      btn.removeAttribute("aria-current");
-    }
-  });
-
-  const button = navButtons[index];
-
-  navIndicator.style.width = button.offsetWidth + "px";
-  navIndicator.style.transform =
-    "translateX(" + button.offsetLeft + "px)";
-
-  navIndicator.style.left = "0px";
-}
-
-function navigateTab(name) {
-  setActiveNav(name);
-
-  const targets = {
-    home: "home",
-    jobs: "listings",
-    employer: "employer"
-  };
-
-  const target = document.getElementById(targets[name]);
-
-  if (target) {
-    target.scrollIntoView({
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "auto"
-        : "smooth",
-      block: "start"
-    });
-  }
-}
-
-window.addEventListener("resize", () => {
-  const active = document.querySelector(".nav-link.active");
-  if (active) setActiveNav(active.dataset.nav);
-});
-
-window.addEventListener("load", () => {
-  setActiveNav("home");
-});
-
-/* SCROLL TO JOBS */
-
-function scrollToListings() {
-  navigateTab("jobs");
-}
-
-/* FILTERS */
-
-function quickFilter(type) {
-  document.getElementById("search").value = "";
-  document.getElementById("clearSearch").classList.remove("visible");
-  setType(type);
-  scrollToListings();
-}
 
 function setType(type) {
   selected = type;
 
-  document.querySelectorAll(".filter").forEach(btn => {
-    const active = btn.dataset.type === type;
-    btn.classList.toggle("active", active);
-    btn.setAttribute("aria-pressed", String(active));
+  document.querySelectorAll(".filter").forEach(button => {
+    const yes = button.dataset.type === type;
+    button.classList.toggle("active", yes);
+    button.setAttribute("aria-pressed", String(yes));
   });
 
   render();
 }
 
-/* SEARCH */
+document.querySelectorAll(".filter").forEach(button => {
+  button.addEventListener("click", () => {
+    setType(button.dataset.type);
+  });
+});
 
-function handleSearchInput() {
-  const value = document.getElementById("search").value;
+document.querySelectorAll("[data-quick]").forEach(button => {
+  button.addEventListener("click", () => {
+    document.getElementById("search").value = "";
+    setType(button.dataset.quick);
+    activate(2, true);
+  });
+});
 
-  document.getElementById("clearSearch")
-    .classList.toggle("visible", value.length > 0);
+const search = document.getElementById("search");
 
-  render();
-}
+search.addEventListener("input", render);
 
-function clearSearch() {
-  const input = document.getElementById("search");
-  input.value = "";
-  input.focus();
-  handleSearchInput();
-}
+document.getElementById("province")
+  .addEventListener("change", render);
 
-function resetAll() {
-  document.getElementById("search").value = "";
-  document.getElementById("province").value = "";
-  document.getElementById("clearSearch").classList.remove("visible");
-  setType("ทั้งหมด");
-}
+document.getElementById("searchBtn")
+  .addEventListener("click", () => activate(2, true));
 
-/* MODAL */
+search.addEventListener("keydown", event => {
+  if (event.key === "Enter") activate(2, true);
+});
 
-function openModal(title, description, badge = "ข้อมูลตัวอย่าง") {
-  previousFocus = document.activeElement;
+/* JOB DETAILS MODAL */
 
-  document.getElementById("modalTitle").textContent = title;
-  document.getElementById("modalDesc").textContent = description;
-  document.getElementById("modalBadge").textContent = badge;
+let priorFocus = null;
+
+function showModal(job) {
+  priorFocus = document.activeElement;
+
+  document.getElementById("modalTitle").textContent = job.title;
+
+  document.getElementById("modalText").textContent =
+    `${job.company} · ${job.province} · ${job.salary} — ข้อมูลตัวอย่าง ยังไม่เปิดรับสมัครจริง`;
 
   document.getElementById("modal").classList.add("open");
-  document.body.classList.add("modal-open");
-
-  document.querySelector(".modal-actions button").focus();
+  document.getElementById("closeModal").focus();
 }
 
-function closeModal() {
-  const modal = document.getElementById("modal");
+function hideModal() {
+  document.getElementById("modal").classList.remove("open");
+  priorFocus?.focus();
+}
 
-  if (!modal.classList.contains("open")) return;
+document.getElementById("closeModal")
+  .addEventListener("click", hideModal);
 
-  modal.classList.remove("open");
-  document.body.classList.remove("modal-open");
+document.getElementById("modal")
+  .addEventListener("click", event => {
+    if (event.target.id === "modal") hideModal();
+  });
 
-  if (previousFocus && previousFocus.isConnected) {
-    previousFocus.focus();
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") hideModal();
+
+  if (
+    event.key === "Tab" &&
+    document.getElementById("modal").classList.contains("open")
+  ) {
+    event.preventDefault();
+    document.getElementById("closeModal").focus();
   }
-}
+});
 
-/* RENDER JOBS */
+/* RENDER JOB LISTINGS */
 
 function render() {
-  const query = document.getElementById("search")
-    .value.toLowerCase().trim();
-
+  const query = search.value.toLocaleLowerCase("th").trim();
   const province = document.getElementById("province").value;
 
-  const filtered = jobs.filter(job => {
-    const matchesType =
-      selected === "ทั้งหมด" || job.type === selected;
-
-    const matchesProvince =
-      !province || job.province === province;
-
-    const searchable = [
-      job.title,
+  const matches = jobs.filter(job =>
+    (selected === "ทั้งหมด" || job.type === selected) &&
+    (!province || job.province === province) &&
+    [
       job.type,
+      job.title,
       job.company,
       job.province,
       job.shift
-    ].join(" ").toLowerCase();
+    ].join(" ").toLocaleLowerCase("th").includes(query)
+  );
 
-    return matchesType &&
-      matchesProvince &&
-      searchable.includes(query);
-  });
+  document.getElementById("count").textContent =
+    `พบ ${matches.length} ตำแหน่งงาน`;
 
   const box = document.getElementById("jobs");
   box.replaceChildren();
 
-  document.getElementById("jobCount").textContent =
-    "พบ " + filtered.length + " ตำแหน่งงาน";
+  if (!matches.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty glass";
+    empty.textContent =
+      "ไม่พบงานที่ตรงกับการค้นหา ลองเปลี่ยนคำค้นหาหรือตัวกรอง";
+    box.append(empty);
+    return;
+  }
 
-  filtered.forEach(job => {
+  matches.forEach(job => {
     const card = document.createElement("article");
-    card.className = "job-card glass";
-
-    const content = document.createElement("div");
-
-    const top = document.createElement("div");
-    top.className = "job-top";
-
-    const left = document.createElement("div");
-    left.className = "job-top-left";
-
-    const icon = document.createElement("div");
-    icon.className = "company-icon";
-    icon.textContent = "+";
-
-    const info = document.createElement("div");
-    info.className = "job-info";
+    card.className = "job glass";
 
     const title = document.createElement("h3");
-    title.className = "job-title";
-    title.textContent = job.title;
+    title.textContent = `${job.title} (${job.type})`;
 
     const company = document.createElement("p");
-    company.className = "company";
     company.textContent = job.company;
 
-    info.append(title, company);
-    left.append(icon, info);
+    const location = document.createElement("p");
+    location.textContent =
+      `${job.province} · ${job.shift}`;
 
-    const badge = document.createElement("span");
-    badge.className = "badge-type";
-    badge.textContent = job.type;
-
-    top.append(left, badge);
-
-    const tags = document.createElement("div");
-    tags.className = "tags";
-
-    const location = document.createElement("span");
-    location.className = "tag";
-    location.textContent = "📍 " + job.province;
-
-    const shift = document.createElement("span");
-    shift.className = "tag";
-    shift.textContent = job.shift;
-
-    tags.append(location, shift);
-    content.append(top, tags);
-
-    const bottom = document.createElement("div");
-    bottom.className = "job-bottom";
-
-    const salaryWrap = document.createElement("div");
-    salaryWrap.className = "salary-wrap";
-
-    const salaryLabel = document.createElement("span");
-    salaryLabel.className = "salary-label";
-    salaryLabel.textContent = "ค่าตอบแทนโดยประมาณ";
-
-    const salary = document.createElement("span");
+    const salary = document.createElement("p");
     salary.className = "salary";
     salary.textContent = job.salary;
 
-    salaryWrap.append(salaryLabel, salary);
+    const button = document.createElement("button");
+    button.textContent = "ดูรายละเอียด →";
+    button.addEventListener("click", () => showModal(job));
 
-    const apply = document.createElement("button");
-    apply.type = "button";
-    apply.className = "apply";
-    apply.textContent = "ดูรายละเอียด →";
-
-    apply.onclick = () => openModal(
-      job.title + " (" + job.type + ")",
-      "ประกาศงานจาก " + job.company +
-      " จังหวัด" + job.province +
-      " เป็นข้อมูลตัวอย่าง ระบบดูรายละเอียดและสมัครงานจะเปิดใช้งานในขั้นตอนถัดไป",
-      job.salary
-    );
-
-    bottom.append(salaryWrap, apply);
-    card.append(content, bottom);
+    card.append(title, company, location, salary, button);
     box.append(card);
   });
-
-  if (filtered.length === 0) {
-    const empty = document.createElement("div");
-    empty.className = "empty glass";
-
-    const title = document.createElement("h3");
-    title.textContent = "ไม่พบตำแหน่งงาน";
-
-    const description = document.createElement("p");
-    description.textContent =
-      "ลองเปลี่ยนคำค้นหาหรือล้างตัวกรองเพื่อดูงานทั้งหมด";
-
-    const reset = document.createElement("button");
-    reset.type = "button";
-    reset.className = "btn btn-glass";
-    reset.textContent = "ล้างตัวกรอง";
-    reset.onclick = resetAll;
-
-    empty.append(title, description, reset);
-    box.append(empty);
-  }
 }
-
-/* KEYBOARD */
-
-document.addEventListener("keydown", event => {
-  const modal = document.getElementById("modal");
-
-  if (!modal.classList.contains("open")) return;
-
-  if (event.key === "Escape") {
-    closeModal();
-  }
-
-  if (event.key === "Tab") {
-    event.preventDefault();
-    document.querySelector(".modal-actions button").focus();
-  }
-});
 
 /* INITIALIZE */
 
 render();
-setActiveNav("home");
+
+requestAnimationFrame(() => {
+  place(0, true);
+  syncScroll();
+});
 
 </script>
 </body>
