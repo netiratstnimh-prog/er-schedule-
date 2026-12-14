@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root {
+:root{
   --navy:#102b40;
   --teal:#087e83;
   --teal-dark:#06676b;
@@ -24,14 +24,15 @@
   --shadow:0 8px 30px rgba(18,66,85,.07);
 }
 
-* { box-sizing:border-box; }
+*{box-sizing:border-box}
+[hidden]{display:none!important}
 
-html {
+html{
   scroll-behavior:smooth;
   scroll-padding-top:145px;
 }
 
-body {
+body{
   margin:0;
   min-width:0;
   overflow-x:hidden;
@@ -44,26 +45,26 @@ body {
   -webkit-font-smoothing:antialiased;
 }
 
-body.modal-open { overflow:hidden; }
+body.modal-open{overflow:hidden}
 
-button,input,select { font:inherit; }
-button { cursor:pointer; }
-a { color:inherit; text-decoration:none; }
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
 
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
-select:focus-visible {
+select:focus-visible{
   outline:2px solid var(--teal);
   outline-offset:3px;
 }
 
-.container {
+.container{
   width:min(1080px,calc(100% - 28px));
   margin-inline:auto;
 }
 
-.glass {
+.glass{
   background:var(--glass);
   border:1px solid var(--glass-border);
   box-shadow:
@@ -75,7 +76,7 @@ select:focus-visible {
 
 /* HEADER */
 
-.site-header {
+.site-header{
   position:sticky;
   top:0;
   z-index:50;
@@ -86,7 +87,7 @@ select:focus-visible {
   backdrop-filter:blur(20px);
 }
 
-.header-row {
+.header-row{
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -94,7 +95,7 @@ select:focus-visible {
   margin-bottom:8px;
 }
 
-.brand {
+.brand{
   display:inline-flex;
   align-items:center;
   gap:7px;
@@ -107,7 +108,7 @@ select:focus-visible {
   white-space:nowrap;
 }
 
-.brand-mark {
+.brand-mark{
   display:grid;
   place-items:center;
   width:33px;
@@ -122,15 +123,48 @@ select:focus-visible {
   box-shadow:inset 0 1px 2px rgba(255,255,255,.35);
 }
 
-.brand .accent { color:var(--teal); }
+.brand-text{
+  display:inline-block;
+  background:linear-gradient(
+    105deg,
+    #102b40 0%,
+    #102b40 34%,
+    #55c7c0 49%,
+    #102b40 64%,
+    #102b40 100%
+  );
+  background-size:250% 100%;
+  background-position:100% center;
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:brandShimmer 6s ease-in-out infinite;
+}
 
-.auth {
+.brand-text .accent{
+  background:linear-gradient(
+    105deg,
+    #087e83 0%,
+    #087e83 35%,
+    #c1fff2 50%,
+    #087e83 65%,
+    #087e83 100%
+  );
+  background-size:250% 100%;
+  background-position:100% center;
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:brandShimmer 6s ease-in-out infinite;
+}
+
+.auth{
   display:flex;
   gap:6px;
   flex-shrink:0;
 }
 
-.auth a,.button {
+.auth a,.button{
   display:inline-flex;
   align-items:center;
   justify-content:center;
@@ -145,16 +179,15 @@ select:focus-visible {
   text-align:center;
 }
 
-.auth a:last-child,
-.button.primary {
+.auth a:last-child,.button.primary{
   background:var(--teal);
   border-color:var(--teal);
   color:white;
 }
 
-/* LIQUID GLASS NAVIGATION */
+/* LIQUID GLASS NAV */
 
-.tabs {
+.tabs{
   position:relative;
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
@@ -170,7 +203,7 @@ select:focus-visible {
   -webkit-user-select:none;
 }
 
-.indicator {
+.indicator{
   position:absolute;
   z-index:-1;
   top:5px;
@@ -194,7 +227,7 @@ select:focus-visible {
     box-shadow .3s ease;
 }
 
-.indicator::before {
+.indicator::before{
   content:"";
   position:absolute;
   top:2px;
@@ -202,21 +235,17 @@ select:focus-visible {
   right:12%;
   height:40%;
   border-radius:50%;
-  background:linear-gradient(
-    to bottom,
-    rgba(255,255,255,.9),
-    transparent
-  );
+  background:linear-gradient(to bottom,rgba(255,255,255,.9),transparent);
 }
 
-.indicator.zooming {
+.indicator.zooming{
   box-shadow:
     0 8px 24px rgba(8,126,131,.23),
     0 0 14px rgba(255,255,255,.7),
     inset 0 2px 3px white;
 }
 
-.tab {
+.tab{
   position:relative;
   z-index:1;
   display:flex;
@@ -234,18 +263,16 @@ select:focus-visible {
   font-weight:600;
   white-space:nowrap;
   touch-action:pan-y;
-  transition:
-    color .25s ease,
-    scale .32s cubic-bezier(.2,.9,.2,1);
+  transition:color .25s ease,scale .32s cubic-bezier(.2,.9,.2,1);
 }
 
-.tab.active {
+.tab.active{
   color:var(--teal-dark);
   font-weight:700;
   scale:1.07;
 }
 
-.tab svg {
+.tab svg{
   width:16px;
   height:16px;
   flex-shrink:0;
@@ -257,16 +284,18 @@ select:focus-visible {
   opacity:.78;
 }
 
-.tab.active svg {
+.tab.active svg{
   opacity:1;
   stroke-width:1.9;
 }
 
 /* HERO */
 
-.hero { padding:65px 0 52px; }
+.hero{
+  padding:65px 0 52px;
+}
 
-.eyebrow {
+.eyebrow{
   display:inline-flex;
   align-items:center;
   gap:7px;
@@ -276,7 +305,7 @@ select:focus-visible {
   letter-spacing:1px;
 }
 
-.eyebrow::before {
+.eyebrow::before{
   content:"";
   width:7px;
   height:7px;
@@ -284,7 +313,7 @@ select:focus-visible {
   background:#0a9b97;
 }
 
-.hero h1 {
+.hero h1{
   margin:17px 0 13px;
   font-size:clamp(30px,5.7vw,52px);
   line-height:1.35;
@@ -292,13 +321,55 @@ select:focus-visible {
   letter-spacing:-.6px;
 }
 
-.hero h1 em {
-  color:var(--teal);
-  font-style:normal;
-  overflow-wrap:anywhere;
+.hero-title-shimmer{
+  background:linear-gradient(
+    105deg,
+    #102b40 0%,
+    #102b40 34%,
+    #168b91 44%,
+    #b4ffef 50%,
+    #168b91 56%,
+    #102b40 66%,
+    #102b40 100%
+  );
+  background-size:250% 100%;
+  background-position:100% center;
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:heroShimmer 5.5s ease-in-out infinite;
 }
 
-.intro {
+.hero h1 em{
+  font-style:normal;
+  overflow-wrap:anywhere;
+  background:linear-gradient(
+    105deg,
+    #087e83 0%,
+    #087e83 35%,
+    #b4ffef 50%,
+    #087e83 65%,
+    #087e83 100%
+  );
+  background-size:250% 100%;
+  background-position:100% center;
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:heroShimmer 5.5s ease-in-out infinite;
+}
+
+@keyframes heroShimmer{
+  0%,15%{background-position:100% center}
+  55%,100%{background-position:0% center}
+}
+
+@keyframes brandShimmer{
+  0%,20%{background-position:100% center}
+  55%,100%{background-position:0% center}
+}
+
+.intro{
   max-width:660px;
   margin:0;
   color:var(--muted);
@@ -306,7 +377,7 @@ select:focus-visible {
   line-height:1.9;
 }
 
-.search {
+.search{
   display:flex;
   align-items:center;
   gap:8px;
@@ -316,14 +387,14 @@ select:focus-visible {
   border-radius:16px;
 }
 
-.search-icon {
+.search-icon{
   display:grid;
   place-items:center;
   padding-left:11px;
   color:#7e95a1;
 }
 
-.search-icon svg {
+.search-icon svg{
   width:19px;
   height:19px;
   fill:none;
@@ -332,7 +403,7 @@ select:focus-visible {
   stroke-linecap:round;
 }
 
-.search input {
+.search input{
   flex:1;
   width:100%;
   min-width:0;
@@ -344,12 +415,12 @@ select:focus-visible {
   font-size:16px;
 }
 
-.search input::placeholder {
+.search input::placeholder{
   color:#8499a5;
   font-size:13px;
 }
 
-.search button {
+.search button{
   min-height:43px;
   padding:10px 20px;
   border:0;
@@ -360,14 +431,14 @@ select:focus-visible {
   font-weight:700;
 }
 
-.chips {
+.chips{
   display:flex;
   flex-wrap:wrap;
   gap:8px;
   margin-top:15px;
 }
 
-.chips button,.filter {
+.chips button,.filter{
   min-height:37px;
   padding:8px 15px;
   border:1px solid rgba(255,255,255,.8);
@@ -378,44 +449,44 @@ select:focus-visible {
   font-weight:600;
 }
 
-.filter.active {
+.filter.active{
   background:var(--navy);
   border-color:var(--navy);
   color:white;
 }
 
-/* CONTENT */
+/* SECTIONS */
 
-section.content {
+section.content{
   padding:42px 0;
   scroll-margin-top:145px;
 }
 
-h2 {
+h2{
   margin:0 0 9px;
   font-size:clamp(22px,4vw,30px);
   line-height:1.45;
 }
 
-.sub {
+.sub{
   margin:0 0 23px;
   color:var(--muted);
   font-size:13px;
   line-height:1.85;
 }
 
-.panel {
+.panel{
   padding:24px;
   border-radius:20px;
 }
 
-.formgrid {
+.formgrid{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
   gap:14px;
 }
 
-.field {
+.field{
   display:grid;
   gap:8px;
   color:var(--navy);
@@ -423,7 +494,7 @@ h2 {
   font-weight:700;
 }
 
-.field input,.field select {
+.field input,.field select{
   width:100%;
   min-width:0;
   min-height:45px;
@@ -435,7 +506,7 @@ h2 {
   font-size:14px;
 }
 
-.result {
+.result{
   margin-top:18px;
   padding:18px;
   border:1px solid rgba(255,255,255,.7);
@@ -443,20 +514,20 @@ h2 {
   background:rgba(220,248,244,.62);
 }
 
-.result strong {
+.result strong{
   display:block;
   margin:5px 0;
   color:var(--teal);
   font-size:clamp(21px,4vw,27px);
 }
 
-.fine {
+.fine{
   color:var(--muted);
   font-size:11px;
   line-height:1.85;
 }
 
-.row {
+.row{
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -464,40 +535,40 @@ h2 {
   gap:12px;
 }
 
-/* JOBS */
+/* JOB CARDS */
 
-.jobs {
+.jobs{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:14px;
   margin-top:16px;
 }
 
-.job {
+.job{
   min-width:0;
   padding:21px;
   border-radius:16px;
 }
 
-.job h3 {
+.job h3{
   margin:0 0 8px;
   font-size:16px;
 }
 
-.job p {
+.job p{
   margin:5px 0;
   color:var(--muted);
   font-size:12px;
   line-height:1.7;
 }
 
-.job .salary {
+.job .salary{
   color:var(--teal);
   font-weight:800;
   font-size:14px;
 }
 
-.job button {
+.job button{
   margin-top:13px;
   padding:10px 14px;
   border:0;
@@ -508,7 +579,7 @@ h2 {
   font-weight:700;
 }
 
-.empty {
+.empty{
   grid-column:1/-1;
   padding:30px;
   border-radius:15px;
@@ -519,13 +590,13 @@ h2 {
 
 /* CONTACT */
 
-.contact {
+.contact{
   display:flex;
   flex-wrap:wrap;
   gap:10px;
 }
 
-.contact a {
+.contact a{
   display:inline-flex;
   align-items:center;
   gap:8px;
@@ -538,7 +609,7 @@ h2 {
   font-weight:700;
 }
 
-.contact svg {
+.contact svg{
   width:16px;
   height:16px;
   fill:none;
@@ -551,7 +622,7 @@ h2 {
 
 /* FOOTER */
 
-footer {
+footer{
   margin-top:45px;
   padding:30px 0;
   background:var(--navy);
@@ -559,7 +630,7 @@ footer {
   font-size:12px;
 }
 
-footer strong {
+footer strong{
   display:block;
   margin-bottom:6px;
   color:white;
@@ -569,7 +640,7 @@ footer strong {
 
 /* MODAL */
 
-.modal {
+.modal{
   position:fixed;
   inset:0;
   z-index:100;
@@ -581,9 +652,9 @@ footer strong {
   backdrop-filter:blur(7px);
 }
 
-.modal.open { display:grid; }
+.modal.open{display:grid}
 
-.dialog {
+.dialog{
   width:min(430px,100%);
   max-height:calc(100dvh - 32px);
   overflow:auto;
@@ -593,12 +664,12 @@ footer strong {
   box-shadow:0 20px 45px rgba(0,0,0,.16);
 }
 
-.dialog h3 {
+.dialog h3{
   margin:0 0 10px;
   font-size:19px;
 }
 
-.dialog p {
+.dialog p{
   color:var(--muted);
   font-size:13px;
   line-height:1.85;
@@ -606,21 +677,21 @@ footer strong {
 
 /* MOBILE */
 
-@media(max-width:700px) {
-  .hero { padding:43px 0 36px; }
-  .formgrid { grid-template-columns:1fr; }
-  .jobs { grid-template-columns:1fr; }
-  .panel { padding:18px; }
+@media(max-width:700px){
+  .hero{padding:43px 0 36px}
+  .formgrid{grid-template-columns:1fr}
+  .jobs{grid-template-columns:1fr}
+  .panel{padding:18px}
 
-  .auth a {
+  .auth a{
     min-height:34px;
     padding:8px 9px;
     font-size:10px;
   }
 
-  .tabs { padding:4px; }
+  .tabs{padding:4px}
 
-  .tab {
+  .tab{
     flex-direction:column;
     gap:3px;
     min-height:49px;
@@ -628,61 +699,66 @@ footer strong {
     font-size:10px;
   }
 
-  .tab svg {
+  .tab svg{
     width:16px;
     height:16px;
   }
 
-  .indicator {
+  .indicator{
     top:4px;
     bottom:4px;
   }
 
-  .search button {
+  .search button{
     padding:10px 13px;
     font-size:12px;
   }
 
-  section.content { padding:35px 0; }
+  section.content{padding:35px 0}
 }
 
-@media(max-width:360px) {
-  .brand { font-size:12px; }
-
-  .brand-mark {
+@media(max-width:360px){
+  .brand{font-size:12px}
+  .brand-mark{
     width:28px;
     height:28px;
     font-size:20px;
   }
-
-  .auth a {
+  .auth a{
     padding:7px 6px;
     font-size:9px;
   }
-
-  .tab { font-size:9px; }
-
-  .tab svg {
+  .tab{font-size:9px}
+  .tab svg{
     width:14px;
     height:14px;
   }
-
-  .hero h1 { font-size:28px; }
+  .hero h1{font-size:28px}
 }
 
-@media(prefers-reduced-motion:reduce) {
-  html { scroll-behavior:auto; }
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .indicator,.tab{transition:none}
+  .tab.active{scale:1}
 
-  .indicator,.tab {
-    transition:none;
+  .hero-title-shimmer,
+  .hero h1 em,
+  .brand-text,
+  .brand-text .accent{
+    animation:none!important;
+    background:none!important;
+    -webkit-text-fill-color:currentColor;
   }
 
-  .tab.active { scale:1; }
+  .hero h1 em,
+  .brand-text .accent{
+    color:var(--teal);
+  }
 }
 
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
-  .glass { background:rgba(255,255,255,.95); }
-  .site-header { background:#f4f8fa; }
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .glass{background:rgba(255,255,255,.95)}
+  .site-header{background:#f4f8fa}
 }
 </style>
 </head>
@@ -697,7 +773,9 @@ footer strong {
     <div class="header-row">
       <a href="#home" class="brand" aria-label="MadCrewTH.Group Home">
         <span class="brand-mark">+</span>
-        MadCrew<span class="accent">TH.Group</span>
+        <span class="brand-text">
+          MadCrew<span class="accent">TH.Group</span>
+        </span>
       </a>
 
       <div class="auth">
@@ -757,7 +835,7 @@ footer strong {
 
     <div class="eyebrow">HEALTHCARE CAREERS THAILAND</div>
 
-    <h1>
+    <h1 class="hero-title-shimmer">
       โอกาสใหม่ของคุณ<br>
       เริ่มต้นที่ <em>MadCrewTH.Group</em>
     </h1>
@@ -776,12 +854,9 @@ footer strong {
         </svg>
       </span>
 
-      <input
-        id="search"
-        type="search"
+      <input id="search" type="search"
         placeholder="ค้นหาตำแหน่งงาน โรงพยาบาล..."
-        aria-label="ค้นหาตำแหน่งงาน"
-      >
+        aria-label="ค้นหาตำแหน่งงาน">
 
       <button type="button" id="searchBtn">ค้นหา</button>
     </div>
@@ -799,9 +874,7 @@ footer strong {
 
 <section class="content" id="calculator">
   <div class="container">
-
     <h2>คำนวณราคาเบื้องต้น</h2>
-
     <p class="sub">
       ทดลองประเมินงบประมาณสำหรับการจัดเวรบุคลากรทางการแพทย์
       โดยใช้อัตราตัวอย่างสำหรับทดสอบระบบ
@@ -809,7 +882,6 @@ footer strong {
 
     <div class="panel glass">
       <div class="formgrid">
-
         <label class="field">
           ประเภทบุคลากร
           <select id="role">
@@ -821,14 +893,15 @@ footer strong {
 
         <label class="field">
           จำนวนเวร
-          <input id="shifts" type="number" min="1" max="1000" step="1" value="1" inputmode="numeric">
+          <input id="shifts" type="number"
+            min="1" max="1000" step="1" value="1" inputmode="numeric">
         </label>
 
         <label class="field">
           จำนวนคนต่อเวร
-          <input id="people" type="number" min="1" max="100" step="1" value="1" inputmode="numeric">
+          <input id="people" type="number"
+            min="1" max="100" step="1" value="1" inputmode="numeric">
         </label>
-
       </div>
 
       <div class="result" aria-live="polite">
@@ -843,7 +916,6 @@ footer strong {
         ไม่ใช่ราคาบริการจริงหรือใบเสนอราคา
       </p>
     </div>
-
   </div>
 </section>
 
@@ -851,16 +923,13 @@ footer strong {
 
 <section class="content" id="areas">
   <div class="container">
-
     <h2>ค้นหาพื้นที่รองรับ</h2>
-
     <p class="sub">
       ค้นหาตำแหน่งงานตามจังหวัดและประเภทบุคลากร
       ขณะนี้ยังเป็นข้อมูลตัวอย่างสำหรับทดสอบระบบ
     </p>
 
     <div class="panel glass">
-
       <div class="row">
         <label class="field" style="flex:1;min-width:180px">
           เลือกจังหวัด
@@ -883,7 +952,6 @@ footer strong {
       </div>
 
       <div class="jobs" id="jobs"></div>
-
     </div>
   </div>
 </section>
@@ -892,17 +960,14 @@ footer strong {
 
 <section class="content" id="contact">
   <div class="container">
-
     <div class="panel glass">
       <h2>ติดต่อ Mad Crew</h2>
-
       <p class="sub">
         สำหรับโรงพยาบาล คลินิก และบุคลากรทางการแพทย์
         ที่ต้องการสอบถามรายละเอียดเกี่ยวกับแพลตฟอร์ม
       </p>
 
       <div class="contact">
-
         <a href="./register.html">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="8" r="4"/>
@@ -918,7 +983,6 @@ footer strong {
           </svg>
           ลงประกาศงาน
         </a>
-
       </div>
 
       <p class="fine">
@@ -926,7 +990,6 @@ footer strong {
         จะเพิ่มเมื่อมีข้อมูลติดต่ออย่างเป็นทางการ
       </p>
     </div>
-
   </div>
 </section>
 
@@ -943,10 +1006,13 @@ footer strong {
 <!-- MODAL -->
 
 <div class="modal" id="modal">
-  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalText">
+  <div class="dialog" role="dialog" aria-modal="true"
+    aria-labelledby="modalTitle" aria-describedby="modalText">
     <h3 id="modalTitle"></h3>
     <p id="modalText"></p>
-    <button type="button" class="button primary" id="closeModal">ปิด</button>
+    <button type="button" class="button primary" id="closeModal">
+      ปิด
+    </button>
   </div>
 </div>
 
@@ -958,7 +1024,8 @@ const tabs = [...document.querySelectorAll(".tab")];
 const indicator = document.getElementById("indicator");
 const nav = document.getElementById("tabs");
 const header = document.getElementById("siteHeader");
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const reducedMotion =
+  window.matchMedia("(prefers-reduced-motion: reduce)");
 
 let active = 0;
 let dragging = false;
@@ -970,9 +1037,9 @@ let navScrollLock = false;
 let navScrollTimer = null;
 let zoomTimer = null;
 
-function place(index, instant = false) {
+function place(index,instant=false){
   const button = tabs[index];
-  if (!button) return;
+  if(!button) return;
 
   clearTimeout(zoomTimer);
 
@@ -981,17 +1048,18 @@ function place(index, instant = false) {
 
   indicator.style.width = width + "px";
 
-  if (instant || reducedMotion.matches) {
+  if(instant || reducedMotion.matches){
     indicator.style.transition = "none";
-    indicator.style.transform = `translate3d(${x}px,0,0)`;
+    indicator.style.transform =
+      `translate3d(${x}px,0,0)`;
+
     indicator.classList.remove("zooming");
 
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
+    requestAnimationFrame(()=>{
+      requestAnimationFrame(()=>{
         indicator.style.transition = "";
       });
     });
-
     return;
   }
 
@@ -1001,31 +1069,30 @@ function place(index, instant = false) {
   indicator.style.transform =
     `translate3d(${x}px,0,0) scale(1.08)`;
 
-  zoomTimer = setTimeout(() => {
+  zoomTimer = setTimeout(()=>{
     indicator.style.transform =
       `translate3d(${x}px,0,0) scale(1)`;
-
     indicator.classList.remove("zooming");
-  }, 300);
+  },300);
 }
 
-function activate(index, shouldScroll = false) {
-  active = Math.max(0,Math.min(tabs.length - 1,index));
+function activate(index,shouldScroll=false){
+  active = Math.max(0,Math.min(tabs.length-1,index));
 
-  tabs.forEach((button,i) => {
+  tabs.forEach((button,i)=>{
     const isActive = i === active;
     button.classList.toggle("active",isActive);
 
-    if (isActive) {
+    if(isActive){
       button.setAttribute("aria-current","location");
-    } else {
+    }else{
       button.removeAttribute("aria-current");
     }
   });
 
   place(active);
 
-  if (shouldScroll) {
+  if(shouldScroll){
     navScrollLock = true;
     clearTimeout(navScrollTimer);
 
@@ -1033,31 +1100,31 @@ function activate(index, shouldScroll = false) {
       tabs[active].dataset.target
     );
 
-    if (target) {
+    if(target){
       target.scrollIntoView({
-        behavior: reducedMotion.matches ? "auto" : "smooth",
-        block: "start"
+        behavior:reducedMotion.matches ? "auto" : "smooth",
+        block:"start"
       });
     }
 
-    navScrollTimer = setTimeout(() => {
+    navScrollTimer = setTimeout(()=>{
       navScrollLock = false;
       syncScroll();
-    }, reducedMotion.matches ? 50 : 850);
+    },reducedMotion.matches ? 50 : 850);
   }
 }
 
-tabs.forEach((button,index) => {
-  button.addEventListener("click",() => {
-    if (suppressClick) return;
+tabs.forEach((button,index)=>{
+  button.addEventListener("click",()=>{
+    if(suppressClick) return;
     activate(index,true);
   });
 });
 
-/* DRAG + STRETCH EFFECT */
+/* DRAG + STRETCH */
 
-nav.addEventListener("pointerdown",event => {
-  if (event.pointerType === "mouse" && event.button !== 0) return;
+nav.addEventListener("pointerdown",event=>{
+  if(event.pointerType==="mouse" && event.button!==0) return;
 
   dragging = true;
   startX = event.clientX;
@@ -1066,31 +1133,27 @@ nav.addEventListener("pointerdown",event => {
   suppressClick = false;
 });
 
-nav.addEventListener("pointermove",event => {
-  if (!dragging) return;
+nav.addEventListener("pointermove",event=>{
+  if(!dragging) return;
 
-  dragDelta = event.clientX - startX;
+  dragDelta = event.clientX-startX;
+  if(Math.abs(dragDelta)<7) return;
 
-  if (Math.abs(dragDelta) < 7) return;
-
-  if (Math.abs(dragDelta) > 12) {
-    suppressClick = true;
-  }
+  if(Math.abs(dragDelta)>12) suppressClick = true;
 
   clearTimeout(zoomTimer);
 
   const first = tabs[0].offsetLeft;
-  const last = tabs[tabs.length - 1].offsetLeft;
+  const last = tabs[tabs.length-1].offsetLeft;
   const start = tabs[startIndex].offsetLeft;
 
   const position = Math.max(
-    first,
-    Math.min(last,start + dragDelta)
+    first,Math.min(last,start+dragDelta)
   );
 
   const stretch = reducedMotion.matches
     ? 1
-    : 1 + Math.min(Math.abs(dragDelta) / 700,.09);
+    : 1+Math.min(Math.abs(dragDelta)/700,.09);
 
   indicator.style.transition = "none";
   indicator.classList.add("zooming");
@@ -1099,141 +1162,115 @@ nav.addEventListener("pointermove",event => {
     `translate3d(${position}px,0,0) scale(${stretch},1.04)`;
 });
 
-function endDrag() {
-  if (!dragging) return;
+function endDrag(){
+  if(!dragging) return;
 
   dragging = false;
   indicator.style.transition = "";
 
-  if (Math.abs(dragDelta) > 25) {
-    const x = tabs[startIndex].offsetLeft + dragDelta;
-
+  if(Math.abs(dragDelta)>25){
+    const x = tabs[startIndex].offsetLeft+dragDelta;
     let nearest = 0;
     let distance = Infinity;
 
-    tabs.forEach((button,index) => {
-      const d = Math.abs(button.offsetLeft - x);
-
-      if (d < distance) {
-        distance = d;
-        nearest = index;
+    tabs.forEach((button,index)=>{
+      const d = Math.abs(button.offsetLeft-x);
+      if(d<distance){
+        distance=d;
+        nearest=index;
       }
     });
 
     activate(nearest,true);
-  } else {
+  }else{
     place(active);
   }
 
-  setTimeout(() => {
-    suppressClick = false;
-  },50);
+  setTimeout(()=>{suppressClick=false},50);
 }
 
 nav.addEventListener("pointerup",endDrag);
 nav.addEventListener("pointercancel",endDrag);
-
-window.addEventListener("resize",() => {
-  place(active,true);
-});
+window.addEventListener("resize",()=>place(active,true));
 
 /* SCROLL TRACKING */
 
 let ticking = false;
 
-function syncScroll() {
-  if (dragging || navScrollLock) return;
+function syncScroll(){
+  if(dragging || navScrollLock) return;
 
   const threshold =
-    header.offsetHeight + Math.min(100,innerHeight * .18);
+    header.offsetHeight+Math.min(100,innerHeight*.18);
 
   let index = 0;
 
-  tabs.forEach((button,i) => {
+  tabs.forEach((button,i)=>{
     const section = document.getElementById(
       button.dataset.target
     );
 
-    if (
-      section &&
-      section.getBoundingClientRect().top <= threshold
-    ) {
-      index = i;
+    if(section &&
+       section.getBoundingClientRect().top<=threshold){
+      index=i;
     }
   });
 
-  if (
-    window.scrollY + window.innerHeight >=
-    document.documentElement.scrollHeight - 8
-  ) {
-    index = tabs.length - 1;
+  if(window.scrollY+window.innerHeight >=
+     document.documentElement.scrollHeight-8){
+    index=tabs.length-1;
   }
 
-  if (index !== active) {
-    activate(index,false);
-  }
+  if(index!==active) activate(index,false);
 }
 
-window.addEventListener("scroll",() => {
-  if (!ticking) {
-    ticking = true;
-
-    requestAnimationFrame(() => {
+window.addEventListener("scroll",()=>{
+  if(!ticking){
+    ticking=true;
+    requestAnimationFrame(()=>{
       syncScroll();
-      ticking = false;
+      ticking=false;
     });
   }
 },{passive:true});
 
 /* PRICE CALCULATOR */
 
-const rates = {
-  RN:1500,
-  PN:1000,
-  NA:800
-};
+const rates={RN:1500,PN:1000,NA:800};
 
-function calculate() {
-  const role = document.getElementById("role").value;
-  const shifts = Number(document.getElementById("shifts").value);
-  const people = Number(document.getElementById("people").value);
+function calculate(){
+  const role=document.getElementById("role").value;
+  const shifts=Number(document.getElementById("shifts").value);
+  const people=Number(document.getElementById("people").value);
 
-  const valid =
-    Number.isInteger(shifts) &&
-    shifts >= 1 &&
-    shifts <= 1000 &&
-    Number.isInteger(people) &&
-    people >= 1 &&
-    people <= 100;
+  const valid=
+    Number.isInteger(shifts)&&shifts>=1&&shifts<=1000&&
+    Number.isInteger(people)&&people>=1&&people<=100;
 
-  const estimate = document.getElementById("estimate");
-  const formula = document.getElementById("formula");
+  const estimate=document.getElementById("estimate");
+  const formula=document.getElementById("formula");
 
-  if (!valid) {
-    estimate.textContent = "กรุณากรอกจำนวนที่ถูกต้อง";
-    formula.textContent = "";
+  if(!valid){
+    estimate.textContent="กรุณากรอกจำนวนที่ถูกต้อง";
+    formula.textContent="";
     return;
   }
 
-  const total = rates[role] * shifts * people;
-
-  estimate.textContent =
-    total.toLocaleString("th-TH") + " บาท";
-
-  formula.textContent =
+  const total=rates[role]*shifts*people;
+  estimate.textContent=total.toLocaleString("th-TH")+" บาท";
+  formula.textContent=
     `${rates[role].toLocaleString("th-TH")} บาท × ${shifts} เวร × ${people} คน`;
 }
 
-["role","shifts","people"].forEach(id => {
-  document.getElementById(id)
-    .addEventListener("input",calculate);
+["role","shifts","people"].forEach(id=>{
+  document.getElementById(id).addEventListener("input",calculate);
 });
 
 calculate();
 
 /* DEMO JOB DATA */
 
-const jobs = [
+const jobs=[
   {
     type:"RN",
     title:"พยาบาลวิชาชีพ",
@@ -1260,33 +1297,27 @@ const jobs = [
   }
 ];
 
-let selected = "ทั้งหมด";
+let selected="ทั้งหมด";
+const search=document.getElementById("search");
+const province=document.getElementById("province");
 
-const search = document.getElementById("search");
-const province = document.getElementById("province");
-
-function setType(type) {
-  selected = type;
-
-  document.querySelectorAll(".filter").forEach(button => {
-    const isActive = button.dataset.type === type;
-
+function setType(type){
+  selected=type;
+  document.querySelectorAll(".filter").forEach(button=>{
+    const isActive=button.dataset.type===type;
     button.classList.toggle("active",isActive);
     button.setAttribute("aria-pressed",String(isActive));
   });
-
   render();
 }
 
-document.querySelectorAll(".filter").forEach(button => {
-  button.addEventListener("click",() => {
-    setType(button.dataset.type);
-  });
+document.querySelectorAll(".filter").forEach(button=>{
+  button.addEventListener("click",()=>setType(button.dataset.type));
 });
 
-document.querySelectorAll("[data-quick]").forEach(button => {
-  button.addEventListener("click",() => {
-    search.value = "";
+document.querySelectorAll("[data-quick]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    search.value="";
     setType(button.dataset.quick);
     activate(2,true);
   });
@@ -1295,26 +1326,23 @@ document.querySelectorAll("[data-quick]").forEach(button => {
 search.addEventListener("input",render);
 province.addEventListener("change",render);
 
-document.getElementById("searchBtn")
-  .addEventListener("click",() => activate(2,true));
+document.getElementById("searchBtn").addEventListener(
+  "click",()=>activate(2,true)
+);
 
-search.addEventListener("keydown",event => {
-  if (event.key === "Enter") {
-    activate(2,true);
-  }
+search.addEventListener("keydown",event=>{
+  if(event.key==="Enter") activate(2,true);
 });
 
 /* MODAL */
 
-let priorFocus = null;
+let priorFocus=null;
 
-function showModal(job) {
-  priorFocus = document.activeElement;
-
-  document.getElementById("modalTitle").textContent =
-    job.title + " (" + job.type + ")";
-
-  document.getElementById("modalText").textContent =
+function showModal(job){
+  priorFocus=document.activeElement;
+  document.getElementById("modalTitle").textContent=
+    job.title+" ("+job.type+")";
+  document.getElementById("modalText").textContent=
     `${job.company} · ${job.province} · ${job.salary} — ข้อมูลตัวอย่าง ยังไม่เปิดรับสมัครจริง`;
 
   document.getElementById("modal").classList.add("open");
@@ -1322,35 +1350,23 @@ function showModal(job) {
   document.getElementById("closeModal").focus();
 }
 
-function hideModal() {
-  const modal = document.getElementById("modal");
-  if (!modal.classList.contains("open")) return;
-
+function hideModal(){
+  const modal=document.getElementById("modal");
+  if(!modal.classList.contains("open")) return;
   modal.classList.remove("open");
   document.body.classList.remove("modal-open");
-
-  if (priorFocus && priorFocus.isConnected) {
-    priorFocus.focus();
-  }
+  if(priorFocus && priorFocus.isConnected) priorFocus.focus();
 }
 
-document.getElementById("closeModal")
-  .addEventListener("click",hideModal);
+document.getElementById("closeModal").addEventListener("click",hideModal);
+document.getElementById("modal").addEventListener("click",event=>{
+  if(event.target.id==="modal") hideModal();
+});
 
-document.getElementById("modal")
-  .addEventListener("click",event => {
-    if (event.target.id === "modal") hideModal();
-  });
-
-document.addEventListener("keydown",event => {
-  const modalOpen =
-    document.getElementById("modal").classList.contains("open");
-
-  if (!modalOpen) return;
-
-  if (event.key === "Escape") hideModal();
-
-  if (event.key === "Tab") {
+document.addEventListener("keydown",event=>{
+  if(!document.getElementById("modal").classList.contains("open")) return;
+  if(event.key==="Escape") hideModal();
+  if(event.key==="Tab"){
     event.preventDefault();
     document.getElementById("closeModal").focus();
   }
@@ -1358,67 +1374,55 @@ document.addEventListener("keydown",event => {
 
 /* RENDER JOBS */
 
-function render() {
-  const query = search.value.toLocaleLowerCase("th").trim();
-  const provinceValue = province.value;
+function render(){
+  const query=search.value.toLocaleLowerCase("th").trim();
+  const provinceValue=province.value;
 
-  const matches = jobs.filter(job => {
-    const matchesType =
-      selected === "ทั้งหมด" || job.type === selected;
-
-    const matchesProvince =
-      !provinceValue || job.province === provinceValue;
-
-    const searchable = [
-      job.type,
-      job.title,
-      job.company,
-      job.province,
-      job.shift
+  const matches=jobs.filter(job=>{
+    const matchesType=selected==="ทั้งหมด"||job.type===selected;
+    const matchesProvince=!provinceValue||job.province===provinceValue;
+    const searchable=[
+      job.type,job.title,job.company,job.province,job.shift
     ].join(" ").toLocaleLowerCase("th");
 
-    return matchesType &&
-      matchesProvince &&
-      searchable.includes(query);
+    return matchesType&&matchesProvince&&searchable.includes(query);
   });
 
-  document.getElementById("count").textContent =
+  document.getElementById("count").textContent=
     `พบ ${matches.length} ตำแหน่งงาน`;
 
-  const box = document.getElementById("jobs");
+  const box=document.getElementById("jobs");
   box.replaceChildren();
 
-  if (!matches.length) {
-    const empty = document.createElement("div");
-    empty.className = "empty glass";
-    empty.textContent =
-      "ไม่พบงานที่ตรงกับการค้นหา ลองเปลี่ยนคำค้นหาหรือตัวกรอง";
+  if(!matches.length){
+    const empty=document.createElement("div");
+    empty.className="empty glass";
+    empty.textContent="ไม่พบงานที่ตรงกับการค้นหา ลองเปลี่ยนคำค้นหาหรือตัวกรอง";
     box.append(empty);
     return;
   }
 
-  matches.forEach(job => {
-    const card = document.createElement("article");
-    card.className = "job glass";
+  matches.forEach(job=>{
+    const card=document.createElement("article");
+    card.className="job glass";
 
-    const title = document.createElement("h3");
-    title.textContent = `${job.title} (${job.type})`;
+    const title=document.createElement("h3");
+    title.textContent=`${job.title} (${job.type})`;
 
-    const company = document.createElement("p");
-    company.textContent = job.company;
+    const company=document.createElement("p");
+    company.textContent=job.company;
 
-    const location = document.createElement("p");
-    location.textContent =
-      `${job.province} · ${job.shift}`;
+    const location=document.createElement("p");
+    location.textContent=`${job.province} · ${job.shift}`;
 
-    const salary = document.createElement("p");
-    salary.className = "salary";
-    salary.textContent = job.salary;
+    const salary=document.createElement("p");
+    salary.className="salary";
+    salary.textContent=job.salary;
 
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = "ดูรายละเอียด →";
-    button.addEventListener("click",() => showModal(job));
+    const button=document.createElement("button");
+    button.type="button";
+    button.textContent="ดูรายละเอียด →";
+    button.addEventListener("click",()=>showModal(job));
 
     card.append(title,company,location,salary,button);
     box.append(card);
@@ -1428,8 +1432,7 @@ function render() {
 /* INITIALIZE */
 
 render();
-
-requestAnimationFrame(() => {
+requestAnimationFrame(()=>{
   place(0,true);
   syncScroll();
 });
