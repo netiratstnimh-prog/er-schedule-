@@ -1,0 +1,945 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#edf7f8">
+<meta name="description" content="MadCrewTH.Group Digital Member ID">
+<title>Digital Member ID | MadCrewTH.Group</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --navy:#102b40;
+  --teal:#087e83;
+  --teal-dark:#06676b;
+  --muted:#64788a;
+  --bg:#f4f8fa;
+  --glass:rgba(255,255,255,.35);
+  --border:rgba(255,255,255,.8);
+  --shadow:0 10px 35px rgba(18,66,85,.08);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:"Noto Sans Thai",sans-serif;
+  color:var(--navy);
+  background:
+    radial-gradient(ellipse at 5% 10%,#c9eeeb,transparent 40%),
+    radial-gradient(ellipse at 95% 40%,#d8e6fa,transparent 45%),
+    var(--bg);
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible{
+  outline:2px solid var(--teal);
+  outline-offset:3px;
+}
+.container{
+  width:min(1050px,calc(100% - 30px));
+  margin:auto;
+}
+.glass{
+  background:var(--glass);
+  border:1px solid var(--border);
+  box-shadow:var(--shadow),inset 0 1px 1px white;
+  -webkit-backdrop-filter:blur(24px) saturate(160%);
+  backdrop-filter:blur(24px) saturate(160%);
+}
+
+/* HEADER */
+
+header{
+  position:sticky;
+  top:0;
+  z-index:20;
+  padding:12px 0;
+  background:rgba(235,248,249,.7);
+  border-bottom:1px solid rgba(255,255,255,.7);
+  -webkit-backdrop-filter:blur(20px);
+  backdrop-filter:blur(20px);
+}
+.header-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-family:"Plus Jakarta Sans",sans-serif;
+  font-weight:800;
+  font-size:clamp(14px,3.8vw,20px);
+}
+.brand-mark{
+  display:grid;
+  place-items:center;
+  width:36px;
+  height:36px;
+  flex-shrink:0;
+  border-radius:11px;
+  background:linear-gradient(145deg,#0b9492,#09647b);
+  color:white;
+  font-size:26px;
+}
+.brand span.accent{color:var(--teal)}
+.back{
+  padding:9px 13px;
+  border:1px solid white;
+  border-radius:11px;
+  background:rgba(255,255,255,.6);
+  font-size:12px;
+  font-weight:700;
+}
+
+/* HERO */
+
+.hero{
+  padding:49px 0 29px;
+  text-align:center;
+}
+.eyebrow{
+  color:var(--teal);
+  font-family:"Plus Jakarta Sans",sans-serif;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1.5px;
+}
+.hero h1{
+  margin:13px 0;
+  font-size:clamp(28px,6vw,45px);
+  line-height:1.4;
+  font-weight:800;
+}
+.gradient-text{
+  background:linear-gradient(110deg,#102b40,#087e83,#3ac6bd);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.hero p{
+  max-width:650px;
+  margin:0 auto;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.95;
+}
+
+/* STATUS */
+
+.notice{
+  display:flex;
+  align-items:flex-start;
+  gap:11px;
+  padding:15px;
+  margin:20px 0 25px;
+  border:1px solid #b6dedc;
+  border-radius:14px;
+  background:rgba(225,249,246,.7);
+  color:#166b6e;
+  font-size:12px;
+  line-height:1.8;
+}
+.notice-icon{
+  flex-shrink:0;
+  font-size:19px;
+}
+
+/* LAYOUT */
+
+.layout{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:20px;
+  align-items:start;
+}
+.panel{
+  min-width:0;
+  padding:24px;
+  border-radius:22px;
+}
+.panel h2{
+  margin:0 0 8px;
+  font-size:19px;
+}
+.sub{
+  margin:0 0 22px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.85;
+}
+.field{
+  display:grid;
+  gap:9px;
+  margin-bottom:17px;
+}
+.field label{
+  font-size:12px;
+  font-weight:700;
+}
+.field input,.field select{
+  width:100%;
+  min-height:48px;
+  padding:12px 14px;
+  border:1px solid #c7dce2;
+  border-radius:12px;
+  background:rgba(255,255,255,.75);
+  color:var(--navy);
+  font-size:14px;
+}
+.field input::placeholder{color:#91a5af}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  min-height:47px;
+  padding:12px 17px;
+  border:0;
+  border-radius:12px;
+  background:var(--teal);
+  color:white;
+  font-size:13px;
+  font-weight:700;
+  transition:transform .2s,background .2s;
+}
+.btn:hover{background:var(--teal-dark)}
+.btn:active{transform:scale(.98)}
+.btn:disabled{
+  opacity:.55;
+  cursor:not-allowed;
+}
+.btn.secondary{
+  background:rgba(255,255,255,.7);
+  border:1px solid #c8dce2;
+  color:var(--navy);
+}
+.btn.secondary:hover{background:white}
+.fine{
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.85;
+}
+.message{
+  margin-top:14px;
+  padding:13px;
+  border-radius:12px;
+  background:#e3f4f1;
+  color:#176c6d;
+  font-size:12px;
+  line-height:1.8;
+}
+.message.warning{
+  background:#fff3db;
+  color:#855c19;
+}
+
+/* VERIFICATION */
+
+.verify-box{
+  margin-top:20px;
+  padding:16px;
+  border:1px solid rgba(255,255,255,.8);
+  border-radius:15px;
+  background:rgba(255,255,255,.4);
+}
+.verify-title{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:12px;
+  font-size:13px;
+  font-weight:800;
+}
+.badge{
+  display:inline-flex;
+  align-items:center;
+  padding:5px 9px;
+  border-radius:999px;
+  background:#e9edf1;
+  color:#617483;
+  font-size:10px;
+  font-weight:700;
+  white-space:nowrap;
+}
+.verify-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:11px 0;
+  border-top:1px solid rgba(138,169,182,.18);
+  font-size:12px;
+}
+.verify-row span:last-child{
+  color:var(--muted);
+  font-size:11px;
+  text-align:right;
+}
+
+/* DIGITAL CARD */
+
+.card-shell{
+  position:relative;
+  overflow:hidden;
+  padding:24px;
+  border-radius:22px;
+  background:linear-gradient(135deg,#102b40,#164a5d 65%,#087e83);
+  color:white;
+  box-shadow:0 15px 30px rgba(16,43,64,.2);
+}
+.card-shell::before{
+  content:"";
+  position:absolute;
+  width:260px;
+  height:260px;
+  top:-150px;
+  right:-110px;
+  border-radius:50%;
+  background:rgba(87,226,213,.15);
+}
+.card-shell::after{
+  content:"";
+  position:absolute;
+  width:200px;
+  height:200px;
+  bottom:-140px;
+  left:-80px;
+  border-radius:50%;
+  background:rgba(255,255,255,.06);
+}
+.card-content{
+  position:relative;
+  z-index:1;
+}
+.card-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.card-logo{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-family:"Plus Jakarta Sans",sans-serif;
+  font-weight:800;
+  font-size:18px;
+}
+.card-logo-mark{
+  display:grid;
+  place-items:center;
+  width:33px;
+  height:33px;
+  border-radius:10px;
+  background:#0b9898;
+  font-size:24px;
+}
+.card-small{
+  color:#b6d6dc;
+  font-size:9px;
+  letter-spacing:1px;
+}
+.card-demo{
+  padding:6px 9px;
+  border:1px solid rgba(255,255,255,.35);
+  border-radius:999px;
+  background:rgba(255,255,255,.12);
+  color:#d4e5e9;
+  font-size:10px;
+  font-weight:700;
+}
+.card-divider{
+  height:1px;
+  margin:22px 0;
+  background:rgba(255,255,255,.2);
+}
+.card-profile{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+.avatar{
+  display:grid;
+  place-items:center;
+  width:80px;
+  height:92px;
+  flex-shrink:0;
+  border:1px solid rgba(255,255,255,.35);
+  border-radius:12px;
+  background:rgba(255,255,255,.13);
+}
+.avatar svg{
+  width:48px;
+  height:48px;
+  stroke:#a9cbd1;
+  stroke-width:1.3;
+  fill:none;
+}
+.member-info{
+  min-width:0;
+}
+.member-info small{
+  display:block;
+  margin-bottom:4px;
+  color:#a8cbd1;
+  font-size:9px;
+}
+.member-name{
+  margin-bottom:4px;
+  font-size:clamp(14px,3.8vw,18px);
+  font-weight:800;
+  overflow-wrap:anywhere;
+}
+.member-role{
+  color:#c7e1e5;
+  font-size:11px;
+}
+.member-number{
+  margin-top:9px;
+  font-family:"Plus Jakarta Sans",sans-serif;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.5px;
+}
+.card-bottom{
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:10px;
+}
+.card-bottom small{
+  display:block;
+  color:#a9cbd1;
+  font-size:9px;
+}
+.card-bottom strong{
+  display:block;
+  margin-top:5px;
+  color:#fff;
+  font-size:12px;
+}
+.qr-placeholder{
+  display:grid;
+  place-items:center;
+  width:65px;
+  height:65px;
+  border-radius:8px;
+  background:#e9f0f2;
+  color:#486575;
+  text-align:center;
+  font-size:9px;
+  font-weight:800;
+  line-height:1.5;
+}
+.watermark{
+  position:absolute;
+  z-index:2;
+  top:53%;
+  left:50%;
+  transform:translate(-50%,-50%) rotate(-20deg);
+  padding:8px 15px;
+  border:2px solid rgba(255,255,255,.35);
+  border-radius:8px;
+  color:rgba(255,255,255,.45);
+  font-family:"Plus Jakarta Sans",sans-serif;
+  font-size:clamp(23px,7vw,39px);
+  font-weight:800;
+  letter-spacing:3px;
+  pointer-events:none;
+}
+.card-caption{
+  margin:14px 0 0;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.8;
+  text-align:center;
+}
+
+/* STEPS */
+
+.steps-section{padding:42px 0}
+.section-heading{
+  margin:0 0 9px;
+  font-size:clamp(21px,4vw,27px);
+}
+.steps{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:13px;
+  margin-top:22px;
+}
+.step{
+  padding:20px;
+  border-radius:17px;
+}
+.step-number{
+  display:grid;
+  place-items:center;
+  width:36px;
+  height:36px;
+  margin-bottom:13px;
+  border-radius:11px;
+  background:#d7f1ed;
+  color:var(--teal);
+  font-family:"Plus Jakarta Sans",sans-serif;
+  font-weight:800;
+}
+.step strong{
+  display:block;
+  margin-bottom:7px;
+  font-size:13px;
+}
+.step p{
+  margin:0;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.85;
+}
+
+/* FUTURE THAID */
+
+.future{
+  margin:5px 0 45px;
+  padding:23px;
+  border-radius:20px;
+}
+.future-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.future h2{
+  margin:0;
+  font-size:18px;
+}
+.future p{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.9;
+}
+.future button{margin-top:7px}
+
+/* FOOTER */
+
+footer{
+  padding:30px 15px;
+  background:#102b40;
+  color:#b9cdd6;
+  text-align:center;
+}
+footer strong{
+  display:block;
+  margin-bottom:7px;
+  color:white;
+  font-family:"Plus Jakarta Sans",sans-serif;
+  font-size:19px;
+}
+footer p{
+  margin:4px 0;
+  font-size:11px;
+  line-height:1.8;
+}
+
+/* MOBILE */
+
+@media(max-width:760px){
+  .layout{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{padding:35px 0 24px}
+}
+@media(max-width:430px){
+  .panel{padding:18px}
+  .card-shell{padding:18px}
+  .card-profile{gap:11px}
+  .avatar{width:68px;height:83px}
+  .card-logo{font-size:16px}
+  .steps{gap:9px}
+  .step{padding:14px}
+  .brand{font-size:13px}
+  .brand-mark{width:31px;height:31px}
+  .back{font-size:10px;padding:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn{transition:none}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .glass{background:rgba(255,255,255,.95)}
+  header{background:#edf7f8}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+  <div class="container header-row">
+    <a href="./index.html" class="brand">
+      <span class="brand-mark">+</span>
+      <span>MadCrew<span class="accent">TH.Group</span></span>
+    </a>
+    <a href="./index.html" class="back">← กลับหน้าแรก</a>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow">MEDCREW DIGITAL MEMBER ID</div>
+    <h1>
+      บัตรสมาชิกดิจิทัล<br>
+      <span class="gradient-text">MadCrewTH.Group</span>
+    </h1>
+    <p>
+      บริการขอออกบัตรสมาชิกสำหรับบุคลากรทางการแพทย์
+      RN / PN / NA / CG ที่ผ่านการตรวจสอบและได้รับ
+      การอนุมัติจากบริษัท
+    </p>
+  </div>
+</section>
+
+<div class="container">
+
+  <div class="notice">
+    <span class="notice-icon">ⓘ</span>
+    <div>
+      <strong>ระบบอยู่ระหว่างพัฒนา</strong>
+      <div>
+        หน้านี้เป็นตัวอย่างการออกแบบ
+        ยังไม่เชื่อมต่อฐานข้อมูลสมาชิก
+        ไม่สามารถยืนยันตัวตนหรือออกบัตรจริงได้
+      </div>
+    </div>
+  </div>
+
+  <!-- SEARCH + CARD -->
+
+  <div class="layout">
+
+    <!-- LEFT -->
+
+    <section class="panel glass">
+      <h2>ค้นหาข้อมูลสมาชิก</h2>
+      <p class="sub">
+        กรอกรหัสประจำตัวสมาชิกเพื่อค้นหาข้อมูล
+        และตรวจสอบสิทธิ์การขอออกบัตรดิจิทัล
+      </p>
+
+      <div class="field">
+        <label for="memberId">รหัสประจำตัวสมาชิก</label>
+        <input
+          type="text"
+          id="memberId"
+          placeholder="เช่น MC-00001234"
+          autocomplete="off"
+          maxlength="32">
+      </div>
+
+      <button class="btn" id="searchMember" type="button">
+        ค้นหาข้อมูลสมาชิก
+      </button>
+
+      <div id="searchMessage" class="message warning" hidden
+           role="status" aria-live="polite"></div>
+
+      <div class="verify-box">
+        <div class="verify-title">
+          <span>สถานะการยืนยันตัวตน</span>
+          <span class="badge">ยังไม่ตรวจสอบ</span>
+        </div>
+
+        <div class="verify-row">
+          <span>บัญชีสมาชิก</span>
+          <span>รอเชื่อม Supabase</span>
+        </div>
+
+        <div class="verify-row">
+          <span>ยืนยันตัวตน ThaID</span>
+          <span>ยังไม่เปิดให้บริการ</span>
+        </div>
+
+        <div class="verify-row">
+          <span>ตรวจสอบโดยบริษัท</span>
+          <span>ยังไม่ตรวจสอบ</span>
+        </div>
+
+        <div class="verify-row">
+          <span>สิทธิ์ขอออกบัตร</span>
+          <span>ยังไม่สามารถยืนยันได้</span>
+        </div>
+      </div>
+
+      <p class="fine">
+        เพื่อความปลอดภัย ระบบจริงจะต้องเข้าสู่ระบบ
+        และตรวจสอบสิทธิ์ก่อนแสดงข้อมูลส่วนบุคคล
+        การทราบรหัสสมาชิกเพียงอย่างเดียวไม่เพียงพอ
+      </p>
+    </section>
+
+    <!-- RIGHT -->
+
+    <section class="panel glass">
+      <h2>ตัวอย่างบัตรดิจิทัล</h2>
+      <p class="sub">
+        รูปแบบบัตรสำหรับสมาชิกที่ได้รับการอนุมัติ
+        ตัวอย่างด้านล่างไม่มีผลใช้ยืนยันตัวตน
+      </p>
+
+      <div class="card-shell" id="digitalCard">
+        <div class="card-content">
+
+          <div class="card-top">
+            <div>
+              <div class="card-logo">
+                <span class="card-logo-mark">+</span>
+                <span>MadCrew</span>
+              </div>
+              <div class="card-small">
+                DIGITAL MEMBER ID
+              </div>
+            </div>
+            <span class="card-demo">PREVIEW ONLY</span>
+          </div>
+
+          <div class="card-divider"></div>
+
+          <div class="card-profile">
+            <div class="avatar" aria-hidden="true">
+              <svg viewBox="0 0 64 64">
+                <circle cx="32" cy="22" r="12"/>
+                <path d="M9 57c1-14 10-21 23-21s22 7 23 21"/>
+              </svg>
+            </div>
+
+            <div class="member-info">
+              <small>MEMBER NAME</small>
+              <div class="member-name">
+                สมาชิก ตัวอย่าง
+              </div>
+              <div class="member-role" id="cardRole">
+                Registered Nurse (RN)
+              </div>
+              <div class="member-number">
+                MC-EXAMPLE
+              </div>
+            </div>
+          </div>
+
+          <div class="card-divider"></div>
+
+          <div class="card-bottom">
+            <div>
+              <small>CARD STATUS</small>
+              <strong>ตัวอย่างบัตร • ยังไม่ออกบัตร</strong>
+              <br>
+              <small>ISSUER</small>
+              <strong>MadCrewTH.Group</strong>
+            </div>
+            <div class="qr-placeholder">
+              QR<br>COMING<br>SOON
+            </div>
+          </div>
+
+        </div>
+        <div class="watermark">SAMPLE</div>
+      </div>
+
+      <p class="card-caption">
+        บัตรตัวอย่างเท่านั้น ไม่สามารถใช้รับรองตัวตน
+        หรือสิทธิ์ประกอบวิชาชีพได้
+      </p>
+
+      <div class="field" style="margin-top:20px">
+        <label for="previewRole">
+          เลือกประเภทบุคลากรเพื่อดูตัวอย่าง
+        </label>
+        <select id="previewRole">
+          <option value="RN">RN - พยาบาลวิชาชีพ</option>
+          <option value="PN">PN - ผู้ช่วยพยาบาล</option>
+          <option value="NA">NA - ผู้ช่วยเหลือคนไข้</option>
+          <option value="CG">CG - ผู้ดูแลผู้ป่วย</option>
+        </select>
+      </div>
+
+      <button class="btn" type="button" disabled>
+        ส่งคำขอออกบัตรดิจิทัล
+      </button>
+
+      <p class="fine" style="text-align:center">
+        เปิดใช้งานหลังเชื่อมระบบสมาชิก
+        การยืนยันตัวตน และระบบอนุมัติของบริษัท
+      </p>
+    </section>
+
+  </div>
+
+  <!-- PROCESS -->
+
+  <section class="steps-section">
+    <h2 class="section-heading">
+      ขั้นตอนการออกบัตรสมาชิก
+    </h2>
+    <p class="sub">
+      กระบวนการที่จะเปิดใช้งานเมื่อระบบหลังบ้านพร้อม
+    </p>
+
+    <div class="steps">
+      <article class="step glass">
+        <div class="step-number">01</div>
+        <strong>ค้นหาสมาชิก</strong>
+        <p>
+          เข้าสู่ระบบและกรอกรหัสสมาชิก
+          เพื่อค้นหาข้อมูลของตนเอง
+        </p>
+      </article>
+
+      <article class="step glass">
+        <div class="step-number">02</div>
+        <strong>ยืนยันตัวตน</strong>
+        <p>
+          ตรวจสอบตัวบุคคลและคุณสมบัติ
+          ผ่านกระบวนการที่บริษัทกำหนด
+        </p>
+      </article>
+
+      <article class="step glass">
+        <div class="step-number">03</div>
+        <strong>รอบริษัทอนุมัติ</strong>
+        <p>
+          ส่งคำขอออกบัตร
+          เพื่อให้เจ้าหน้าที่ตรวจสอบ
+        </p>
+      </article>
+
+      <article class="step glass">
+        <div class="step-number">04</div>
+        <strong>รับบัตรดิจิทัล</strong>
+        <p>
+          หลังอนุมัติจึงแสดงบัตรจริง
+          พร้อม QR Code ตรวจสอบสถานะ
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- THAID -->
+
+  <section class="future glass">
+    <div class="future-head">
+      <h2>ยืนยันตัวตนผ่าน ThaID</h2>
+      <span class="badge">เร็ว ๆ นี้</span>
+    </div>
+
+    <p>
+      MadCrewTH.Group มีแผนรองรับการยืนยันตัวตน
+      ผ่านระบบ ThaID ของกรมการปกครอง
+      โดยจะดำเนินการเชื่อมต่อเมื่อได้รับสิทธิ์
+      และผ่านข้อกำหนดของผู้ให้บริการ
+    </p>
+
+    <p>
+      การยืนยันตัวตนผ่าน ThaID
+      ไม่ใช่การรับรองใบอนุญาตประกอบวิชาชีพ
+      บริษัทจะตรวจสอบคุณสมบัติบุคลากรแยกต่างหาก
+    </p>
+
+    <button class="btn secondary" type="button" disabled>
+      ยืนยันตัวตนด้วย ThaID — ยังไม่เปิดบริการ
+    </button>
+  </section>
+
+</div>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+  <strong>+ MadCrewTH.Group</strong>
+  <p>Healthcare Careers Thailand</p>
+  <p>Digital Member ID System</p>
+  <p>© 2026 MadCrewTH.Group. All rights reserved.</p>
+</footer>
+
+<script>
+"use strict";
+
+/*
+  MEDCREW DIGITAL ID
+  FRONTEND DEMO ONLY
+
+  No Supabase connection.
+  No real member lookup.
+  No identity verification.
+  No card issuance.
+*/
+
+const memberInput = document.getElementById("memberId");
+const searchButton = document.getElementById("searchMember");
+const searchMessage = document.getElementById("searchMessage");
+const previewRole = document.getElementById("previewRole");
+const cardRole = document.getElementById("cardRole");
+
+const roleNames = {
+  RN: "Registered Nurse (RN)",
+  PN: "Practical Nursing Assistant (PN)",
+  NA: "Nursing Assistant (NA)",
+  CG: "Caregiver (CG)"
+};
+
+previewRole.addEventListener("change", () => {
+  const role = previewRole.value;
+  cardRole.textContent = roleNames[role] || roleNames.RN;
+});
+
+function showSearchMessage() {
+  const value = memberInput.value.trim();
+
+  searchMessage.hidden = false;
+
+  if (!value) {
+    searchMessage.textContent =
+      "กรุณากรอกรหัสสมาชิกก่อนค้นหา";
+    memberInput.focus();
+    return;
+  }
+
+  searchMessage.textContent =
+    "ขณะนี้ยังไม่เปิดระบบค้นหาข้อมูลสมาชิก " +
+    "และยังไม่มีการเชื่อมต่อฐานข้อมูล Supabase " +
+    "รหัสที่กรอกไม่ได้ถูกนำไปตรวจสอบหรือบันทึก";
+}
+
+searchButton.addEventListener("click", showSearchMessage);
+
+memberInput.addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    showSearchMessage();
+  }
+});
+</script>
+
+</body>
+</html>
