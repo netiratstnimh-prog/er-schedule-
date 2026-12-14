@@ -112,7 +112,8 @@ select:focus-visible{
   font-family:sans-serif;
   font-size:23px;
   font-weight:500;
-  box-shadow:0 4px 10px rgba(9,100,123,.22), inset 0 1px 2px rgba(255,255,255,.4);
+  box-shadow:0 4px 10px rgba(9,100,123,.22),
+    inset 0 1px 2px rgba(255,255,255,.4);
 }
 .brand-text{
   display:inline-block;
@@ -147,39 +148,65 @@ select:focus-visible{
   -webkit-text-fill-color:transparent;
   animation:brandShimmer 6s ease-in-out infinite;
 }
-.auth{
+
+/* MINIMAL LIVE DATE & ADMIN */
+
+.header-tools{
   display:flex;
-  gap:8px;
+  align-items:center;
+  gap:7px;
   flex-shrink:0;
 }
-.auth a,.button{
+.live-datetime{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:1px;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.35;
+  white-space:nowrap;
+}
+.live-datetime strong{
+  color:var(--teal);
+  font-size:12px;
+  font-weight:800;
+  font-variant-numeric:tabular-nums;
+}
+.admin-link{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  min-height:38px;
-  padding:8px 15px;
-  border:1px solid rgba(255,255,255,.9);
-  border-radius:11px;
-  background:rgba(255,255,255,.65);
-  color:var(--navy);
-  font-size:12px;
+  gap:5px;
+  min-height:32px;
+  padding:7px 9px;
+  border-radius:9px;
+  background:var(--teal);
+  color:white;
+  font-size:11px;
   font-weight:700;
-  text-align:center;
-  transition:transform .2s ease, background .2s ease, box-shadow .2s ease;
+  white-space:nowrap;
+  transition:background .2s ease,transform .2s ease;
 }
-.auth a:hover,.button:hover{
-  background:rgba(255,255,255,.9);
+.admin-link:hover{
+  background:var(--teal-dark);
   transform:translateY(-1px);
 }
-.auth a:last-child,.button.primary{
-  background:var(--teal);
-  border-color:var(--teal);
-  color:white;
-  box-shadow:0 4px 12px rgba(8,126,131,.2);
-}
-.auth a:last-child:hover,.button.primary:hover{
-  background:var(--teal-dark);
-  border-color:var(--teal-dark);
+.admin-link svg{
+  width:14px;
+  height:14px;
+  flex-shrink:0;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
 }
 
 /* LIQUID GLASS NAVIGATION */
@@ -343,7 +370,6 @@ select:focus-visible{
     #087e83 100%
   );
   background-size:250% 100%;
-  background-position:100% center;
   -webkit-background-clip:text;
   background-clip:text;
   -webkit-text-fill-color:transparent;
@@ -715,19 +741,12 @@ h2{
   stroke-linecap:round;
   stroke-linejoin:round;
 }
-
-/* CONTACT MOVED TO TOP */
-
 #contact{
   padding-top:24px;
   padding-bottom:8px;
 }
-#contact .contact-panel{
-  gap:20px;
-}
-#contact .contact-info h2{
-  color:var(--navy);
-}
+#contact .contact-panel{gap:20px}
+#contact .contact-info h2{color:var(--navy)}
 #contact .contact a:last-child{
   background:rgba(8,126,131,.1);
   border-color:rgba(8,126,131,.2);
@@ -736,19 +755,8 @@ h2{
 #contact .contact a:last-child:hover{
   background:rgba(8,126,131,.18);
 }
-@media(max-width:700px){
-  #contact{padding-top:18px;padding-bottom:4px}
-  #contact .contact-panel{gap:18px}
-  #contact .contact{width:100%}
-  #contact .contact a{
-    flex:1 1 145px;
-    text-align:center;
-    justify-content:center;
-    padding:11px 10px;
-  }
-}
 
-/* PROFESSIONAL GLASS FOOTER */
+/* FOOTER */
 
 .site-footer{
   margin-top:48px;
@@ -890,11 +898,6 @@ h2{
   .formgrid{grid-template-columns:1fr}
   .jobs{grid-template-columns:1fr}
   .panel{padding:20px}
-  .auth a{
-    min-height:35px;
-    padding:7px 10px;
-    font-size:11px;
-  }
   .tabs{padding:4px}
   .tab{
     flex-direction:column;
@@ -911,6 +914,15 @@ h2{
     font-size:12.5px;
   }
   section.content{padding:32px 0}
+  #contact{padding-top:18px;padding-bottom:4px}
+  #contact .contact-panel{gap:18px}
+  #contact .contact{width:100%}
+  #contact .contact a{
+    flex:1 1 145px;
+    text-align:center;
+    justify-content:center;
+    padding:11px 10px;
+  }
   .site-footer{padding:30px 0 24px}
   .social-links{gap:9px}
   .social-icon{
@@ -921,14 +933,44 @@ h2{
   .social-icon svg{width:19px;height:19px}
   .footer-brand strong{font-size:17px}
 }
-@media(max-width:360px){
-  .brand{font-size:13px}
-  .brand-mark{
-    width:29px;height:29px;font-size:20px;
+@media(max-width:540px){
+  .header-row{gap:5px}
+  .brand{
+    gap:5px;
+    font-size:clamp(11px,3vw,14px);
   }
-  .auth a{
-    padding:7px 8px;
+  .brand-mark{
+    width:29px;
+    height:29px;
+    font-size:20px;
+  }
+  .header-tools{gap:5px}
+  .live-datetime{font-size:9px}
+  .live-datetime strong{font-size:10px}
+  .admin-link{
+    min-height:30px;
+    padding:6px 7px;
     font-size:10px;
+    gap:3px;
+  }
+  .admin-link svg{
+    width:12px;
+    height:12px;
+  }
+}
+@media(max-width:360px){
+  .brand{font-size:10px}
+  .brand-mark{
+    width:26px;
+    height:26px;
+    font-size:19px;
+  }
+  .header-tools{gap:4px}
+  .live-datetime{font-size:8px}
+  .live-datetime strong{font-size:9px}
+  .admin-link{
+    padding:5px;
+    font-size:9px;
   }
   .tab{font-size:9.5px}
   .tab svg{width:14px;height:14px}
@@ -936,9 +978,13 @@ h2{
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .indicator,.tab,.social-icon,.job{transition:none}
+  .indicator,.tab,.social-icon,.job,.admin-link{
+    transition:none;
+  }
   .tab.active{scale:1}
-  .social-icon:hover,.job:hover{transform:none}
+  .social-icon:hover,.job:hover,.admin-link:hover{
+    transform:none;
+  }
   .hero-title-shimmer,
   .hero h1 em,
   .brand-text,
@@ -969,9 +1015,25 @@ h2{
           MadCrew<span class="accent">TH.Group</span>
         </span>
       </a>
-      <div class="auth">
-        <a href="./register.html">เข้าสู่ระบบ</a>
-        <a href="./register.html">สมัครสมาชิก</a>
+
+      <!-- REAL-TIME THAI DATE & ADMIN LOGIN -->
+      <div class="header-tools">
+        <div class="live-datetime"
+          aria-label="วันที่และเวลาประเทศไทย">
+          <span id="liveDate">--</span>
+          <strong id="liveTime">--:--</strong>
+        </div>
+
+        <a href="./register.html?next=admin"
+          class="admin-link"
+          aria-label="เข้าสู่ระบบเจ้าหน้าที่"
+          title="สำหรับเจ้าหน้าที่เท่านั้น">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2 20 5v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+          <span>Admin</span>
+        </a>
       </div>
     </div>
 
@@ -1199,7 +1261,6 @@ h2{
 
     <div class="social-links" aria-label="ช่องทางติดต่อ">
 
-      <!-- LINE -->
       <button type="button" class="social-icon"
         aria-label="LINE ยังไม่เปิดให้บริการ"
         title="LINE - เร็ว ๆ นี้" disabled>
@@ -1209,7 +1270,6 @@ h2{
         </svg>
       </button>
 
-      <!-- INSTAGRAM -->
       <button type="button" class="social-icon"
         aria-label="Instagram ยังไม่เปิดให้บริการ"
         title="Instagram - เร็ว ๆ นี้" disabled>
@@ -1220,7 +1280,6 @@ h2{
         </svg>
       </button>
 
-      <!-- FACEBOOK -->
       <button type="button" class="social-icon"
         aria-label="Facebook ยังไม่เปิดให้บริการ"
         title="Facebook - เร็ว ๆ นี้" disabled>
@@ -1229,7 +1288,6 @@ h2{
         </svg>
       </button>
 
-      <!-- WHATSAPP -->
       <button type="button" class="social-icon"
         aria-label="WhatsApp ยังไม่เปิดให้บริการ"
         title="WhatsApp - เร็ว ๆ นี้" disabled>
@@ -1239,7 +1297,6 @@ h2{
         </svg>
       </button>
 
-      <!-- PHONE -->
       <button type="button" class="social-icon"
         aria-label="โทรศัพท์ ยังไม่เปิดให้บริการ"
         title="โทรศัพท์ - เร็ว ๆ นี้" disabled>
@@ -1248,7 +1305,6 @@ h2{
         </svg>
       </button>
 
-      <!-- EMAIL -->
       <button type="button" class="social-icon"
         aria-label="อีเมล ยังไม่เปิดให้บริการ"
         title="อีเมล - เร็ว ๆ นี้" disabled>
@@ -1282,6 +1338,40 @@ h2{
 </div>
 
 <script>
+/* LIVE DATE AND TIME - THAILAND */
+(function(){
+  const dateEl=document.getElementById("liveDate");
+  const timeEl=document.getElementById("liveTime");
+
+  const dateFormatter=new Intl.DateTimeFormat("th-TH",{
+    timeZone:"Asia/Bangkok",
+    day:"numeric",
+    month:"short",
+    year:"2-digit"
+  });
+
+  const timeFormatter=new Intl.DateTimeFormat(
+    "th-TH-u-nu-latn",{
+      timeZone:"Asia/Bangkok",
+      hour:"2-digit",
+      minute:"2-digit",
+      hourCycle:"h23"
+    }
+  );
+
+  function updateClock(){
+    const now=new Date();
+    dateEl.textContent=dateFormatter.format(now);
+    timeEl.textContent=timeFormatter.format(now);
+  }
+
+  updateClock();
+  setInterval(updateClock,1000);
+
+  document.addEventListener("visibilitychange",()=>{
+    if(!document.hidden)updateClock();
+  });
+})();
 
 /* LIQUID GLASS NAVIGATION */
 
@@ -1450,7 +1540,7 @@ nav.addEventListener("pointerup",endDrag);
 nav.addEventListener("pointercancel",endDrag);
 window.addEventListener("resize",()=>place(active,true));
 
-/* SCROLL TRACKING - SUPPORT REORDERED CONTACT */
+/* SCROLL TRACKING */
 
 let ticking=false;
 
