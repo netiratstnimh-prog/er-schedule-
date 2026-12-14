@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -236,7 +237,6 @@ select:focus-visible{
 .indicator.zooming{
   box-shadow:
     0 8px 24px rgba(8,126,131,.23),
-    0 0 14px rgba(255,255,255,.7),
     inset 0 2px 3px white;
 }
 .tab{
@@ -283,7 +283,7 @@ select:focus-visible{
 
 /* HERO + SHIMMER */
 
-.hero{padding:64px 0 48px}
+.hero{padding:50px 0 48px}
 .eyebrow{
   display:inline-flex;
   align-items:center;
@@ -468,9 +468,7 @@ section.content{
   padding:40px 0;
   scroll-margin-top:145px;
 }
-.section-head{
-  margin-bottom:22px;
-}
+.section-head{margin-bottom:22px}
 h2{
   margin:0 0 6px;
   font-size:clamp(22px,4vw,28px);
@@ -662,9 +660,7 @@ h2{
   font-weight:700;
   transition:background .2s ease, transform .2s ease;
 }
-.job button:hover{
-  background:var(--teal);
-}
+.job button:hover{background:var(--teal)}
 .empty{
   grid-column:1/-1;
   padding:36px 24px;
@@ -684,9 +680,7 @@ h2{
   flex-wrap:wrap;
   gap:24px;
 }
-.contact-info{
-  max-width:520px;
-}
+.contact-info{max-width:520px}
 .contact{
   display:flex;
   flex-wrap:wrap;
@@ -720,6 +714,38 @@ h2{
   stroke-width:1.8;
   stroke-linecap:round;
   stroke-linejoin:round;
+}
+
+/* CONTACT MOVED TO TOP */
+
+#contact{
+  padding-top:24px;
+  padding-bottom:8px;
+}
+#contact .contact-panel{
+  gap:20px;
+}
+#contact .contact-info h2{
+  color:var(--navy);
+}
+#contact .contact a:last-child{
+  background:rgba(8,126,131,.1);
+  border-color:rgba(8,126,131,.2);
+  color:var(--teal-dark);
+}
+#contact .contact a:last-child:hover{
+  background:rgba(8,126,131,.18);
+}
+@media(max-width:700px){
+  #contact{padding-top:18px;padding-bottom:4px}
+  #contact .contact-panel{gap:18px}
+  #contact .contact{width:100%}
+  #contact .contact a{
+    flex:1 1 145px;
+    text-align:center;
+    justify-content:center;
+    padding:11px 10px;
+  }
 }
 
 /* PROFESSIONAL GLASS FOOTER */
@@ -799,9 +825,7 @@ h2{
   background:rgba(255,255,255,.18);
   box-shadow:0 6px 18px rgba(0,0,0,.16);
 }
-.social-icon:not(:disabled):active{
-  transform:scale(.94);
-}
+.social-icon:not(:disabled):active{transform:scale(.94)}
 .social-icon:disabled{
   opacity:.6;
   cursor:not-allowed;
@@ -923,9 +947,7 @@ h2{
     background:none!important;
     -webkit-text-fill-color:currentColor;
   }
-  .hero h1 em,.brand-text .accent{
-    color:var(--teal);
-  }
+  .hero h1 em,.brand-text .accent{color:var(--teal)}
 }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .glass{background:rgba(255,255,255,.95)}
@@ -993,6 +1015,43 @@ h2{
 </header>
 
 <main>
+
+<!-- CONTACT MOVED TO TOP -->
+
+<section class="content" id="contact">
+  <div class="container">
+    <div class="panel glass contact-panel">
+      <div class="contact-info">
+        <h2>ติดต่อ Mad Crew</h2>
+        <p class="sub" style="margin-bottom:8px">
+          สำหรับโรงพยาบาล คลินิก และบุคลากรทางการแพทย์
+          ที่ต้องการสอบถามรายละเอียดเกี่ยวกับแพลตฟอร์ม
+        </p>
+        <p class="fine" style="margin:0">
+          ช่องทางอีเมล โทรศัพท์ และ LINE Official
+          จะเพิ่มเมื่อมีข้อมูลติดต่ออย่างเป็นทางการ
+        </p>
+      </div>
+
+      <div class="contact">
+        <a href="./register.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 21a8 8 0 0 1 16 0"/>
+          </svg>
+          สมัครสมาชิก / เข้าสู่ระบบ
+        </a>
+        <a href="./post-job.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="7" width="18" height="14" rx="2"/>
+            <path d="M9 7V4h6v3M3 13h18"/>
+          </svg>
+          องค์กร/นายจ้าง
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- HOME -->
 
@@ -1119,43 +1178,6 @@ h2{
       </div>
 
       <div class="jobs" id="jobs"></div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-
-<section class="content" id="contact">
-  <div class="container">
-    <div class="panel glass contact-panel">
-      <div class="contact-info">
-        <h2>ติดต่อ Mad Crew</h2>
-        <p class="sub" style="margin-bottom:8px">
-          สำหรับโรงพยาบาล คลินิก และบุคลากรทางการแพทย์
-          ที่ต้องการสอบถามรายละเอียดเกี่ยวกับแพลตฟอร์ม
-        </p>
-        <p class="fine" style="margin:0">
-          ช่องทางอีเมล โทรศัพท์ และ LINE Official
-          จะเพิ่มเมื่อมีข้อมูลติดต่ออย่างเป็นทางการ
-        </p>
-      </div>
-
-      <div class="contact">
-        <a href="./register.html">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="8" r="4"/>
-            <path d="M4 21a8 8 0 0 1 16 0"/>
-          </svg>
-          สมัครสมาชิก / เข้าสู่ระบบ
-        </a>
-        <a href="./post-job.html">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="7" width="18" height="14" rx="2"/>
-            <path d="M9 7V4h6v3M3 13h18"/>
-          </svg>
-          ลงประกาศงาน
-        </a>
-      </div>
     </div>
   </div>
 </section>
@@ -1428,7 +1450,7 @@ nav.addEventListener("pointerup",endDrag);
 nav.addEventListener("pointercancel",endDrag);
 window.addEventListener("resize",()=>place(active,true));
 
-/* SCROLL TRACKING */
+/* SCROLL TRACKING - SUPPORT REORDERED CONTACT */
 
 let ticking=false;
 
@@ -1437,20 +1459,31 @@ function syncScroll(){
 
   const threshold=
     header.offsetHeight+Math.min(100,innerHeight*.18);
-  let index=0;
 
-  tabs.forEach((button,i)=>{
+  const positions=tabs.map((button,index)=>{
     const section=document.getElementById(
       button.dataset.target
     );
-    if(section&&section.getBoundingClientRect().top<=threshold){
-      index=i;
-    }
-  });
+    return {
+      index,
+      top:section
+        ? section.getBoundingClientRect().top
+        : Infinity
+    };
+  }).filter(item=>Number.isFinite(item.top));
+
+  const passed=positions
+    .filter(item=>item.top<=threshold)
+    .sort((a,b)=>b.top-a.top);
+
+  let index=passed.length?passed[0].index:3;
 
   if(window.scrollY+window.innerHeight>=
      document.documentElement.scrollHeight-8){
-    index=tabs.length-1;
+    const last=[...positions].sort(
+      (a,b)=>b.top-a.top
+    )[0];
+    if(last)index=last.index;
   }
 
   if(index!==active)activate(index,false);
@@ -1685,6 +1718,7 @@ requestAnimationFrame(()=>{
 });
 
 </script>
+
 <!-- PREMIUM SMOOTH SCROLL EFFECTS -->
 <script src="./scroll-effects.js"></script>
 
