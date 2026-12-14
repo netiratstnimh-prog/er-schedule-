@@ -23,15 +23,12 @@
   --glass-border:rgba(255,255,255,.78);
   --shadow:0 8px 30px rgba(18,66,85,.07);
 }
-
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-
 html{
   scroll-behavior:smooth;
   scroll-padding-top:145px;
 }
-
 body{
   margin:0;
   min-width:0;
@@ -44,13 +41,10 @@ body{
     var(--bg);
   -webkit-font-smoothing:antialiased;
 }
-
 body.modal-open{overflow:hidden}
-
 button,input,select{font:inherit}
 button{cursor:pointer}
 a{color:inherit;text-decoration:none}
-
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
@@ -58,17 +52,14 @@ select:focus-visible{
   outline:2px solid var(--teal);
   outline-offset:3px;
 }
-
 .container{
   width:min(1080px,calc(100% - 28px));
   margin-inline:auto;
 }
-
 .glass{
   background:var(--glass);
   border:1px solid var(--glass-border);
-  box-shadow:
-    var(--shadow),
+  box-shadow:var(--shadow),
     inset 0 1px 1px rgba(255,255,255,.75);
   -webkit-backdrop-filter:blur(24px) saturate(165%);
   backdrop-filter:blur(24px) saturate(165%);
@@ -86,7 +77,6 @@ select:focus-visible{
   -webkit-backdrop-filter:blur(20px);
   backdrop-filter:blur(20px);
 }
-
 .header-row{
   display:flex;
   align-items:center;
@@ -94,7 +84,6 @@ select:focus-visible{
   gap:10px;
   margin-bottom:8px;
 }
-
 .brand{
   display:inline-flex;
   align-items:center;
@@ -107,7 +96,6 @@ select:focus-visible{
   letter-spacing:-.65px;
   white-space:nowrap;
 }
-
 .brand-mark{
   display:grid;
   place-items:center;
@@ -122,7 +110,6 @@ select:focus-visible{
   font-weight:500;
   box-shadow:inset 0 1px 2px rgba(255,255,255,.35);
 }
-
 .brand-text{
   display:inline-block;
   background:linear-gradient(
@@ -140,7 +127,6 @@ select:focus-visible{
   -webkit-text-fill-color:transparent;
   animation:brandShimmer 6s ease-in-out infinite;
 }
-
 .brand-text .accent{
   background:linear-gradient(
     105deg,
@@ -157,13 +143,11 @@ select:focus-visible{
   -webkit-text-fill-color:transparent;
   animation:brandShimmer 6s ease-in-out infinite;
 }
-
 .auth{
   display:flex;
   gap:6px;
   flex-shrink:0;
 }
-
 .auth a,.button{
   display:inline-flex;
   align-items:center;
@@ -178,14 +162,13 @@ select:focus-visible{
   font-weight:700;
   text-align:center;
 }
-
 .auth a:last-child,.button.primary{
   background:var(--teal);
   border-color:var(--teal);
   color:white;
 }
 
-/* LIQUID GLASS NAV */
+/* LIQUID GLASS NAVIGATION */
 
 .tabs{
   position:relative;
@@ -202,7 +185,6 @@ select:focus-visible{
   user-select:none;
   -webkit-user-select:none;
 }
-
 .indicator{
   position:absolute;
   z-index:-1;
@@ -226,7 +208,6 @@ select:focus-visible{
     width .3s ease,
     box-shadow .3s ease;
 }
-
 .indicator::before{
   content:"";
   position:absolute;
@@ -235,16 +216,16 @@ select:focus-visible{
   right:12%;
   height:40%;
   border-radius:50%;
-  background:linear-gradient(to bottom,rgba(255,255,255,.9),transparent);
+  background:linear-gradient(
+    to bottom,rgba(255,255,255,.9),transparent
+  );
 }
-
 .indicator.zooming{
   box-shadow:
     0 8px 24px rgba(8,126,131,.23),
     0 0 14px rgba(255,255,255,.7),
     inset 0 2px 3px white;
 }
-
 .tab{
   position:relative;
   z-index:1;
@@ -263,15 +244,14 @@ select:focus-visible{
   font-weight:600;
   white-space:nowrap;
   touch-action:pan-y;
-  transition:color .25s ease,scale .32s cubic-bezier(.2,.9,.2,1);
+  transition:color .25s ease,
+    scale .32s cubic-bezier(.2,.9,.2,1);
 }
-
 .tab.active{
   color:var(--teal-dark);
   font-weight:700;
   scale:1.07;
 }
-
 .tab svg{
   width:16px;
   height:16px;
@@ -283,18 +263,14 @@ select:focus-visible{
   stroke-linejoin:round;
   opacity:.78;
 }
-
 .tab.active svg{
   opacity:1;
   stroke-width:1.9;
 }
 
-/* HERO */
+/* HERO + SHIMMER */
 
-.hero{
-  padding:65px 0 52px;
-}
-
+.hero{padding:65px 0 52px}
 .eyebrow{
   display:inline-flex;
   align-items:center;
@@ -304,7 +280,6 @@ select:focus-visible{
   font-weight:800;
   letter-spacing:1px;
 }
-
 .eyebrow::before{
   content:"";
   width:7px;
@@ -312,7 +287,6 @@ select:focus-visible{
   border-radius:50%;
   background:#0a9b97;
 }
-
 .hero h1{
   margin:17px 0 13px;
   font-size:clamp(30px,5.7vw,52px);
@@ -320,7 +294,6 @@ select:focus-visible{
   font-weight:800;
   letter-spacing:-.6px;
 }
-
 .hero-title-shimmer{
   background:linear-gradient(
     105deg,
@@ -339,7 +312,6 @@ select:focus-visible{
   -webkit-text-fill-color:transparent;
   animation:heroShimmer 5.5s ease-in-out infinite;
 }
-
 .hero h1 em{
   font-style:normal;
   overflow-wrap:anywhere;
@@ -358,17 +330,14 @@ select:focus-visible{
   -webkit-text-fill-color:transparent;
   animation:heroShimmer 5.5s ease-in-out infinite;
 }
-
 @keyframes heroShimmer{
   0%,15%{background-position:100% center}
   55%,100%{background-position:0% center}
 }
-
 @keyframes brandShimmer{
   0%,20%{background-position:100% center}
   55%,100%{background-position:0% center}
 }
-
 .intro{
   max-width:660px;
   margin:0;
@@ -376,6 +345,8 @@ select:focus-visible{
   font-size:14px;
   line-height:1.9;
 }
+
+/* SEARCH */
 
 .search{
   display:flex;
@@ -386,14 +357,12 @@ select:focus-visible{
   padding:7px;
   border-radius:16px;
 }
-
 .search-icon{
   display:grid;
   place-items:center;
   padding-left:11px;
   color:#7e95a1;
 }
-
 .search-icon svg{
   width:19px;
   height:19px;
@@ -402,7 +371,6 @@ select:focus-visible{
   stroke-width:1.8;
   stroke-linecap:round;
 }
-
 .search input{
   flex:1;
   width:100%;
@@ -414,12 +382,10 @@ select:focus-visible{
   color:var(--navy);
   font-size:16px;
 }
-
 .search input::placeholder{
   color:#8499a5;
   font-size:13px;
 }
-
 .search button{
   min-height:43px;
   padding:10px 20px;
@@ -430,14 +396,12 @@ select:focus-visible{
   font-size:13px;
   font-weight:700;
 }
-
 .chips{
   display:flex;
   flex-wrap:wrap;
   gap:8px;
   margin-top:15px;
 }
-
 .chips button,.filter{
   min-height:37px;
   padding:8px 15px;
@@ -448,7 +412,6 @@ select:focus-visible{
   font-size:12px;
   font-weight:600;
 }
-
 .filter.active{
   background:var(--navy);
   border-color:var(--navy);
@@ -461,31 +424,26 @@ section.content{
   padding:42px 0;
   scroll-margin-top:145px;
 }
-
 h2{
   margin:0 0 9px;
   font-size:clamp(22px,4vw,30px);
   line-height:1.45;
 }
-
 .sub{
   margin:0 0 23px;
   color:var(--muted);
   font-size:13px;
   line-height:1.85;
 }
-
 .panel{
   padding:24px;
   border-radius:20px;
 }
-
 .formgrid{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
   gap:14px;
 }
-
 .field{
   display:grid;
   gap:8px;
@@ -493,7 +451,6 @@ h2{
   font-size:12px;
   font-weight:700;
 }
-
 .field input,.field select{
   width:100%;
   min-width:0;
@@ -505,7 +462,6 @@ h2{
   color:var(--navy);
   font-size:14px;
 }
-
 .result{
   margin-top:18px;
   padding:18px;
@@ -513,20 +469,17 @@ h2{
   border-radius:13px;
   background:rgba(220,248,244,.62);
 }
-
 .result strong{
   display:block;
   margin:5px 0;
   color:var(--teal);
   font-size:clamp(21px,4vw,27px);
 }
-
 .fine{
   color:var(--muted);
   font-size:11px;
   line-height:1.85;
 }
-
 .row{
   display:flex;
   align-items:center;
@@ -543,31 +496,26 @@ h2{
   gap:14px;
   margin-top:16px;
 }
-
 .job{
   min-width:0;
   padding:21px;
   border-radius:16px;
 }
-
 .job h3{
   margin:0 0 8px;
   font-size:16px;
 }
-
 .job p{
   margin:5px 0;
   color:var(--muted);
   font-size:12px;
   line-height:1.7;
 }
-
 .job .salary{
   color:var(--teal);
   font-weight:800;
   font-size:14px;
 }
-
 .job button{
   margin-top:13px;
   padding:10px 14px;
@@ -578,7 +526,6 @@ h2{
   font-size:12px;
   font-weight:700;
 }
-
 .empty{
   grid-column:1/-1;
   padding:30px;
@@ -595,7 +542,6 @@ h2{
   flex-wrap:wrap;
   gap:10px;
 }
-
 .contact a{
   display:inline-flex;
   align-items:center;
@@ -608,7 +554,6 @@ h2{
   font-size:12px;
   font-weight:700;
 }
-
 .contact svg{
   width:16px;
   height:16px;
@@ -620,22 +565,97 @@ h2{
   opacity:.75;
 }
 
-/* FOOTER */
+/* PROFESSIONAL GLASS FOOTER */
 
-footer{
+.site-footer{
   margin-top:45px;
-  padding:30px 0;
-  background:var(--navy);
+  padding:34px 0 28px;
+  background:#102b40;
   color:#c9d8df;
-  font-size:12px;
 }
-
-footer strong{
+.footer-content{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:22px;
+}
+.footer-brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.footer-logo{
+  display:grid;
+  place-items:center;
+  width:39px;
+  height:39px;
+  border-radius:12px;
+  background:linear-gradient(145deg,#0b9492,#09647b);
+  color:white;
+  font-size:26px;
+  font-family:sans-serif;
+}
+.footer-brand strong{
   display:block;
-  margin-bottom:6px;
   color:white;
   font-family:"Plus Jakarta Sans",sans-serif;
-  font-size:17px;
+  font-size:19px;
+  font-weight:800;
+}
+.footer-brand p{
+  margin:4px 0 0;
+  color:#a8beca;
+  font-size:12px;
+}
+.social-links{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:11px;
+}
+.social-icon{
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  border-radius:14px;
+  background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.18);
+  color:#c8e1e5;
+  -webkit-backdrop-filter:blur(15px);
+  backdrop-filter:blur(15px);
+  transition:transform .25s ease,
+    background .25s ease,box-shadow .25s ease;
+}
+.social-icon svg{
+  width:21px;
+  height:21px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.social-icon:not(:disabled):hover{
+  transform:translateY(-4px) scale(1.07);
+  background:rgba(255,255,255,.18);
+  box-shadow:0 6px 18px rgba(0,0,0,.16);
+}
+.social-icon:not(:disabled):active{
+  transform:scale(.94);
+}
+.social-icon:disabled{
+  opacity:.65;
+  cursor:not-allowed;
+}
+.footer-bottom{
+  width:100%;
+  padding-top:19px;
+  border-top:1px solid rgba(255,255,255,.13);
+  color:#a8beca;
+  font-size:11px;
+  text-align:center;
 }
 
 /* MODAL */
@@ -651,9 +671,7 @@ footer strong{
   -webkit-backdrop-filter:blur(7px);
   backdrop-filter:blur(7px);
 }
-
 .modal.open{display:grid}
-
 .dialog{
   width:min(430px,100%);
   max-height:calc(100dvh - 32px);
@@ -663,12 +681,10 @@ footer strong{
   background:white;
   box-shadow:0 20px 45px rgba(0,0,0,.16);
 }
-
 .dialog h3{
   margin:0 0 10px;
   font-size:19px;
 }
-
 .dialog p{
   color:var(--muted);
   font-size:13px;
@@ -682,15 +698,12 @@ footer strong{
   .formgrid{grid-template-columns:1fr}
   .jobs{grid-template-columns:1fr}
   .panel{padding:18px}
-
   .auth a{
     min-height:34px;
     padding:8px 9px;
     font-size:10px;
   }
-
   .tabs{padding:4px}
-
   .tab{
     flex-direction:column;
     gap:3px;
@@ -698,49 +711,41 @@ footer strong{
     padding:6px 2px;
     font-size:10px;
   }
-
-  .tab svg{
-    width:16px;
-    height:16px;
-  }
-
-  .indicator{
-    top:4px;
-    bottom:4px;
-  }
-
+  .tab svg{width:16px;height:16px}
+  .indicator{top:4px;bottom:4px}
   .search button{
     padding:10px 13px;
     font-size:12px;
   }
-
   section.content{padding:35px 0}
+  .site-footer{padding:29px 0 24px}
+  .social-links{gap:9px}
+  .social-icon{
+    width:42px;
+    height:42px;
+    border-radius:12px;
+  }
+  .social-icon svg{width:19px;height:19px}
+  .footer-brand strong{font-size:17px}
 }
-
 @media(max-width:360px){
   .brand{font-size:12px}
   .brand-mark{
-    width:28px;
-    height:28px;
-    font-size:20px;
+    width:28px;height:28px;font-size:20px;
   }
   .auth a{
     padding:7px 6px;
     font-size:9px;
   }
   .tab{font-size:9px}
-  .tab svg{
-    width:14px;
-    height:14px;
-  }
+  .tab svg{width:14px;height:14px}
   .hero h1{font-size:28px}
 }
-
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .indicator,.tab{transition:none}
+  .indicator,.tab,.social-icon{transition:none}
   .tab.active{scale:1}
-
+  .social-icon:hover{transform:none}
   .hero-title-shimmer,
   .hero h1 em,
   .brand-text,
@@ -749,13 +754,10 @@ footer strong{
     background:none!important;
     -webkit-text-fill-color:currentColor;
   }
-
-  .hero h1 em,
-  .brand-text .accent{
+  .hero h1 em,.brand-text .accent{
     color:var(--teal);
   }
 }
-
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .glass{background:rgba(255,255,255,.95)}
   .site-header{background:#f4f8fa}
@@ -769,7 +771,6 @@ footer strong{
 
 <header class="site-header" id="siteHeader">
   <div class="container">
-
     <div class="header-row">
       <a href="#home" class="brand" aria-label="MadCrewTH.Group Home">
         <span class="brand-mark">+</span>
@@ -777,14 +778,11 @@ footer strong{
           MadCrew<span class="accent">TH.Group</span>
         </span>
       </a>
-
       <div class="auth">
         <a href="./register.html">เข้าสู่ระบบ</a>
         <a href="./register.html">สมัครสมาชิก</a>
       </div>
     </div>
-
-    <!-- LIQUID GLASS NAVIGATION -->
 
     <nav class="tabs glass" id="tabs" aria-label="Main navigation">
       <span class="indicator" id="indicator" aria-hidden="true"></span>
@@ -822,7 +820,6 @@ footer strong{
         <span>Contact</span>
       </button>
     </nav>
-
   </div>
 </header>
 
@@ -832,7 +829,6 @@ footer strong{
 
 <section class="hero" id="home">
   <div class="container">
-
     <div class="eyebrow">HEALTHCARE CAREERS THAILAND</div>
 
     <h1 class="hero-title-shimmer">
@@ -853,11 +849,9 @@ footer strong{
           <path d="m20 20-4-4"/>
         </svg>
       </span>
-
       <input id="search" type="search"
         placeholder="ค้นหาตำแหน่งงาน โรงพยาบาล..."
         aria-label="ค้นหาตำแหน่งงาน">
-
       <button type="button" id="searchBtn">ค้นหา</button>
     </div>
 
@@ -866,7 +860,6 @@ footer strong{
       <button type="button" data-quick="PN">PN · ผู้ช่วยพยาบาล</button>
       <button type="button" data-quick="NA">NA · ผู้ช่วยเหลือคนไข้</button>
     </div>
-
   </div>
 </section>
 
@@ -879,7 +872,6 @@ footer strong{
       ทดลองประเมินงบประมาณสำหรับการจัดเวรบุคลากรทางการแพทย์
       โดยใช้อัตราตัวอย่างสำหรับทดสอบระบบ
     </p>
-
     <div class="panel glass">
       <div class="formgrid">
         <label class="field">
@@ -890,13 +882,11 @@ footer strong{
             <option value="NA">NA · ผู้ช่วยเหลือคนไข้</option>
           </select>
         </label>
-
         <label class="field">
           จำนวนเวร
           <input id="shifts" type="number"
             min="1" max="1000" step="1" value="1" inputmode="numeric">
         </label>
-
         <label class="field">
           จำนวนคนต่อเวร
           <input id="people" type="number"
@@ -909,7 +899,6 @@ footer strong{
         <strong id="estimate">—</strong>
         <div class="fine" id="formula"></div>
       </div>
-
       <p class="fine">
         * อัตราสมมติสำหรับสาธิต: RN 1,500 บาท,
         PN 1,000 บาท และ NA 800 บาทต่อคนต่อเวร
@@ -940,7 +929,6 @@ footer strong{
             <option value="เชียงใหม่">เชียงใหม่</option>
           </select>
         </label>
-
         <span class="fine" id="count" aria-live="polite"></span>
       </div>
 
@@ -966,7 +954,6 @@ footer strong{
         สำหรับโรงพยาบาล คลินิก และบุคลากรทางการแพทย์
         ที่ต้องการสอบถามรายละเอียดเกี่ยวกับแพลตฟอร์ม
       </p>
-
       <div class="contact">
         <a href="./register.html">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -975,7 +962,6 @@ footer strong{
           </svg>
           สมัครสมาชิก / เข้าสู่ระบบ
         </a>
-
         <a href="./post-job.html">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <rect x="3" y="7" width="18" height="14" rx="2"/>
@@ -984,7 +970,6 @@ footer strong{
           ลงประกาศงาน
         </a>
       </div>
-
       <p class="fine">
         ช่องทางอีเมล โทรศัพท์ และ LINE Official
         จะเพิ่มเมื่อมีข้อมูลติดต่ออย่างเป็นทางการ
@@ -995,11 +980,85 @@ footer strong{
 
 </main>
 
-<footer>
-  <div class="container">
-    <strong>MadCrewTH.Group</strong>
-    <div>Healthcare Careers Thailand</div>
-    <div>© 2026 MadCrewTH.Group. All rights reserved.</div>
+<!-- FOOTER WITH SOCIAL ICONS -->
+
+<footer class="site-footer">
+  <div class="container footer-content">
+
+    <div class="footer-brand">
+      <span class="footer-logo">+</span>
+      <div>
+        <strong>MadCrewTH.Group</strong>
+        <p>Healthcare Careers Thailand</p>
+      </div>
+    </div>
+
+    <div class="social-links" aria-label="ช่องทางติดต่อ">
+
+      <!-- LINE -->
+      <button type="button" class="social-icon"
+        aria-label="LINE ยังไม่เปิดให้บริการ"
+        title="LINE - เร็ว ๆ นี้" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 11.5c0 4.5-4 8-9 8-1 0-2-.1-3-.5L3 21l1.5-4C3.5 15.5 3 13.5 3 11.5 3 7 7 4 12 4s8 3 8 7.5z"/>
+          <path d="M7 10v4h2m1-4v4m3-4v4l2-4v4m2-4h2m-2 2h2m-2 2h2"/>
+        </svg>
+      </button>
+
+      <!-- INSTAGRAM -->
+      <button type="button" class="social-icon"
+        aria-label="Instagram ยังไม่เปิดให้บริการ"
+        title="Instagram - เร็ว ๆ นี้" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="17.5" cy="6.5" r="1"/>
+        </svg>
+      </button>
+
+      <!-- FACEBOOK -->
+      <button type="button" class="social-icon"
+        aria-label="Facebook ยังไม่เปิดให้บริการ"
+        title="Facebook - เร็ว ๆ นี้" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M15 21v-8h3l.5-4H15V7c0-1.2.4-2 2-2h2V2h-3c-3.5 0-5 2-5 5v2H8v4h3v8"/>
+        </svg>
+      </button>
+
+      <!-- WHATSAPP -->
+      <button type="button" class="social-icon"
+        aria-label="WhatsApp ยังไม่เปิดให้บริการ"
+        title="WhatsApp - เร็ว ๆ นี้" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 11.5a8.5 8.5 0 0 1-12.5 7.5L3 21l2-4.5A8.5 8.5 0 1 1 20 11.5z"/>
+          <path d="M9 8c-.5 1 0 3 2 5s4 2.5 5 2l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/>
+        </svg>
+      </button>
+
+      <!-- PHONE -->
+      <button type="button" class="social-icon"
+        aria-label="โทรศัพท์ ยังไม่เปิดให้บริการ"
+        title="โทรศัพท์ - เร็ว ๆ นี้" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 5.2 2 2 0 0 1 5.1 3h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.7L8 11a16 16 0 0 0 5 5l1.6-2a2 2 0 0 1 1.7-.6l3 .5a2 2 0 0 1 1.7 2z"/>
+        </svg>
+      </button>
+
+      <!-- EMAIL -->
+      <button type="button" class="social-icon"
+        aria-label="อีเมล ยังไม่เปิดให้บริการ"
+        title="อีเมล - เร็ว ๆ นี้" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="14" rx="2"/>
+          <path d="m3 7 9 6 9-6"/>
+        </svg>
+      </button>
+
+    </div>
+
+    <div class="footer-bottom">
+      © 2026 MadCrewTH.Group. All rights reserved.
+    </div>
   </div>
 </footer>
 
@@ -1020,69 +1079,65 @@ footer strong{
 
 /* LIQUID GLASS NAVIGATION */
 
-const tabs = [...document.querySelectorAll(".tab")];
-const indicator = document.getElementById("indicator");
-const nav = document.getElementById("tabs");
-const header = document.getElementById("siteHeader");
-const reducedMotion =
-  window.matchMedia("(prefers-reduced-motion: reduce)");
+const tabs=[...document.querySelectorAll(".tab")];
+const indicator=document.getElementById("indicator");
+const nav=document.getElementById("tabs");
+const header=document.getElementById("siteHeader");
+const reducedMotion=window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+);
 
-let active = 0;
-let dragging = false;
-let startX = 0;
-let startIndex = 0;
-let dragDelta = 0;
-let suppressClick = false;
-let navScrollLock = false;
-let navScrollTimer = null;
-let zoomTimer = null;
+let active=0;
+let dragging=false;
+let startX=0;
+let startIndex=0;
+let dragDelta=0;
+let suppressClick=false;
+let navScrollLock=false;
+let navScrollTimer=null;
+let zoomTimer=null;
 
 function place(index,instant=false){
-  const button = tabs[index];
-  if(!button) return;
+  const button=tabs[index];
+  if(!button)return;
 
   clearTimeout(zoomTimer);
 
-  const x = button.offsetLeft;
-  const width = button.offsetWidth;
+  const x=button.offsetLeft;
+  const width=button.offsetWidth;
+  indicator.style.width=width+"px";
 
-  indicator.style.width = width + "px";
-
-  if(instant || reducedMotion.matches){
-    indicator.style.transition = "none";
-    indicator.style.transform =
-      `translate3d(${x}px,0,0)`;
-
+  if(instant||reducedMotion.matches){
+    indicator.style.transition="none";
+    indicator.style.transform=`translate3d(${x}px,0,0)`;
     indicator.classList.remove("zooming");
 
     requestAnimationFrame(()=>{
       requestAnimationFrame(()=>{
-        indicator.style.transition = "";
+        indicator.style.transition="";
       });
     });
     return;
   }
 
-  indicator.style.transition = "";
+  indicator.style.transition="";
   indicator.classList.add("zooming");
-
-  indicator.style.transform =
+  indicator.style.transform=
     `translate3d(${x}px,0,0) scale(1.08)`;
 
-  zoomTimer = setTimeout(()=>{
-    indicator.style.transform =
+  zoomTimer=setTimeout(()=>{
+    indicator.style.transform=
       `translate3d(${x}px,0,0) scale(1)`;
     indicator.classList.remove("zooming");
   },300);
 }
 
 function activate(index,shouldScroll=false){
-  active = Math.max(0,Math.min(tabs.length-1,index));
+  active=Math.max(0,Math.min(tabs.length-1,index));
 
   tabs.forEach((button,i)=>{
-    const isActive = i === active;
+    const isActive=i===active;
     button.classList.toggle("active",isActive);
-
     if(isActive){
       button.setAttribute("aria-current","location");
     }else{
@@ -1093,30 +1148,30 @@ function activate(index,shouldScroll=false){
   place(active);
 
   if(shouldScroll){
-    navScrollLock = true;
+    navScrollLock=true;
     clearTimeout(navScrollTimer);
 
-    const target = document.getElementById(
+    const target=document.getElementById(
       tabs[active].dataset.target
     );
 
     if(target){
       target.scrollIntoView({
-        behavior:reducedMotion.matches ? "auto" : "smooth",
+        behavior:reducedMotion.matches?"auto":"smooth",
         block:"start"
       });
     }
 
-    navScrollTimer = setTimeout(()=>{
-      navScrollLock = false;
+    navScrollTimer=setTimeout(()=>{
+      navScrollLock=false;
       syncScroll();
-    },reducedMotion.matches ? 50 : 850);
+    },reducedMotion.matches?50:850);
   }
 }
 
 tabs.forEach((button,index)=>{
   button.addEventListener("click",()=>{
-    if(suppressClick) return;
+    if(suppressClick)return;
     activate(index,true);
   });
 });
@@ -1124,63 +1179,59 @@ tabs.forEach((button,index)=>{
 /* DRAG + STRETCH */
 
 nav.addEventListener("pointerdown",event=>{
-  if(event.pointerType==="mouse" && event.button!==0) return;
-
-  dragging = true;
-  startX = event.clientX;
-  startIndex = active;
-  dragDelta = 0;
-  suppressClick = false;
+  if(event.pointerType==="mouse"&&event.button!==0)return;
+  dragging=true;
+  startX=event.clientX;
+  startIndex=active;
+  dragDelta=0;
+  suppressClick=false;
 });
 
 nav.addEventListener("pointermove",event=>{
-  if(!dragging) return;
+  if(!dragging)return;
 
-  dragDelta = event.clientX-startX;
-  if(Math.abs(dragDelta)<7) return;
-
-  if(Math.abs(dragDelta)>12) suppressClick = true;
+  dragDelta=event.clientX-startX;
+  if(Math.abs(dragDelta)<7)return;
+  if(Math.abs(dragDelta)>12)suppressClick=true;
 
   clearTimeout(zoomTimer);
 
-  const first = tabs[0].offsetLeft;
-  const last = tabs[tabs.length-1].offsetLeft;
-  const start = tabs[startIndex].offsetLeft;
+  const first=tabs[0].offsetLeft;
+  const last=tabs[tabs.length-1].offsetLeft;
+  const start=tabs[startIndex].offsetLeft;
 
-  const position = Math.max(
+  const position=Math.max(
     first,Math.min(last,start+dragDelta)
   );
 
-  const stretch = reducedMotion.matches
-    ? 1
-    : 1+Math.min(Math.abs(dragDelta)/700,.09);
+  const stretch=reducedMotion.matches
+    ?1
+    :1+Math.min(Math.abs(dragDelta)/700,.09);
 
-  indicator.style.transition = "none";
+  indicator.style.transition="none";
   indicator.classList.add("zooming");
-
-  indicator.style.transform =
+  indicator.style.transform=
     `translate3d(${position}px,0,0) scale(${stretch},1.04)`;
 });
 
 function endDrag(){
-  if(!dragging) return;
+  if(!dragging)return;
 
-  dragging = false;
-  indicator.style.transition = "";
+  dragging=false;
+  indicator.style.transition="";
 
   if(Math.abs(dragDelta)>25){
-    const x = tabs[startIndex].offsetLeft+dragDelta;
-    let nearest = 0;
-    let distance = Infinity;
+    const x=tabs[startIndex].offsetLeft+dragDelta;
+    let nearest=0;
+    let distance=Infinity;
 
     tabs.forEach((button,index)=>{
-      const d = Math.abs(button.offsetLeft-x);
+      const d=Math.abs(button.offsetLeft-x);
       if(d<distance){
         distance=d;
         nearest=index;
       }
     });
-
     activate(nearest,true);
   }else{
     place(active);
@@ -1195,33 +1246,30 @@ window.addEventListener("resize",()=>place(active,true));
 
 /* SCROLL TRACKING */
 
-let ticking = false;
+let ticking=false;
 
 function syncScroll(){
-  if(dragging || navScrollLock) return;
+  if(dragging||navScrollLock)return;
 
-  const threshold =
+  const threshold=
     header.offsetHeight+Math.min(100,innerHeight*.18);
-
-  let index = 0;
+  let index=0;
 
   tabs.forEach((button,i)=>{
-    const section = document.getElementById(
+    const section=document.getElementById(
       button.dataset.target
     );
-
-    if(section &&
-       section.getBoundingClientRect().top<=threshold){
+    if(section&&section.getBoundingClientRect().top<=threshold){
       index=i;
     }
   });
 
-  if(window.scrollY+window.innerHeight >=
+  if(window.scrollY+window.innerHeight>=
      document.documentElement.scrollHeight-8){
     index=tabs.length-1;
   }
 
-  if(index!==active) activate(index,false);
+  if(index!==active)activate(index,false);
 }
 
 window.addEventListener("scroll",()=>{
@@ -1265,7 +1313,6 @@ function calculate(){
 ["role","shifts","people"].forEach(id=>{
   document.getElementById(id).addEventListener("input",calculate);
 });
-
 calculate();
 
 /* DEMO JOB DATA */
@@ -1331,7 +1378,7 @@ document.getElementById("searchBtn").addEventListener(
 );
 
 search.addEventListener("keydown",event=>{
-  if(event.key==="Enter") activate(2,true);
+  if(event.key==="Enter")activate(2,true);
 });
 
 /* MODAL */
@@ -1352,20 +1399,20 @@ function showModal(job){
 
 function hideModal(){
   const modal=document.getElementById("modal");
-  if(!modal.classList.contains("open")) return;
+  if(!modal.classList.contains("open"))return;
   modal.classList.remove("open");
   document.body.classList.remove("modal-open");
-  if(priorFocus && priorFocus.isConnected) priorFocus.focus();
+  if(priorFocus&&priorFocus.isConnected)priorFocus.focus();
 }
 
 document.getElementById("closeModal").addEventListener("click",hideModal);
 document.getElementById("modal").addEventListener("click",event=>{
-  if(event.target.id==="modal") hideModal();
+  if(event.target.id==="modal")hideModal();
 });
 
 document.addEventListener("keydown",event=>{
-  if(!document.getElementById("modal").classList.contains("open")) return;
-  if(event.key==="Escape") hideModal();
+  if(!document.getElementById("modal").classList.contains("open"))return;
+  if(event.key==="Escape")hideModal();
   if(event.key==="Tab"){
     event.preventDefault();
     document.getElementById("closeModal").focus();
@@ -1397,7 +1444,8 @@ function render(){
   if(!matches.length){
     const empty=document.createElement("div");
     empty.className="empty glass";
-    empty.textContent="ไม่พบงานที่ตรงกับการค้นหา ลองเปลี่ยนคำค้นหาหรือตัวกรอง";
+    empty.textContent=
+      "ไม่พบงานที่ตรงกับการค้นหา ลองเปลี่ยนคำค้นหาหรือตัวกรอง";
     box.append(empty);
     return;
   }
