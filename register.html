@@ -173,7 +173,7 @@ input:focus-visible{
   border-radius:23px;
 }
 
-/* SLIDING TABS */
+/* TABS */
 .tabs{
   position:relative;
   display:grid;
@@ -193,7 +193,8 @@ input:focus-visible{
   border:1px solid white;
   border-radius:999px;
   background:linear-gradient(145deg,
-    rgba(255,255,255,.94),rgba(230,250,248,.7));
+    rgba(255,255,255,.94),
+    rgba(230,250,248,.7));
   box-shadow:0 5px 16px rgba(8,126,131,.14),
     inset 0 1px 2px white;
   transition:transform .42s cubic-bezier(.22,1,.36,1),
@@ -232,7 +233,7 @@ input:focus-visible{
   opacity:.8;
 }
 
-/* TITLES AND FIELDS */
+/* FIELDS */
 .section-title{
   margin:27px 0 6px;
   color:var(--navy);
@@ -310,7 +311,7 @@ input:focus-visible{
   line-height:1.7;
 }
 
-/* ROLE SELECTOR */
+/* ROLES */
 .role-grid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -520,8 +521,6 @@ input:focus-visible{
   font-weight:700;
   overflow-wrap:anywhere;
 }
-
-/* VERIFIED BADGE */
 .verified-badge{
   display:inline-flex;
   align-items:center;
@@ -544,8 +543,6 @@ input:focus-visible{
   stroke-linecap:round;
   stroke-linejoin:round;
 }
-
-/* SIGNED-IN VIEW */
 body.signed-in #authForm,
 body.signed-in #forgotPanel,
 body.signed-in .tabs{
@@ -584,7 +581,7 @@ body.signed-in .hero{
   color:#18744c;
 }
 
-/* FORGOT PASSWORD */
+/* RECOVERY */
 .forgot-wrap{
   margin-top:10px;
   text-align:right;
@@ -627,7 +624,7 @@ body.signed-in .hero{
   font-weight:700;
 }
 
-/* DIGITAL MEMBER ID */
+/* DIGITAL ID */
 .digital-id-box{
   margin-top:22px;
   padding:20px;
@@ -685,9 +682,6 @@ body.signed-in .hero{
   font-size:13px;
   font-weight:700;
 }
-.digital-id-button:hover{
-  background:var(--teal-dark);
-}
 .digital-id-note{
   margin:12px 0 0;
   color:var(--muted);
@@ -695,7 +689,6 @@ body.signed-in .hero{
   line-height:1.8;
   text-align:center;
 }
-
 .footer{
   margin-top:27px;
   color:var(--muted);
@@ -770,7 +763,8 @@ body.signed-in .hero{
     <div class="tabs" role="tablist" aria-label="เลือกการเข้าสู่ระบบ">
       <span class="tab-indicator" id="tabIndicator" aria-hidden="true"></span>
 
-      <button type="button" id="signupTab" class="tab active" role="tab" aria-selected="true">
+      <button type="button" id="signupTab" class="tab active"
+        role="tab" aria-selected="true">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="9" cy="8" r="4"/>
           <path d="M2 21a7 7 0 0 1 14 0M19 8v8m-4-4h8"/>
@@ -778,7 +772,8 @@ body.signed-in .hero{
         สมัครสมาชิก
       </button>
 
-      <button type="button" id="loginTab" class="tab" role="tab" aria-selected="false">
+      <button type="button" id="loginTab" class="tab"
+        role="tab" aria-selected="false">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M10 17l5-5-5-5M15 12H3M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/>
         </svg>
@@ -804,6 +799,7 @@ body.signed-in .hero{
     </div>
 
     <form id="authForm">
+
       <div id="signupFields">
         <h2 class="section-title">สร้างบัญชี MadCrewTH.Group</h2>
         <p class="subtitle">
@@ -840,7 +836,8 @@ body.signed-in .hero{
 
         <div class="role-grid" id="roleGrid">
 
-          <button type="button" class="role active" data-role="general" aria-pressed="true">
+          <button type="button" class="role active"
+            data-role="general" aria-pressed="true">
             <span class="role-check">✓</span>
             <div class="role-head">
               <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -852,7 +849,8 @@ body.signed-in .hero{
             <span class="role-sub">General Member</span>
           </button>
 
-          <button type="button" class="role" data-role="RN" aria-pressed="false">
+          <button type="button" class="role"
+            data-role="RN" aria-pressed="false">
             <span class="role-check">✓</span>
             <div class="role-head">
               <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -864,7 +862,8 @@ body.signed-in .hero{
             <span class="role-sub">พยาบาลวิชาชีพ</span>
           </button>
 
-          <button type="button" class="role" data-role="PN" aria-pressed="false">
+          <button type="button" class="role"
+            data-role="PN" aria-pressed="false">
             <span class="role-check">✓</span>
             <div class="role-head">
               <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -876,7 +875,8 @@ body.signed-in .hero{
             <span class="role-sub">ผู้ช่วยพยาบาล</span>
           </button>
 
-          <button type="button" class="role" data-role="NA" aria-pressed="false">
+          <button type="button" class="role"
+            data-role="NA" aria-pressed="false">
             <span class="role-check">✓</span>
             <div class="role-head">
               <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -887,7 +887,8 @@ body.signed-in .hero{
             <span class="role-sub">ผู้ช่วยเหลือคนไข้</span>
           </button>
 
-          <button type="button" class="role" data-role="CG" aria-pressed="false">
+          <button type="button" class="role"
+            data-role="CG" aria-pressed="false">
             <span class="role-check">✓</span>
             <div class="role-head">
               <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -899,7 +900,8 @@ body.signed-in .hero{
             <span class="role-sub">ผู้ดูแลผู้สูงอายุ</span>
           </button>
 
-          <button type="button" class="role" data-role="employer" aria-pressed="false">
+          <button type="button" class="role"
+            data-role="employer" aria-pressed="false">
             <span class="role-check">✓</span>
             <div class="role-head">
               <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -931,7 +933,8 @@ body.signed-in .hero{
               <span class="required">*</span>
             </label>
             <input class="input" id="licenseNumber"
-              maxlength="60" placeholder="เลขที่ใบอนุญาต RN">
+              maxlength="60"
+              placeholder="เลขที่ใบอนุญาต RN">
           </div>
 
           <div class="field-group">
@@ -939,6 +942,7 @@ body.signed-in .hero{
               เอกสารรับรองวิชาชีพ / การอบรม
               <span class="required">*</span>
             </label>
+
             <div class="upload" id="uploadBox">
               <div class="upload-icon">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -946,9 +950,15 @@ body.signed-in .hero{
                   <path d="M14 3v6h5M9 14h6m-6 4h6"/>
                 </svg>
               </div>
-              <span class="upload-title">เลือกไฟล์เอกสารรับรอง</span>
-              <span class="upload-sub">PDF, JPG, PNG ไม่เกิน 10 MB</span>
-              <div id="fileNameDisplay" class="file-badge" hidden></div>
+
+              <span class="upload-title">
+                เลือกไฟล์เอกสารรับรอง
+              </span>
+              <span class="upload-sub">
+                PDF, JPG, PNG ไม่เกิน 10 MB
+              </span>
+              <div id="fileNameDisplay"
+                class="file-badge" hidden></div>
               <input id="certificate" type="file"
                 aria-label="อัปโหลดเอกสารรับรอง"
                 accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">
@@ -966,6 +976,7 @@ body.signed-in .hero{
             ก่อนรับสถานะยืนยันองค์กร
           </div>
         </div>
+
         <hr class="divider">
       </div>
 
@@ -978,7 +989,8 @@ body.signed-in .hero{
           อีเมล <span class="required">*</span>
         </label>
         <input class="input" id="email" type="email"
-          autocomplete="email" placeholder="example@email.com" required>
+          autocomplete="email"
+          placeholder="example@email.com" required>
       </div>
 
       <div class="field-group">
@@ -990,10 +1002,13 @@ body.signed-in .hero{
             type="password" minlength="8"
             autocomplete="new-password"
             placeholder="กรอกรหัสผ่าน" required>
+
           <button type="button" id="togglePassword"
-            class="pw-toggle" aria-label="แสดงรหัสผ่าน"
+            class="pw-toggle"
+            aria-label="แสดงรหัสผ่าน"
             aria-pressed="false">
-            <svg id="eyeIcon" viewBox="0 0 24 24" aria-hidden="true">
+            <svg id="eyeIcon" viewBox="0 0 24 24"
+              aria-hidden="true">
               <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>
               <circle cx="12" cy="12" r="3"/>
             </svg>
@@ -1005,7 +1020,8 @@ body.signed-in .hero{
       </div>
 
       <div class="forgot-wrap" id="forgotWrap" hidden>
-        <button type="button" id="forgotButton" class="forgot-btn">
+        <button type="button" id="forgotButton"
+          class="forgot-btn">
           ลืมรหัสผ่าน?
         </button>
       </div>
@@ -1017,11 +1033,13 @@ body.signed-in .hero{
         </svg>
         <div>
           ระบบสมัครสมาชิกใหม่ยังไม่เปิดใช้งาน
-          ระหว่างเตรียมระบบ Username และการจัดเก็บเอกสารอย่างปลอดภัย
+          ระหว่างเตรียมระบบ Username
+          และการจัดเก็บเอกสารอย่างปลอดภัย
         </div>
       </div>
 
-      <button id="submitButton" class="submit" type="submit" disabled>
+      <button id="submitButton" class="submit"
+        type="submit" disabled>
         สมัครสมาชิก
       </button>
     </form>
@@ -1039,22 +1057,25 @@ body.signed-in .hero{
         <input class="input" id="recoveryEmail"
           type="email" autocomplete="email"
           placeholder="example@email.com" required>
-        <button id="sendRecoveryButton" class="submit" type="submit">
+
+        <button id="sendRecoveryButton"
+          class="submit" type="submit">
           ส่งลิงก์ตั้งรหัสผ่านใหม่
         </button>
-        <button type="button" id="cancelRecoveryButton" class="forgot-cancel">
+
+        <button type="button" id="cancelRecoveryButton"
+          class="forgot-cancel">
           กลับไปเข้าสู่ระบบ
         </button>
       </form>
     </div>
 
-    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <div id="status" class="status"
+      role="status" aria-live="polite"></div>
   </div>
 
-  <!-- DIGITAL ID ENTRY -->
   <section class="digital-id-box glass"
     aria-labelledby="digitalIdTitle">
-
     <div class="digital-id-header">
       <div class="digital-id-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24">
@@ -1075,7 +1096,8 @@ body.signed-in .hero{
       </div>
     </div>
 
-    <a class="digital-id-button" href="./member-card.html">
+    <a class="digital-id-button"
+      href="./member-card.html">
       ขอออกบัตรสมาชิกดิจิทัล →
     </a>
 
@@ -1086,29 +1108,48 @@ body.signed-in .hero{
   </section>
 
   <div class="footer">
-    MadCrewTH.Group — Healthcare Careers Thailand<br>
+    MadCrewTH.Group — Healthcare Careers Thailand
+    <br>
     © 2026 MadCrewTH.Group. All rights reserved.
   </div>
 </main>
 
+<!-- SMART LOADING SYSTEM -->
+<script src="./loading.js"></script>
+
+<!-- SUPABASE AUTH -->
 <script type="module">
 const SUPABASE_URL =
   "https://chmkujuiqodkiptcjseq.supabase.co";
+
 const SUPABASE_KEY =
   "sb_publishable_5CpOijQGj5k9JLbSAxLaiQ_-cDKlmgu";
+
 const RECOVERY_URL =
   "https://er-schedule.vercel.app/reset-password.html";
+
 const REGISTRATION_READY = false;
 
 const $ = id => document.getElementById(id);
+
 let client = null;
 let loginMode = false;
 let selectedRole = "general";
 let currentUser = null;
 let refreshCounter = 0;
+let busy = false;
 
 const professionalRoles = ["RN","PN","NA","CG"];
 
+/* SMART LOADING */
+function showLoading(message){
+  window.MadCrewLoading?.show(message);
+}
+function hideLoading(){
+  window.MadCrewLoading?.hide();
+}
+
+/* STATUS */
 function setStatus(message,type="info"){
   const el = $("status");
   el.textContent = message;
@@ -1117,16 +1158,19 @@ function setStatus(message,type="info"){
      type === "success" ? " is-success" : "");
 }
 
-/* SLIDING TABS */
+/* TABS */
 const authTabs = [$("signupTab"),$("loginTab")];
 const tabIndicator = $("tabIndicator");
-const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const reducedMotion =
+  matchMedia("(prefers-reduced-motion: reduce)");
 
 function moveIndicator(index,instant=false){
   const button = authTabs[index];
   if(!button) return;
 
-  if(instant) tabIndicator.style.transition = "none";
+  if(instant){
+    tabIndicator.style.transition = "none";
+  }
 
   tabIndicator.style.width = button.offsetWidth + "px";
   tabIndicator.style.transform =
@@ -1151,7 +1195,8 @@ function moveIndicator(index,instant=false){
 /* USERNAME */
 $("username").addEventListener("input",event=>{
   event.target.value = event.target.value
-    .toLowerCase().replace(/[^a-z0-9_]/g,"");
+    .toLowerCase()
+    .replace(/[^a-z0-9_]/g,"");
 });
 
 /* PASSWORD VISIBILITY */
@@ -1163,7 +1208,8 @@ $("togglePassword").addEventListener("click",()=>{
   password.type = show ? "text" : "password";
   button.setAttribute("aria-pressed",String(show));
   button.setAttribute(
-    "aria-label",show ? "ซ่อนรหัสผ่าน" : "แสดงรหัสผ่าน"
+    "aria-label",
+    show ? "ซ่อนรหัสผ่าน" : "แสดงรหัสผ่าน"
   );
 
   $("eyeIcon").innerHTML = show
@@ -1184,10 +1230,15 @@ $("certificate").addEventListener("change",event=>{
   }
 
   const allowed = [
-    "application/pdf","image/jpeg","image/png"
+    "application/pdf",
+    "image/jpeg",
+    "image/png"
   ];
 
-  if(file.size > 10*1024*1024 || !allowed.includes(file.type)){
+  if(
+    file.size > 10*1024*1024 ||
+    !allowed.includes(file.type)
+  ){
     setStatus(
       "กรุณาเลือกไฟล์ PDF, JPG หรือ PNG ขนาดไม่เกิน 10 MB",
       "error"
@@ -1202,6 +1253,7 @@ $("certificate").addEventListener("change",event=>{
   badge.textContent =
     file.name + " (" +
     (file.size/(1024*1024)).toFixed(2) + " MB)";
+
   badge.hidden = false;
   box.classList.add("has-file");
 });
@@ -1217,13 +1269,17 @@ document.querySelectorAll(".role").forEach(button=>{
       item.setAttribute("aria-pressed",String(active));
     });
 
-    const professional = professionalRoles.includes(selectedRole);
+    const professional =
+      professionalRoles.includes(selectedRole);
+
     $("professionalFields").hidden = !professional;
     $("rnFields").hidden = selectedRole !== "RN";
-    $("employerNotice").hidden = selectedRole !== "employer";
+    $("employerNotice").hidden =
+      selectedRole !== "employer";
 
     $("licenseNumber").required =
       REGISTRATION_READY && selectedRole === "RN";
+
     $("certificate").required =
       REGISTRATION_READY && professional;
   });
@@ -1231,7 +1287,10 @@ document.querySelectorAll(".role").forEach(button=>{
 
 /* AUTH MODE */
 function setMode(login){
-  if(currentUser || document.body.classList.contains("signed-in")){
+  if(
+    currentUser ||
+    document.body.classList.contains("signed-in")
+  ){
     return;
   }
 
@@ -1244,9 +1303,14 @@ function setMode(login){
   $("authForm").hidden = false;
 
   $("signupTab").classList.toggle("active",!login);
-  $("signupTab").setAttribute("aria-selected",String(!login));
+  $("signupTab").setAttribute(
+    "aria-selected",String(!login)
+  );
+
   $("loginTab").classList.toggle("active",login);
-  $("loginTab").setAttribute("aria-selected",String(login));
+  $("loginTab").setAttribute(
+    "aria-selected",String(login)
+  );
 
   $("authHeading").textContent =
     login ? "ยินดีต้อนรับกลับ" : "ข้อมูลเข้าสู่ระบบ";
@@ -1255,16 +1319,23 @@ function setMode(login){
     login ? "เข้าสู่ระบบ" : "สมัครสมาชิก";
 
   $("submitButton").disabled =
-    !login && !REGISTRATION_READY;
+    busy || (!login && !REGISTRATION_READY);
 
   $("password").autocomplete =
     login ? "current-password" : "new-password";
+
   $("passwordHint").hidden = login;
 
-  $("displayName").required = !login && REGISTRATION_READY;
-  $("username").required = !login && REGISTRATION_READY;
+  $("displayName").required =
+    !login && REGISTRATION_READY;
+
+  $("username").required =
+    !login && REGISTRATION_READY;
+
   $("licenseNumber").required =
-    !login && REGISTRATION_READY && selectedRole === "RN";
+    !login && REGISTRATION_READY &&
+    selectedRole === "RN";
+
   $("certificate").required =
     !login && REGISTRATION_READY &&
     professionalRoles.includes(selectedRole);
@@ -1273,12 +1344,18 @@ function setMode(login){
   setStatus("");
 }
 
-$("signupTab").addEventListener("click",()=>setMode(false));
-$("loginTab").addEventListener("click",()=>setMode(true));
+$("signupTab").addEventListener("click",()=>{
+  if(!busy) setMode(false);
+});
 
-/* FORGOT PASSWORD */
+$("loginTab").addEventListener("click",()=>{
+  if(!busy) setMode(true);
+});
+
+/* FORGOT PASSWORD UI */
 $("forgotButton").addEventListener("click",()=>{
-  if(currentUser) return;
+  if(currentUser || busy) return;
+
   $("authForm").hidden = true;
   $("forgotPanel").hidden = false;
   $("recoveryEmail").value = $("email").value.trim();
@@ -1286,6 +1363,8 @@ $("forgotButton").addEventListener("click",()=>{
 });
 
 $("cancelRecoveryButton").addEventListener("click",()=>{
+  if(busy) return;
+
   $("forgotPanel").hidden = true;
   $("authForm").hidden = false;
   setStatus("");
@@ -1295,7 +1374,7 @@ $("cancelRecoveryButton").addEventListener("click",()=>{
 $("authForm").addEventListener("submit",async event=>{
   event.preventDefault();
 
-  if(currentUser) return;
+  if(currentUser || busy) return;
 
   if(!loginMode){
     setStatus("ระบบสมัครสมาชิกใหม่ยังไม่เปิดใช้งาน");
@@ -1303,33 +1382,46 @@ $("authForm").addEventListener("submit",async event=>{
   }
 
   if(!client){
-    setStatus("ไม่สามารถเชื่อมต่อระบบได้ กรุณาลองใหม่","error");
+    setStatus(
+      "ไม่สามารถเชื่อมต่อระบบได้ กรุณาลองใหม่",
+      "error"
+    );
     return;
   }
 
+  busy = true;
   const button = $("submitButton");
   button.disabled = true;
-  setStatus("กำลังเข้าสู่ระบบ...");
+
+  showLoading("กำลังตรวจสอบข้อมูลบัญชี...");
+  setStatus("");
 
   try{
     const email = $("email").value.trim();
     const password = $("password").value;
 
     const {error} = await client.auth.signInWithPassword({
-      email,password
+      email,
+      password
     });
+
     if(error) throw error;
 
+    showLoading("กำลังโหลดข้อมูลสมาชิก...");
     await refresh();
+
     setStatus("เข้าสู่ระบบสำเร็จ","success");
 
   }catch(error){
     setStatus(
       "เข้าสู่ระบบไม่สำเร็จ: " +
-      (error?.message || String(error)),"error"
+      (error?.message || String(error)),
+      "error"
     );
   }finally{
+    busy = false;
     button.disabled = !loginMode && !REGISTRATION_READY;
+    hideLoading();
   }
 });
 
@@ -1337,20 +1429,28 @@ $("authForm").addEventListener("submit",async event=>{
 $("forgotForm").addEventListener("submit",async event=>{
   event.preventDefault();
 
+  if(busy) return;
+
   if(!client){
     setStatus("ไม่สามารถเชื่อมต่อระบบได้","error");
     return;
   }
 
+  busy = true;
+
   const email = $("recoveryEmail").value.trim();
   const button = $("sendRecoveryButton");
   button.disabled = true;
-  setStatus("กำลังส่งลิงก์กู้คืนรหัสผ่าน...");
+
+  showLoading("กำลังส่งคำขอกู้คืนรหัสผ่าน...");
+  setStatus("");
 
   try{
     const {error} = await client.auth.resetPasswordForEmail(
-      email,{redirectTo:RECOVERY_URL}
+      email,
+      {redirectTo:RECOVERY_URL}
     );
+
     if(error) throw error;
 
     setStatus(
@@ -1360,33 +1460,49 @@ $("forgotForm").addEventListener("submit",async event=>{
   }catch(error){
     setStatus(
       "ส่งลิงก์ไม่สำเร็จ: " +
-      (error?.message || String(error)),"error"
+      (error?.message || String(error)),
+      "error"
     );
   }finally{
+    busy = false;
     button.disabled = false;
+    hideLoading();
   }
 });
 
 /* LOGOUT */
 $("logoutButton").addEventListener("click",async()=>{
-  if(!client) return;
+  if(!client || busy) return;
+
+  busy = true;
 
   const button = $("logoutButton");
   button.disabled = true;
 
+  showLoading("กำลังออกจากระบบอย่างปลอดภัย...");
+  setStatus("");
+
   try{
     const {error} = await client.auth.signOut();
+
     if(error) throw error;
 
+    showLoading("กำลังอัปเดตสถานะบัญชี...");
     await refresh();
+
     setMode(false);
     setStatus("ออกจากระบบแล้ว","success");
+
   }catch(error){
     setStatus(
-      "ออกจากระบบไม่สำเร็จ: " + error.message,"error"
+      "ออกจากระบบไม่สำเร็จ: " +
+      (error?.message || String(error)),
+      "error"
     );
   }finally{
+    busy = false;
     button.disabled = false;
+    hideLoading();
   }
 });
 
@@ -1395,9 +1511,13 @@ async function refresh(){
   if(!client) return;
 
   const thisRefresh = ++refreshCounter;
+
   const {data,error} = await client.auth.getUser();
 
-  if(error && error.name !== "AuthSessionMissingError"){
+  if(
+    error &&
+    error.name !== "AuthSessionMissingError"
+  ){
     throw error;
   }
 
@@ -1405,15 +1525,22 @@ async function refresh(){
 
   const user = data?.user || null;
   currentUser = user;
+
   const signedIn = Boolean(user);
 
-  document.body.classList.toggle("signed-in",signedIn);
+  document.body.classList.toggle(
+    "signed-in",signedIn
+  );
+
   $("account").hidden = !signedIn;
+
+  // ไม่แสดง Verified จนกว่าจะตรวจสอบฐานข้อมูลจริง
   $("verifiedBadge").hidden = true;
 
   if(signedIn){
     $("authForm").hidden = true;
     $("forgotPanel").hidden = true;
+
     $("accountInfo").textContent =
       "เข้าสู่ระบบด้วย: " + (user.email || "");
   }else{
@@ -1425,27 +1552,45 @@ async function refresh(){
 /* SUPABASE INITIALIZATION */
 (async()=>{
   try{
+    showLoading("กำลังเชื่อมต่อระบบสมาชิก...");
+
     const {createClient} = await import(
       "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"
     );
 
-    client = createClient(SUPABASE_URL,SUPABASE_KEY);
+    client = createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
 
     client.auth.onAuthStateChange(()=>{
       setTimeout(()=>{
+        if(busy) return;
+
         refresh().catch(error=>{
-          setStatus(error.message,"error");
+          setStatus(
+            error?.message || "ไม่สามารถโหลดบัญชีได้",
+            "error"
+          );
         });
       },0);
     });
 
+    showLoading("กำลังตรวจสอบสถานะการเข้าสู่ระบบ...");
     await refresh();
+
   }catch(error){
-    console.warn("Supabase initialization warning:",error);
+    console.warn(
+      "Supabase initialization warning:",
+      error
+    );
+
     setStatus(
       "ไม่สามารถเชื่อมต่อระบบสมาชิกได้ กรุณาตรวจสอบอินเทอร์เน็ตและลองใหม่",
       "error"
     );
+  }finally{
+    hideLoading();
   }
 })();
 
@@ -1454,7 +1599,10 @@ setMode(false);
 
 window.addEventListener("resize",()=>{
   if(!currentUser){
-    moveIndicator(loginMode ? 1 : 0,true);
+    moveIndicator(
+      loginMode ? 1 : 0,
+      true
+    );
   }
 });
 </script>
