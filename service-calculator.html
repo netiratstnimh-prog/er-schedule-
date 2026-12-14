@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b2942">
+<title>MedCrew | Service Calculator</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:system-ui,-apple-system,sans-serif;
+ background:#f3f7fb;
+ color:#14283b;
+}
+.container{
+ width:min(100%,480px);
+ margin:auto;
+ padding:16px 14px 32px;
+}
+.header{
+ background:linear-gradient(135deg,#0b2942,#17618a);
+ color:white;
+ padding:24px 20px;
+ border-radius:20px;
+ margin-bottom:16px;
+}
+.brand{font-weight:800;font-size:20px}
+.header p{color:#d4e7f4;font-size:13px}
+.card{
+ background:white;
+ border:1px solid #e3eaf0;
+ border-radius:18px;
+ padding:18px;
+ margin-bottom:14px;
+}
+h2{font-size:16px;margin:0 0 16px}
+label{
+ display:block;
+ font-size:13px;
+ font-weight:650;
+ margin-bottom:8px;
+}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.role{
+ background:#fff;
+ border:1px solid #d8e2eb;
+ border-radius:12px;
+ min-height:88px;
+ padding:12px 5px;
+ cursor:pointer;
+ color:#20384c;
+}
+.role.active{
+ background:#edf7ff;
+ border:2px solid #1677b9;
+ color:#075d96;
+}
+.role strong{display:block;font-size:17px}
+.role small{font-size:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input{
+ width:100%;
+ min-height:48px;
+ border:1px solid #d6e1e9;
+ border-radius:11px;
+ padding:12px;
+ font-size:16px;
+ background:white;
+ color:#14283b;
+}
+input:focus{
+ outline:2px solid #83c7f0;
+ border-color:#1677b9;
+}
+.line{
+ display:flex;
+ justify-content:space-between;
+ gap:12px;
+ margin:13px 0;
+ font-size:14px;
+}
+.line span{color:#617387}
+.line b{text-align:right}
+.total{
+ background:#edf7ff;
+ padding:18px;
+ border-radius:14px;
+ margin-top:15px;
+}
+.total small{color:#52728b}
+.amount{
+ font-size:32px;
+ font-weight:800;
+ color:#075d96;
+ margin-top:5px;
+}
+button.primary{
+ width:100%;
+ min-height:50px;
+ border:0;
+ border-radius:12px;
+ background:#0b2942;
+ color:white;
+ font-size:15px;
+ font-weight:700;
+ cursor:pointer;
+}
+button.primary:disabled{opacity:.5;cursor:not-allowed}
+.note{font-size:12px;color:#708397;text-align:center}
+.error{color:#b42318;font-size:12px;min-height:18px}
+@media(max-width:350px){
+ .grid{grid-template-columns:1fr}
+ .amount{font-size:27px}
+}
+</style>
+</head>
+<body>
+<main class="container">
+ <header class="header">
+  <div class="brand">✚ MedCrew</div>
+  <h1>คำนวณค่าบริการ</h1>
+  <p>Healthcare Service Calculator</p>
+ </header>
+
+ <section class="card">
+  <h2>ประเภทบุคลากร</h2>
+  <div class="roles">
+   <button class="role active" data-role="RN" aria-pressed="true">
+    <strong>RN</strong><small>พยาบาลวิชาชีพ</small>
+   </button>
+   <button class="role" data-role="PN" aria-pressed="false">
+    <strong>PN</strong><small>ผู้ช่วยพยาบาล</small>
+   </button>
+   <button class="role" data-role="NA" aria-pressed="false">
+    <strong>NA</strong><small>ผู้ช่วยเหลือคนไข้</small>
+   </button>
+  </div>
+ </section>
+
+ <section class="card">
+  <h2>รายละเอียดค่าบริการ</h2>
+  <div class="grid">
+   <div>
+    <label for="hours">จำนวนชั่วโมง</label>
+    <input id="hours" type="number" min="1" step="1" value="8">
+   </div>
+   <div>
+    <label for="rate">บาท / ชั่วโมง</label>
+    <input id="rate" type="number" min="0" step="0.01" value="250">
+   </div>
+  </div>
+  <div style="margin-top:16px">
+   <label for="travel">ค่าเดินทาง (บาท)</label>
+   <input id="travel" type="number" min="0" step="0.01" value="0">
+  </div>
+  <p id="error" class="error" role="alert"></p>
+ </section>
+
+ <section class="card">
+  <h2>สรุปค่าบริการ</h2>
+  <div class="line"><span>บุคลากร</span><b id="showRole">RN</b></div>
+  <div class="line"><span>ค่าบริการ</span><b id="subtotal">2,000.00 บาท</b></div>
+  <div class="line"><span>ค่าเดินทาง</span><b id="showTravel">0.00 บาท</b></div>
+  <div class="total" aria-live="polite">
+   <small>ยอดรวมโดยประมาณ</small>
+   <div class="amount" id="total">฿2,000.00</div>
+  </div>
+ </section>
+
+ <button class="primary" id="copy">คัดลอกสรุปราคา</button>
+ <p class="note">* ราคาประเมินเบื้องต้น ไม่ใช่ใบเสนอราคายืนยัน</p>
+</main>
+
+<script>
+let role="RN";
+let summary="";
+
+const $=id=>document.getElementById(id);
+const money=n=>n.toLocaleString("th-TH",{
+ minimumFractionDigits:2,
+ maximumFractionDigits:2
+});
+
+function calculate(){
+ const h=Number($("hours").value);
+ const r=Number($("rate").value);
+ const t=Number($("travel").value);
+ const valid=
+  ["hours","rate","travel"].every(id=>$(id).value.trim()!=="") &&
+  [h,r,t].every(Number.isFinite) &&
+  h>0 && r>=0 && t>=0;
+
+ $("error").textContent=valid?"":"กรุณากรอกจำนวนชั่วโมงและราคาให้ถูกต้อง";
+ $("copy").disabled=!valid;
+ if(!valid){
+  $("subtotal").textContent="—";
+  $("showTravel").textContent="—";
+  $("total").textContent="—";
+  summary="";
+  return;
+ }
+ const subtotal=h*r;
+ const total=subtotal+t;
+ $("showRole").textContent=role;
+ $("subtotal").textContent=money(subtotal)+" บาท";
+ $("showTravel").textContent=money(t)+" บาท";
+ $("total").textContent="฿"+money(total);
+
+ summary=`MedCrew - สรุปค่าบริการ
+ประเภทบุคลากร: ${role}
+จำนวนชั่วโมง: ${h}
+อัตราต่อชั่วโมง: ${money(r)} บาท
+ค่าเดินทาง: ${money(t)} บาท
+ยอดรวม: ${money(total)} บาท
+*ราคาเบื้องต้น ไม่ใช่ใบเสนอราคายืนยัน`;
+}
+
+document.querySelectorAll(".role").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  role=btn.dataset.role;
+  document.querySelectorAll(".role").forEach(b=>{
+   const selected=b===btn;
+   b.classList.toggle("active",selected);
+   b.setAttribute("aria-pressed",String(selected));
+  });
+  calculate();
+ });
+});
+
+["hours","rate","travel"].forEach(id=>{
+ $(id).addEventListener("input",calculate);
+});
+
+$("copy").addEventListener("click",async()=>{
+ try{
+  await navigator.clipboard.writeText(summary);
+  $("copy").textContent="คัดลอกสำเร็จ ✓";
+  setTimeout(()=>$("copy").textContent="คัดลอกสรุปราคา",1800);
+ }catch(e){
+  alert("ไม่สามารถคัดลอกได้ กรุณาตรวจสอบสิทธิ์เบราว์เซอร์");
+ }
+});
+
+calculate();
+</script>
+</body>
+</html>
